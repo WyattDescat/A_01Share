@@ -1,0 +1,35 @@
+<!--Ce fichier est à l'origine pour le droit-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+    <link rel="stylesheet" type="text/css" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <title>Formulaire Newsletter</title>
+</head>
+
+<body class="container d-flex justify-content-center align-items-center">
+    <div class="card" style="max-width: 500px;">
+        <div class="card-body">
+            <h4 class="card-title">Inscription Newsletter</h4>
+            <form class="space-y-3">
+                <div class="form-field">
+                    <label class="form-label mb-2">Adresse mail</label>
+                    <input type="email" class="form-control" placeholder="adresse@email.com">
+                </div>
+                <div class="form-field">
+                    <input type="checkbox" class="check" id="checkConfidentialite">
+                    <label for="checkConfidentialite">Je confirme avoir pris connaissance et accepté la <a
+                            href="#">politique de confidentialité</a></label>
+                </div>
+                <div class="d-grid place-items-end">
+                    <input type="submit" class="btn-solid theme-primary place-items-end">
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

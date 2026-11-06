@@ -7,6 +7,8 @@ class ControllerVideo extends Controller{
     
     public function afficher(){
         $template = $this->getTwig()->load('index.html.twig');
-        echo $template->render();
+        echo $template->render(array(
+            'menu' => 'accueil'
+        ));
     }
 }

@@ -1,9 +1,13 @@
 <?php
 //Connexion à la base de données
-define('DB_HOST', 'lakartxela.iutbayonne.univ-pau.fr');
-define('DB_NAME', 'wdescat_pro');
-define('DB_USER', 'wdescat_pro');
-define('DB_PASS', 'wdescat_pro');
+require_once 'config_perso.php';
+
+if (!($ordiPerso)) {
+    define('DB_HOST', 'lakartxela.iutbayonne.univ-pau.fr');
+    define('DB_NAME', 'wdescat_pro');
+    define('DB_USER', 'wdescat_pro');
+    define('DB_PASS', 'wdescat_pro');
+}
 
 define('PREFIXE_TABLE', '');
 

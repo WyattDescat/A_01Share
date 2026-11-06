@@ -5,7 +5,7 @@ define('DB_NAME', 'wdescat_pro');
 define('DB_USER', 'wdescat_pro');
 define('DB_PASS', 'wdescat_pro');
 
-define('PREFIXE_TABLE', 'yabontiap_');
+define('PREFIXE_TABLE', '');
 
 // Constante de la partie vue
 define('WEBSITE_TITLE', 'Share');

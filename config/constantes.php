@@ -1,5 +1,6 @@
 <?php
 //Connexion à la base de données
+
 require_once 'config_perso.php';
 
 if (!($ordiPerso)) {

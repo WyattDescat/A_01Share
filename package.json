@@ -2,5 +2,11 @@
   "dependencies": {
     "bootstrap": "^6.0.0-alpha.1",
     "composer": "^4.1.0"
+  },
+  "devDependencies": {
+    "sass": "^1.108.0"
+  },
+  "scripts": {
+    "build-css": "sass SCSS/custom.scss CSS/styles.css"
   }
 }

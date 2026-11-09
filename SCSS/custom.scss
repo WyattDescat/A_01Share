@@ -1,0 +1,29 @@
+// Custom.scss
+// Option A: Include all of Bootstrap
+
+// Include any default variable overrides here (though functions won't be available)
+
+
+// Required
+
+@import "../node_modules/bootstrap/scss/bootstrap.scss";
+$primary: #0026a3;
+$vert : #9CC7B8;
+$orange : #F9D4B7;
+
+
+
+// Required
+
+$theme-colors: (
+        "primary": $primary,
+
+);
+
+.mycolorVert {
+  color: $vert;
+}
+
+.mycolorOrange {
+    color : $orange;
+}

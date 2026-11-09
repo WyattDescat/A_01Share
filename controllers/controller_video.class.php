@@ -11,4 +11,10 @@ class ControllerVideo extends Controller{
             'menu' => 'accueil'
         ));
     }
+    public function lister(){
+        $template = $this->getTwig()->load('videos.html.twig');
+        echo $template->render(array(
+            'menu' => 'videos'
+        ));
+    }
 }

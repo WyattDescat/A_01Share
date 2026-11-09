@@ -11,4 +11,10 @@ class ControllerVideo extends Controller{
             'menu' => 'accueil'
         ));
     }
+
+    public function importer() {
+        $template = $this->getTwig()->load('importer_video.html.twig');
+        echo $template->render(array(
+        ));
+    }
 }

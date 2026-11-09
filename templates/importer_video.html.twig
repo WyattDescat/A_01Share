@@ -1,12 +1,15 @@
 {% extends "base_template.html.twig" %}
 
-{% block title %} Importer une vidéo - {{ constant('WEBSITE_TITLE')}}  {% endblock %}
+{% block title %} Importer une vidéo - {{ constant('WEBSITE_TITLE') }}  {% endblock %}
 
 {% block content %}
-    <main>
-        <h1>Importer une vidéo</h1>
-        <p>Partager vos recettes !</p>
-    </main>
+    <section class="card" style="max-width: 600px">
+        <div class="card-body">
+            <h4 class="card-title">Importer une vidéo</h4>
+            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+            <a href="#" class="btn-solid theme-primary">Importer</a>
+        </div>
+    </section>
 
 
 {% endblock %}

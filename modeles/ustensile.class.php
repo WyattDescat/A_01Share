@@ -85,7 +85,7 @@
         /**
          * Get the value of photo
          */ 
-        public function getPhoto()
+        public function getPhoto(): ?string
         {
                 return $this->photo;
         }

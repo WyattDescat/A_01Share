@@ -3,19 +3,22 @@
 class Video {
     private ?int $id;
     private ?string $libelle;
+    private ?string $description;
     private ?string $duree;
     private ?string $categorie;
-    private ?string $cheminAcces;
-    private ?int $nbVus;
+    private ?string $cheminVideo;
+    private ?int $nbVues;
+    // Rajouter un attribut Utilisateur
 
 
-    public function __construct(?int $id=null, ?string $libelle=null, ?string $duree=null, ?string $categorie=null, ?string $cheminAcces=null, ?int $nbVus=null){
+    public function __construct(?int $id=null, ?string $libelle=null, ?string $description=null, ?string $duree=null, ?string $categorie=null, ?string $cheminAcces=null, ?int $nbVus=null){
         $this->id = $id;
         $this->libelle = $libelle;
+        $this->description = $description;
         $this->duree = $duree;
         $this->categorie = $categorie;
-        $this->cheminAcces = $cheminAcces;
-        $this->nbVus = $nbVus;
+        $this->cheminVideo = $cheminAcces;
+        $this->nbVues = $nbVus;
     }
 
 
@@ -94,36 +97,53 @@ class Video {
     /**
      * Get the value of cheminAcces
      */ 
-    public function getCheminAcces(): ?string
+    public function getCheminVideo(): ?string
     {
-        return $this->cheminAcces;
+        return $this->cheminVideo;
     }
 
     /**
      * Set the value of cheminAcces
 
      */ 
-    public function setCheminAcces(?string $cheminAcces): void
+    public function setCheminVideo(?string $cheminAcces): void
     {
-        $this->cheminAcces = $cheminAcces;
+        $this->cheminVideo = $cheminAcces;
 
     }
 
     /**
      * Get the value of nbVus
      */ 
-    public function getNbVus(): ?int
+    public function getNbVues(): ?int
     {
-        return $this->nbVus;
+        return $this->nbVues;
     }
 
     /**
      * Set the value of nbVus
 
      */ 
-    public function setNbVus(?int $nbVus): void
+    public function setNbVues(?int $nbVues): void
     {
-        $this->nbVus = $nbVus;
+        $this->nbVues = $nbVues;
+
+    }
+
+    /**
+     * Get the value of description
+     */ 
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
+    /**
+     * Set the value of description
+     */ 
+    public function setDescription(?string $description): void
+    {
+        $this->description = $description;
 
     }
 }

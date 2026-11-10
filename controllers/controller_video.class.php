@@ -20,7 +20,7 @@ class ControllerVideo extends Controller{
         $template = $this->getTwig()->load('videos.html.twig');
         // Affichage de la page
         echo $template->render(array(
-            'menu' => 'videos',
+            'menu' => 'video',
             'videos' => $videos
         ));
     }

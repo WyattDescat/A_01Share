@@ -10,7 +10,7 @@ if (!($ordiPerso)) {
     define('DB_PASS', 'wdescat_pro');
 }
 
-define('PREFIXE_TABLE', '');
+define('PREFIXE_TABLE', 'share_');
 
 // Constante de la partie vue
 define('WEBSITE_TITLE', 'Share');

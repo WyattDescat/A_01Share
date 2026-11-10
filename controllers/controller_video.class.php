@@ -12,9 +12,16 @@ class ControllerVideo extends Controller{
         ));
     }
     public function lister(){
+        // récupération des vidéos
+        $managerVideo = new VideoDao($this->getPdo());
+        $tab = $managerVideo->findAll();
+        $videos = $managerVideo->hydrateAll($tab);
+        // choix du template
         $template = $this->getTwig()->load('videos.html.twig');
+        // Affichage de la page
         echo $template->render(array(
-            'menu' => 'videos'
+            'menu' => 'videos',
+            'videos' => $videos
         ));
     }
 }

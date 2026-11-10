@@ -8,11 +8,12 @@
         <p>Partager vos recettes !</p>
         <p>Visionnez les magnifiques vidéos sur la partie réseau social.</p>
 
-        <div class="row">
+        {# <div class="grid text-center grid-cols-3">
+            <div>
+                <p>coucou</p>
+            </div>
             <div class="col-md-9">
                 <p>la vidéo</p>
-
-
             </div>
             <div class="col-md-3">
                 <h6>Profil</h6>
@@ -21,7 +22,16 @@
                     <li>Like</li>
                 </ul>
             </div>
-        </div>       
+        </div>    #}
+
+        <div class="grid text-center grid-auto-flow-dense" style="--bs-columns: 3;">
+            <div class="g-col-2">Item 1 (spans 2)</div>
+            <div class="g-row-3">Item 2</div>
+            <div>Item 3</div>
+            <div>Item 4</div>
+            <div class="g-col-2">Item 5 (spans 2)</div>
+        </div>
+
     </main>
 
 

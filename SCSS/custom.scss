@@ -12,7 +12,6 @@ $vert : #9CC7B8;
 $orange : #F9D4B7;
 
 
-
 // Required
 
 $theme-colors: (
@@ -26,4 +25,16 @@ $theme-colors: (
 
 .mycolorOrange {
     color : $orange;
+}
+
+.grid-auto-flow-row {
+  grid-auto-flow: row;
+}
+
+.grid-auto-flow-column {
+  grid-auto-flow: column;
+}
+
+.grid-auto-flow-dense {
+  grid-auto-flow: dense;
 }

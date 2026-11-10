@@ -4,14 +4,15 @@
 
 {% block content %}
     <main>
-        <ul>
+        <div class="grid text-center grid-cols-3">
             {% for ustensile in ustensiles %}
-                {{ dump(ustensile) }}
-                <li>{{ ustensile.prix }}</li>
-                <li>{{ ustensile.id }}</li>
-                <li> {{ustensile.nom}} </li>
+                <div>
+                    <img src="{{ ustensile.photos }}" alt="{{ ustensile.photos }}">
+                    <h4>{{ ustensile.nom }}</h4>
+                    <p>Prix: {{ ustensile.prix }} €</p>
+                </div>
             {% endfor %}
-        </ul>
+        </div>
     </main>
 
 

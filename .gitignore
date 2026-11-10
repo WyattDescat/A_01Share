@@ -1,2 +1,3 @@
 config_perso.php
 /node_modules
+*.sql

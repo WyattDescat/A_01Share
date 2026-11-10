@@ -6,14 +6,15 @@
     <div class="container justify-content-center d-flex p-10">
         <section class="card" style="max-width: 1000px">
             <form>
+                <!--Modifier le form pour réaliser l'importation-->
                 <div class="card-body">
                     <h4 class="card-title">Importer une vidéo</h4>
                     <div class="form-field">
-                        <input class="form-control" type="file" id="video">
+                        <input class="form-control" type="file" id="chemin">
                     </div>
                     <div class="form-field">
-                        <label for="vidTitle" class="form-field">Titre de la vidéo</label>
-                        <input class="form-control" type="text" id="vidTitle">
+                        <label for="libelle" class="form-field">Titre de la vidéo</label>
+                        <input class="form-control" type="text" id="libelle">
                     </div>
                     <div class="form-field">
                         <label>Catégorie</label>
@@ -21,7 +22,7 @@
                             class="form-control combobox-toggle"
                             type="button"
                             data-bs-toggle="combobox"
-                            data-bs-name="option"
+                            data-bs-name="categorie"
                             data-bs-placeholder="Sélectionnez une catégorie"
                         >
                             <span class="combobox-value">Sélectionnez une catégorie</span>
@@ -34,8 +35,8 @@
                         </div>
                     </div>
                     <div class="form-field">
-                        <label for="vidDesc" class="form-label">Description</label>
-                        <textarea class="form-control" id="vidDesc"></textarea>
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description"></textarea>
                     </div>
                     <div>
                         <input class="btn-solid theme-primary" type="submit" value="Importer">

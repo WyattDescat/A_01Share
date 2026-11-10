@@ -1,19 +1,19 @@
 <?php
     class ustensile {
         private ?int $id;
-        private ?string $nomUstensile;
-        private ?string $categorieUstensile;
-        private ?int $idProprietaire;
-        private ?string $photo;
+        private ?string $nom;
+        private ?string $categorie;
+        // private ?int $idProprietaire;
+        private ?string $photos;
         private ?float $prix;
 //Il faut ajouter un utilisateur pour savoir à qui appartient l'ustensile
 
-        public function __construct(?int $id=null, ?string $nomUstensile=null, ?string $categorieUstensile=null, ?int $idProprietaire=null, ?string $photo=null, ?float $prix=null){
+        public function __construct(?int $id=null, ?string $nom=null, ?string $categorie=null/*, ?int $idProprietaire=null*/, ?string $photos=null, ?float $prix=null){
             $this->id = $id;
-            $this->nomUstensile = $nomUstensile;
-            $this->categorieUstensile = $categorieUstensile;
-            $this->idProprietaire = $idProprietaire;
-            $this->photo = $photo;
+            $this->nom = $nom;
+            $this->categorie = $categorie;
+            //$this->idProprietaire = $idProprietaire;
+            $this->photos = $photos;
             $this->prix = $prix;
         }
         
@@ -37,65 +37,65 @@
         /**
          * Get the value of nomUstensile
          */ 
-        public function getNomUstensile(): ?string
+        public function getNom(): ?string
         {
-                return $this->nomUstensile;
+                return $this->nom;
         }
 
         /**
          * Set the value of nomUstensile
          */ 
-        public function setNomUstensile(?string $nomUstensile): void
+        public function setNom(?string $nom): void
         {
-                $this->nomUstensile = $nomUstensile;
+                $this->nom = $nom;
         }
 
         /**
          * Get the value of categorieUstensile
          */ 
-        public function getCategorieUstensile(): ?string
+        public function getCategorie(): ?string
         {
-                return $this->categorieUstensile;
+                return $this->categorie;
         }
 
         /**
          * Set the value of categorieUstensile
          */ 
-        public function setCategorieUstensile(?string $categorieUstensile): void
+        public function setCategorie(?string $categorie): void
         {
-                $this->categorieUstensile = $categorieUstensile;
+                $this->categorie = $categorie;
         }
 
-        /**
-         * Get the value of idProprietaire
-         */ 
-        public function getIdProprietaire(): ?int
-        {
-                return $this->idProprietaire;
-        }
+        // /**
+        //  * Get the value of idProprietaire
+        //  */ 
+        // public function getIdProprietaire(): ?int
+        // {
+        //         return $this->idProprietaire;
+        // }
 
-        /**
-         * Set the value of idProprietaire
-         */ 
-        public function setIdProprietaire(?int $idProprietaire): void
-        {
-                $this->idProprietaire = $idProprietaire;
-        }
+        // /**
+        //  * Set the value of idProprietaire
+        //  */ 
+        // public function setIdProprietaire(?int $idProprietaire): void
+        // {
+        //         $this->idProprietaire = $idProprietaire;
+        // }
 
         /**
          * Get the value of photo
          */ 
-        public function getPhoto(): ?string
+        public function getPhotos(): ?string
         {
-                return $this->photo;
+                return $this->photos;
         }
 
         /**
          * Set the value of photo
          */ 
-        public function setPhoto(?string $photo): void
+        public function setPhotos(?string $photos): void
         {
-                $this->photo = $photo;
+                $this->photos = $photos;
         }
 
         /**

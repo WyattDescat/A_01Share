@@ -7,10 +7,14 @@ class ControllerMarketPlace extends Controller{
     
     
     public function lister(){
+        // récupération des vidéos
+        $managerUstensiles = new UstensileDao($this->getPdo());
+        $tab = $managerUstensiles->findAll();
+        $ustensiles = $managerUstensiles->hydrateAll($tab);
         $template = $this->getTwig()->load('marketPlace.html.twig');
         echo $template->render(array(
-            'menu' => 'marketPlace'
-            
+            'menu' => 'marketPlace',
+            'ustensiles' => $ustensiles
         ));
     }
 }

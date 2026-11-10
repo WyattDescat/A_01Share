@@ -8,7 +8,8 @@
         <p>Partager vos recettes !</p>
         <p> Visionnez les magnifiques vidéos sur la partie réseau social.</p>
         {% for video in videos %}
-            <h4>{{ video.nom }}</h4>
+        {{ dump(video) }}
+            <h4>{{ video.libelle }}</h4>
         {% endfor %}
     </main>
 

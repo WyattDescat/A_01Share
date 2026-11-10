@@ -32,7 +32,7 @@ class UstensileDao {
     }
 
     public function hydrate(?array $tabAssoc){
-        $ustensile = new Ustensile($tabAssoc['id'],$tabAssoc['nomUstensile'], $tabAssoc['categorieUstensile'],$tabAssoc['idProprietaire'],$tabAssoc['photo'],$tabAssoc['prix']);
+        $ustensile = new Ustensile($tabAssoc['id'],$tabAssoc['nom'], $tabAssoc['categorie'],$tabAssoc['photos'],$tabAssoc['prix']);
         return $ustensile;
     }
 

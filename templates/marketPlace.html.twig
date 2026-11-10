@@ -4,8 +4,14 @@
 
 {% block content %}
     <main>
-        
-
+        <ul>
+            {% for ustensile in ustensiles %}
+                {{ dump(ustensile) }}
+                <li>{{ ustensile.prix }}</li>
+                <li>{{ ustensile.id }}</li>
+                <li> {{ustensile.nom}} </li>
+            {% endfor %}
+        </ul>
     </main>
 
 

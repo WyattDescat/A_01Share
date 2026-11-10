@@ -27,11 +27,15 @@ class VideoDao {
     }
 
     public function findAll(){
-
+        $sql = "SELECT * FROM ".PREFIXE_TABLE."video";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute();
+        $video = $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
+        return $video;
     }
 
     public function hydrate(?array $tabAssoc){
-        $video = new Video($tabAssoc['id'],$tabAssoc['libelle'],$tabAssoc['duree'],$tabAssoc['categorie'],$tabAssoc['cheminAcces'],$tabAssoc['nbVus']);
+        $video = new Video($tabAssoc['id'],$tabAssoc['libelle'], $tabAssoc['duree'],$tabAssoc['categorie'],$tabAssoc['cheminVideo'],$tabAssoc['nbVues']);
         return $video;
     }
 

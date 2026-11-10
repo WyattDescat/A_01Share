@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
     {# <link rel="stylesheet" type="text/css" href="node_modules/bootstrap/dist/css/bootstrap.min.css"> #}
-    <link rel="stylesheet" type="text/css" href="./CSS/styles.css"
+    <link rel="stylesheet" type="text/css" href="./CSS/styles.css">
     <title> {% block title %} {{ constant('WEBSITE_TITLE') }} {% endblock %} </title>
 </head>
 <body>
     <header>
         <nav class="navbar md:navbar-expand bg-1">
             <div class="container-fluid">
-                <a class="navbar-brand" href="http://lakartxela.iutbayonne.univ-pau.fr/~wdescat/A_01Share/A_01Share/">Share</a>
+                <a class="navbar-brand" href="./?controleur=video&methode=afficher">Share</a>
                 <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon" aria-hidden="true"></span>
                 </button>
@@ -24,7 +24,7 @@
                 <div class="drawer-body mb-2 md:mb-0">
                     <ul class="nav navbar-nav me-auto">
                     <li class="nav-item">
-                        <a class="nav-link {% if menu=='videos' %} active {% endif %}" aria-current="page" href="?controleur=video&methode=lister">Vidéos</a>
+                        <a class="nav-link {% if menu=='videos' %} active {% endif %}" aria-current="page" href="./?controleur=video&methode=lister">Vidéos</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link {% if menu=='ustensiles' %} active {% endif %}" href="?controleur=marketPlace&methode=lister">Market place</a>

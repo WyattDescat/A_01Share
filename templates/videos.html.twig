@@ -7,6 +7,9 @@
         <h1>Bienvenue sur Share</h1>
         <p>Partager vos recettes !</p>
         <p> Visionnez les magnifiques vidéos sur la partie réseau social.</p>
+        {% for video in videos %}
+            <h4>{{ video.nom }}</h4>
+        {% endfor %}
     </main>
 
 

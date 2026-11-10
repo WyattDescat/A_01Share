@@ -32,6 +32,10 @@
             <div class="g-col-2">Item 5 (spans 2)</div>
         </div>
 
+        <p> Visionnez les magnifiques vidéos sur la partie réseau social.</p>
+        {% for video in videos %}
+            <h4>{{ video.nom }}</h4>
+        {% endfor %}
     </main>
 
 

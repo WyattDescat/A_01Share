@@ -27,8 +27,8 @@
             $sql = "SELECT * FROM ".PREFIXE_TABLE."ustensile_categorie";
             $pdoStatement = $this->pdo->prepare($sql);
             $pdoStatement->execute();
-            $ustensiles_categorie = $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
-            return $ustensiles_categorie;
+            $ustensile_categorie = $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
+            return $ustensile_categorie;
         }
 
         public function hydrate(?array $tabAssoc){
@@ -37,11 +37,11 @@
         }
 
         public function hydrateAll(?array $tab): ?array{
-            $ustensiles_categorie = [];
+            $ustensile_categories = [];
             foreach($tab as $tabAssoc){
                 $ustensile_categorie = $this->hydrate($tabAssoc);
-                $ustensiles_categorie[] = $ustensile_categorie;
+                $ustensile_categories[] = $ustensile_categorie;
             }
-            return $ustensiles_categorie;
+            return $ustensile_categories;
         }
     }

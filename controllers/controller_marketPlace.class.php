@@ -7,7 +7,7 @@ class ControllerMarketPlace extends Controller{
     
     
     public function lister(){
-        // récupération des vidéos
+        // récupération des ustensiles de la base de données
         $managerUstensiles = new UstensileDao($this->getPdo());
         $tab = $managerUstensiles->findAll();
         $ustensiles = $managerUstensiles->hydrateAll($tab);

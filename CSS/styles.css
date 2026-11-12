@@ -18263,4 +18263,20 @@
   color: #F9D4B7;
 }
 
+.grid-auto-flow-row {
+  grid-auto-flow: row;
+}
+
+.grid-auto-flow-column {
+  grid-auto-flow: column;
+}
+
+.grid-auto-flow-dense {
+  grid-auto-flow: dense;
+}
+
+.mycolorRouge {
+  color: #ad1328;
+}
+
 /*# sourceMappingURL=styles.css.map */

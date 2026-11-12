@@ -10,6 +10,7 @@
 $primary: #0026a3;
 $vert : #9CC7B8;
 $orange : #F9D4B7;
+$rouge: #ad1328;
 
 
 // Required
@@ -37,4 +38,10 @@ $theme-colors: (
 
 .grid-auto-flow-dense {
   grid-auto-flow: dense;
+}
+
+$font-family-sans-serif: ('Montserrat', sans-serif);
+
+.mycolorRouge {
+  color: $rouge;
 }

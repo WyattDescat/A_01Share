@@ -20,8 +20,16 @@ class ControllerVideo extends Controller{
         $template = $this->getTwig()->load('videos.html.twig');
         // Affichage de la page
         echo $template->render(array(
-            'menu' => 'videos',
+            'menu' => 'video',
             'videos' => $videos
+        ));
+    }
+
+    public function importer(){
+        $template = $this->getTwig()->load('importer_video.html.twig');
+        // Affichage de la page
+        echo $template->render(array(
+            'menu' => 'video',
         ));
     }
 }

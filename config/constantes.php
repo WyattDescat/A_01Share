@@ -1,14 +1,19 @@
 <?php
 //Connexion à la base de données
 
-require_once 'config_perso.php';
+use Symfony\Component\Yaml\Yaml;
 
-if (!($ordiPerso)) {
-    define('DB_HOST', 'lakartxela.iutbayonne.univ-pau.fr');
-    define('DB_NAME', 'wdescat_pro');
-    define('DB_USER', 'wdescat_pro');
-    define('DB_PASS', 'wdescat_pro');
+$configFile = __DIR__ . "/config.yml";
+if (!file_exists($configFile)) {
+    throw new Exception("Le fichier de configuration $configFile est introuvable");
 }
+
+$config = Yaml::parseFile($configFile)['db'];
+
+define('DB_HOST', $config['host']);
+define('DB_NAME', $config['name']);
+define('DB_USER', $config['user']);
+define('DB_PASS', $config['password']);
 
 define('PREFIXE_TABLE', 'share_');
 

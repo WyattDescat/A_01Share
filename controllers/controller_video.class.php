@@ -32,4 +32,8 @@ class ControllerVideo extends Controller{
             'menu' => 'video',
         ));
     }
+
+    public function upload(){
+        echo "upload video";
+    }
 }

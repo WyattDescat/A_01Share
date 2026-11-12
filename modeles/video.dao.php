@@ -35,7 +35,7 @@ class VideoDao {
     }
 
     public function hydrate(?array $tabAssoc){
-        $video = new Video($tabAssoc['id'],$tabAssoc['libelle'], $tabAssoc['duree'],$tabAssoc['categorie'],$tabAssoc['cheminVideo'],$tabAssoc['nbVues']);
+        $video = new Video($tabAssoc['id'],$tabAssoc['libelle'], $tabAssoc['description'], $tabAssoc['duree'],$tabAssoc['categorie'],$tabAssoc['cheminVideo'],$tabAssoc['nbVues']);
         return $video;
     }
 

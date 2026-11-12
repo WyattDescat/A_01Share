@@ -1,23 +1,25 @@
 # A_01Share
 
 ## Config
-Pour gérer la connexion à la base de données en fonction de la plateforme (Citri/Ordinateur personnel), il faut que **chacun·e** qui clone ce dépôt crée un fichier `config_perso.php` dans `config/`.
+Pour gérer la connexion à la base de données, il faut que **chacun·e** qui clone ce dépôt crée un fichier `config.yml` dans `config/`.
+Un fichier `config_exemple.yml` est disponible pour être copié et modifier.
 
-### Citrix
+### config_exemple.yml
 Le fichier doit contenir le code suivant :
 ```
-<?php
-$ordiPerso = false;
+db: 
+  host: change_me
+  name: change_me
+  user: change_me
+  password: change_me
 ```
 
-### Ordinateur personnel
-Le fichier doit contenir le code suivant :
-```
-<?php
-$ordiPerso = true;
+## Libraries
+Avec NPM, installez :
+- Composer
+- Bootstrap
 
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'nom_de_bd');   // à remplacer
-define('DB_USER', 'user_de_bd');  // à remplacer
-define('DB_PASS', 'mdp_de_user'); // à remplacer
-```
+Avec Composer, installez :
+- twig/twig
+- twig/intl-extra
+- symfony/yaml

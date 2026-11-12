@@ -17,4 +17,12 @@ class ControllerMarketPlace extends Controller{
             'ustensiles' => $ustensiles
         ));
     }
+
+        public function importer(){
+        $template = $this->getTwig()->load('importer_ustensile.html.twig');
+        // Affichage de la page
+        echo $template->render(array(
+            'menu' => 'ustensile',
+        ));
+    }
 }

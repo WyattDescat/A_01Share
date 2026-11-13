@@ -7,7 +7,7 @@ class ControllerMarketPlace extends Controller{
     
     
     public function lister(){
-        // récupération des vidéos
+        // récupération des ustensiles de la base de données
         $managerUstensiles = new UstensileDao($this->getPdo());
         $tab = $managerUstensiles->findAll();
         $ustensiles = $managerUstensiles->hydrateAll($tab);
@@ -15,6 +15,17 @@ class ControllerMarketPlace extends Controller{
         echo $template->render(array(
             'menu' => 'marketPlace',
             'ustensiles' => $ustensiles
+        ));
+    }
+
+        public function importer(){
+        $template = $this->getTwig()->load('importer_ustensile.html.twig');
+        $managerUstensileCategorie = new Ustensile_categorieDAO($this->getPdo());
+        $tab = $managerUstensileCategorie->findAll();
+        $ustensile_categories = $managerUstensileCategorie->hydrateAll($tab);
+        echo $template->render(array(
+            'menu' => 'marketPlace',
+            'ustensile_categories' => $ustensile_categories,
         ));
     }
 }

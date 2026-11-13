@@ -3,10 +3,8 @@
 {% block title %} Importer un ustensile - {{ constant('WEBSITE_TITLE') }}  {% endblock %}
 
 {% block content %}
-{{ dump(ustensile_categories) }}
-
 {% for Ustensile_categorie in ustensile_categories %}
-    <p>{{ dump(categorie.nom) }}</p>
+    <p>{{ dump(Ustensile_categorie.nom) }}</p>
 {% endfor %}
     <div class="container justify-content-center d-flex p-10">
         <section class="card" style="max-width: 1000px">

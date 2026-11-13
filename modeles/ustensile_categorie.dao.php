@@ -32,7 +32,7 @@
         }
 
         public function hydrate(?array $tabAssoc){
-            $ustensile_categorie = new Ustensile_categorie($tabAssoc['nom']);
+            $ustensile_categorie = new Ustensile_categorie($tabAssoc['id'], $tabAssoc['nom']);
             return $ustensile_categorie;
         }
 

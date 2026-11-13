@@ -20,9 +20,12 @@ class ControllerMarketPlace extends Controller{
 
         public function importer(){
         $template = $this->getTwig()->load('importer_ustensile.html.twig');
-        // Affichage de la page
+        $managerUstensileCategorie = new Ustensile_categorieDAO($this->getPdo());
+        $tab = $managerUstensileCategorie->findAll();
+        $ustensile_categories = $managerUstensileCategorie->hydrateAll($tab);
         echo $template->render(array(
-            'menu' => 'ustensile',
+            'menu' => 'marketPlace',
+            'ustensile_categories' => $ustensile_categories,
         ));
     }
 }

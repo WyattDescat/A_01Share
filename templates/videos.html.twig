@@ -7,25 +7,26 @@
         <h1>Bienvenue sur Share</h1>
         <p>Partager vos recettes !</p>
         <p class="fg-primary">Visionnez les magnifiques vidéos sur la partie réseau social.</p>
-        
-        <div class="container text-center" style="--bs-columns: 4; --bs-gap: 5rem;">
-            <div class="row mb-12">
-                <div class="col-3">
+
+        <div class="container text-center">
+            <div class="row">
+                <div class="col">
                 Le profil de l'auteur
                 </div>
-                <div class=flex">
-                    {# {% for video in videos %}
+                <div class="col-6">
+                {# {% for video in videos %}
                         <h4>chemin : {{ video.cheminVideo }}</h4>
                     {% endfor %} #}
                     {# vidéo d'exemple pour tester la disposition #}
                     <iframe width="478" height="849" src="https://www.youtube.com/embed/mN-UgHhBnik" title="Le Tacos Raclette parfait pour l’hiver ! ❄️" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
-                <div class="col-3">
-                 
+                <div class="col">
+                    <button class="btn-solid theme-primary">Vidéo précédente</button>
+                    <button class="btn-solid theme-primary">Vidéo suivante</button>
                 </div>
             </div>
             <div class="row">
-                <div class="col-3">
+                <div class="col">
                     {% for video in videos %}
                         <h4>Nom de la recette : {{ video.libelle }}</h4>
                         <h4>Description de la recette : {{ video.description }}</h4>
@@ -36,9 +37,9 @@
                         <h4>Vue : {{ video.nbVues }}</h4>
                     {% endfor %}
                 </div>
-                <div class="col-3">
-                <a href="index.php?controleur=video&methode=importer"><button class="btn-solid theme-primary">Importer une vidéo</button></a><br>
-                bouton signalement video
+                <div class="col">
+                    <a href="index.php?controleur=video&methode=importer"><button class="btn-solid theme-primary">Importer une vidéo</button></a>
+                    <button class="btn-solid theme-primary">Signaler cette vidéo</button>
                 </div>
             </div>
         </div>

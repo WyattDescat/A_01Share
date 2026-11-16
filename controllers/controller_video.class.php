@@ -26,6 +26,7 @@ class ControllerVideo extends Controller{
     }
 
     public function importer(){
+        // Menu d'importation de la video
         $template = $this->getTwig()->load('importer_video.html.twig');
         // Affichage de la page
         echo $template->render(array(
@@ -34,6 +35,7 @@ class ControllerVideo extends Controller{
     }
 
     public function upload(){
+        // Logique d'upload de la vidéo sur le serveur (fait en branche)
         echo "upload video";
     }
 }

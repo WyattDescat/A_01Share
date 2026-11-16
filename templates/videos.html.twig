@@ -18,11 +18,11 @@
                         <h4>chemin : {{ video.cheminVideo }}</h4>
                     {% endfor %} #}
                     {# vidéo d'exemple pour tester la disposition #}
-                    <iframe width="478" height="849" src="https://www.youtube.com/embed/mN-UgHhBnik" title="Le Tacos Raclette parfait pour l’hiver ! ❄️" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    <iframe id="video" width="478" height="849" src="https://www.youtube.com/embed/mN-UgHhBnik" title="Le Tacos Raclette parfait pour l’hiver ! ❄️" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
                 <div class="col">
-                    <button class="btn-solid theme-primary">Vidéo précédente</button>
-                    <button class="btn-solid theme-primary">Vidéo suivante</button>
+                    <button class="btn-solid theme-primary" id="button-precedent">Vidéo précédente</button>
+                    <button class="btn-solid theme-primary" id="button-suivant">Vidéo suivante</button>
                 </div>
             </div>
             <div class="row">
@@ -44,6 +44,27 @@
             </div>
         </div>
     </main>
+
+    <script>
+        const video = document.getElementById('video');
+        const btnSuivant = document.getElementById('button-suivant');
+        const btnPrecedent = document.getElementById('button-precedent')
+
+        //liste des vidéos
+        const videoPrecedente = video.src
+        const videoSuivante = "https://www.youtube.com/embed/8eUAwCyrUZo"; //video exemple
+
+        //passer à la vidéo suivante au clic sur le bouton
+        btnSuivant.addEventListener('click', () => {
+            video.src = videoSuivante;
+        });
+
+        //revenir à la vidéo précédente au clic sur le bouton
+        btnPrecedent.addEventListener('click', () => {
+            video.src = videoPrecedente;
+        });
+
+    </script>
 
 
 {% endblock %}

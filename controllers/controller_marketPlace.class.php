@@ -32,7 +32,7 @@ class ControllerMarketPlace extends Controller{
         if(isset($_FILES['photo']) && $_FILES['photo']['error'] === UPLOAD_ERR_OK){
             $nomFichier = $_FILES['photo']['name'];
             $cheminTemporaire = $_FILES['photo']['tmp_name'];
-            $cheminDestination = 'images/' . $nomFichier;
+            $cheminDestination = 'upload/ustensiles/' . $nomFichier;
             move_uploaded_file($cheminTemporaire, $cheminDestination);
         }
         $nom = $_POST['nom'];

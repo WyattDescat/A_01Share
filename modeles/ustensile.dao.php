@@ -44,4 +44,14 @@ class UstensileDao {
         }
         return $ustensiles;
     }
+    public function ajoutUstensile(Ustensile $ustensile){
+        $sql = "INSERT INTO ".PREFIXE_TABLE."ustensile (nom, categorie, photos, prix) VALUES (:nom, :categorie, :photos, :prix)";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([
+            ':nom' => $ustensile->getNom(),
+            ':categorie' => $ustensile->getCategorie(),
+            ':photos' => $ustensile->getPhotos(),
+            ':prix' => $ustensile->getPrix()
+        ]);
+    }
 }

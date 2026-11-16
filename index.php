@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 // Ajout du code commun à toutes les pages
 require_once 'include.php';
@@ -7,32 +7,31 @@ require_once 'include.php';
 // echo $template->render();
 
 try {
-    if (isset($_GET['controleur'])){
-    $controllerName=$_GET['controleur'];
-    } else{
-        $controllerName="";
+    if (isset($_GET['controleur'])) {
+        $controllerName = $_GET['controleur'];
+    } else {
+        $controllerName = "";
     }
-    if (isset($_GET['methode'])){
-        $methode=$_GET['methode'];
-    } else{
-        $methode="";
-    }
-
-    if ($controllerName=="" && $methode==""){
-        $controllerName="video";
-        $methode="afficher";
+    if (isset($_GET['methode'])) {
+        $methode = $_GET['methode'];
+    } else {
+        $methode = "";
     }
 
-    if($controllerName==""){
+    if ($controllerName == "" && $methode == "") {
+        $controllerName = "video";
+        $methode = "afficher";
+    }
+
+    if ($controllerName == "") {
         throw new Exception("Le controleur n'est pas défini");
     }
-    if($methode==""){
+    if ($methode == "") {
         throw new Exception("La méthode n'est pas défini");
     }
 
-    $controller=ControllerFactory::getController($controllerName, $loader, $twig);
+    $controller = ControllerFactory::getController($controllerName, $loader, $twig);
     $controller->call($methode);
-
-} catch ( Exception $e) {
+} catch (Exception $e) {
     die("Erreur : " . $e->getMessage());
 }

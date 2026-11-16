@@ -47,4 +47,19 @@ class VideoDao {
         }
         return $videos;
     }
+
+    public function ajoutVideo(Video $video){
+        $sql = "INSERT INTO ". PREFIXE_TABLE ."video VALUES (:id, :libelle, :description, :duree, :cheminVideo, :nbVues, :idAuteur, :idCategorie)";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([
+            ":id" => $video->getId(),
+            ":libelle" => $video->getLibelle(),
+            ":description" => $video->getDescription(),
+            ":duree" => "durée non implantée",
+            ":cheminVideo" => $video->getCheminVideo(),
+            ":nbVues" => $video->getNbVues(),
+            ":idAuteur" => 0,
+            ":idCategorie" => 0
+        ]);
+    }
 }

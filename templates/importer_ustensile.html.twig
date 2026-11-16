@@ -3,22 +3,19 @@
 {% block title %} Importer un ustensile - {{ constant('WEBSITE_TITLE') }}  {% endblock %}
 
 {% block content %}
-{% for Ustensile_categorie in ustensile_categories %}
-    <p>{{ dump(Ustensile_categorie.nom) }}</p>
-{% endfor %}
     <div class="container justify-content-center d-flex p-10">
         <section class="card" style="max-width: 1000px">
-            <form>
+            <form action="?controleur=MarketPlace&methode=import" method="post" enctype="multipart/form-data">
                 <!--Modifier le form pour réaliser l'importation-->
                 <div class="card-body">
                     <h4 class="card-title">Importer un ustensile</h4>
                     <div class="form-field">
                         <label for="chemin" class="form-field">Images de l'ustensile</label>
-                        <input class="form-control" type="file" id="chemin">
+                        <input class="form-control" type="file" id="photo" name="photo" accept="image/png, image/jpeg">
                     </div>
                     <div class="form-field">
                         <label for="libelle" class="form-field">Titre de l'ustensile</label>
-                        <input class="form-control" type="text" id="nom">
+                        <input class="form-control" type="text" id="nom" name="nom">
                     </div>
                     <div class="form-field">
                         <label>Catégorie</label>
@@ -40,8 +37,12 @@
 
                         </div>
                     </div>
+                    <div class="form-field">
+                        <label for="prix" class="form-field">Prix de l'ustensile</label>
+                        <input class="form-control" type="number" id="prix" name="prix" step="0.01">
+                    </div>
                     <div>
-                        <input class="btn-solid theme-primary" type="submit" value="Importer">
+                        <input class="btn-solid theme-primary" type="submit" value="Importer" >
                     </div>
                 </div>
             </form>

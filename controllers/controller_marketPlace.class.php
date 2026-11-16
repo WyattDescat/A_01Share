@@ -28,4 +28,19 @@ class ControllerMarketPlace extends Controller{
             'ustensile_categories' => $ustensile_categories,
         ));
     }
+    public function import(){
+        if(isset($_FILES['photo']) && $_FILES['photo']['error'] === UPLOAD_ERR_OK){
+            $nomFichier = $_FILES['photo']['name'];
+            $cheminTemporaire = $_FILES['photo']['tmp_name'];
+            $cheminDestination = 'upload/ustensiles/' . $nomFichier;
+            move_uploaded_file($cheminTemporaire, $cheminDestination);
+        }
+        $nom = $_POST['nom'];
+        $categorie = $_POST['categorie'];
+        $prix = $_POST['prix'];
+        $ustensile = new Ustensile(null, $nom, $categorie, $nomFichier, $prix);
+        $managerUstensiles = new UstensileDao($this->getPdo());
+        $managerUstensiles->ajoutUstensile($ustensile);
+        header('Location: ?controleur=MarketPlace&methode=lister');
+    }
 }

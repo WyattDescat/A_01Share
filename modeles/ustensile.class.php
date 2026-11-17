@@ -2,19 +2,22 @@
     class ustensile {
         private ?int $id;
         private ?string $nom;
-        private ?string $categorie;
-        // private ?int $idProprietaire;
-        private ?string $photos;
         private ?float $prix;
+        private ?string $etat;
+        private ?Ustensile_categorie $categorie;
+        // private ?int $idProprietaire;
+        private ?Photo $Photos;
+
 //Il faut ajouter un utilisateur pour savoir à qui appartient l'ustensile
 
-        public function __construct(?int $id=null, ?string $nom=null, ?string $categorie=null/*, ?int $idProprietaire=null*/, ?string $photos=null, ?float $prix=null){
+        public function __construct(?int $id=null, ?string $nom=null, ?float $prix=null, ?string $etat=null /*, ?int $idProprietaire=null*/, ?Ustensile_categorie $categorie=null, ?Photo $photos=null){
             $this->id = $id;
             $this->nom = $nom;
             $this->categorie = $categorie;
             //$this->idProprietaire = $idProprietaire;
-            $this->photos = $photos;
+            $this->Photos = $photos;
             $this->prix = $prix;
+            $this->etat = $etat;
         }
         
 
@@ -53,7 +56,7 @@
         /**
          * Get the value of categorieUstensile
          */ 
-        public function getCategorie(): ?string
+        public function getCategorie(): ?Ustensile_categorie
         {
                 return $this->categorie;
         }
@@ -61,7 +64,7 @@
         /**
          * Set the value of categorieUstensile
          */ 
-        public function setCategorie(?string $categorie): void
+        public function setCategorie(?Ustensile_categorie $categorie): void
         {
                 $this->categorie = $categorie;
         }
@@ -85,17 +88,17 @@
         /**
          * Get the value of photo
          */ 
-        public function getPhotos(): ?string
+        public function getPhotos(): ?Photo
         {
-                return $this->photos;
+                return $this->Photos;
         }
 
         /**
          * Set the value of photo
          */ 
-        public function setPhotos(?string $photos): void
+        public function setPhotos(?Photo $photos): void
         {
-                $this->photos = $photos;
+                $this->Photos = $photos;
         }
 
         /**
@@ -113,5 +116,22 @@
         public function setPrix(?float $prix): void
         {
                 $this->prix = $prix;
+        }
+
+        /**
+         * Get the value of etat
+         */
+        public function getEtat(): ?string
+        {
+                return $this->etat;
+        }
+
+        /**
+         * Set the value of etat
+         *
+         */
+        public function setEtat(?string $etat): void
+        {
+                $this->etat = $etat;
         }
     }

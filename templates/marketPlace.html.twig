@@ -8,9 +8,11 @@
             
             {% for ustensile in ustensiles %}
                 <section class="card" style="max-width: 320px">
-                    <img src="./images/{{ ustensile.photos }}" class="card-img-top" alt="{{ ustensile.photos }}">
+                    <img src="{{ ustensile.photos.chemin }}" class="card-img-top" alt="{{  ustensile.photos.chemin }}">
                     <div class="card-body">
                         <h4 class="card-title">{{ ustensile.nom }}</h4>
+                        <p class="card-text">Catégorie: {{ ustensile.categorie.nom }}</p>
+                        <p class="card-text">État: {{ ustensile.etat }}</p>
                         <p class="card-text">Prix: {{ ustensile.prix }} €</p>
                         <a href="/*Liens vers la page de l'ustensile*/" class="btn-solid theme-primary">Page de l'ustensile</a>
                     </div>

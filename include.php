@@ -27,3 +27,6 @@ require_once 'modeles/ustensile.dao.php';
 
 require_once 'modeles/ustensile_categorie.class.php';
 require_once 'modeles/ustensile_categorie.dao.php';
+
+require_once 'modeles/photo.class.php';
+require_once 'modeles/photo.dao.php';

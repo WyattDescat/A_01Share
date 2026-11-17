@@ -6,7 +6,6 @@
     <div class="container justify-content-center d-flex p-10">
         <section class="card" style="max-width: 1000px">
             <form action="?controleur=MarketPlace&methode=import" method="post" enctype="multipart/form-data">
-                <!--Modifier le form pour réaliser l'importation-->
                 <div class="card-body">
                     <h4 class="card-title">Importer un ustensile</h4>
                     <div class="form-field">
@@ -36,6 +35,10 @@
                             {% endfor %}
 
                         </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="libelle" class="form-field">État de l'ustensile</label>
+                        <input class="form-control" type="text" id="etat" name="etat">
                     </div>
                     <div class="form-field">
                         <label for="prix" class="form-field">Prix de l'ustensile</label>

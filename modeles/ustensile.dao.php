@@ -32,7 +32,16 @@ class UstensileDao {
     }
 
     public function hydrate(?array $tabAssoc){
-        $ustensile = new Ustensile($tabAssoc['id'],$tabAssoc['nom'], $tabAssoc['categorie'],$tabAssoc['photos'],$tabAssoc['prix']);
+        $ustensile = new Ustensile($tabAssoc['id'],$tabAssoc['nom'],$tabAssoc['prix'],$tabAssoc ['etat'], null,null);
+        
+        $categorieDAO = new Ustensile_categorieDAO($this->pdo);
+        $categorie = $categorieDAO->findCategorieById($tabAssoc['idCategorie']);
+        $ustensile->setCategorie($categorie);
+        
+        $photoDAO = new photoDAO($this->pdo);
+        $photo = $photoDAO->findPhotoById($tabAssoc['idPhoto']);
+        $ustensile->setPhotos($photo);
+
         return $ustensile;
     }
 
@@ -45,13 +54,15 @@ class UstensileDao {
         return $ustensiles;
     }
     public function ajoutUstensile(Ustensile $ustensile){
-        $sql = "INSERT INTO ".PREFIXE_TABLE."ustensile (nom, categorie, photos, prix) VALUES (:nom, :categorie, :photos, :prix)";
+        $sql = "INSERT INTO ".PREFIXE_TABLE."ustensile (nom, idCategorie, idPhoto, prix, etat) VALUES (:nom, :categorie, :photos, :prix, :etat)";
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([
             ':nom' => $ustensile->getNom(),
-            ':categorie' => $ustensile->getCategorie(),
-            ':photos' => $ustensile->getPhotos(),
-            ':prix' => $ustensile->getPrix()
+            ':categorie' => $ustensile->getCategorie()->getId(),
+            ':photos' => $ustensile->getPhotos()->getId(),
+            ':prix' => $ustensile->getPrix(),
+            ':etat' => $ustensile->getEtat()
         ]);
     }
-}
+    
+    }

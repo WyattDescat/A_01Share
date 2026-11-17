@@ -19,7 +19,7 @@
          * Set the value of pdo
          *
          */ 
-        public function setPdo(?PDO $pdo): void // On définit la valeur de l'attribut pdo
+        public function setPdo(?PDO $pdo): void//   
         {
                 $this->pdo = $pdo;
         }

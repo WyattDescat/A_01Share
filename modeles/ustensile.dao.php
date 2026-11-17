@@ -23,7 +23,7 @@ class UstensileDao {
         $this->pdo = $pdo;
     }
 
-    public function findAll(){
+    public function findAll(){// Méthode pour récupérer tous les ustensiles de la base de données
         $sql = "SELECT * FROM ".PREFIXE_TABLE."ustensile";
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute();
@@ -31,7 +31,7 @@ class UstensileDao {
         return $ustensiles;
     }
 
-    public function hydrate(?array $tabAssoc){
+    public function hydrate(?array $tabAssoc){// Méthode pour hydrater un objet Ustensile à partir d'un tableau associatif
         $ustensile = new Ustensile($tabAssoc['id'],$tabAssoc['nom'],$tabAssoc['prix'],$tabAssoc ['etat'], null,null);
         
         $categorieDAO = new Ustensile_categorieDAO($this->pdo);
@@ -45,7 +45,7 @@ class UstensileDao {
         return $ustensile;
     }
 
-    public function hydrateAll(?array $tab): ?array{
+    public function hydrateAll(?array $tab): ?array{// Méthode pour hydrater un tableau d'objets Ustensile à partir d'un tableau associatif
         $ustensiles = [];
         foreach($tab as $tabAssoc){
             $ustensile = $this->hydrate($tabAssoc);
@@ -53,7 +53,7 @@ class UstensileDao {
         }
         return $ustensiles;
     }
-    public function ajoutUstensile(Ustensile $ustensile){
+    public function ajoutUstensile(Ustensile $ustensile){// Méthode pour ajouter un ustensile à la base de données
         $sql = "INSERT INTO ".PREFIXE_TABLE."ustensile (nom, idCategorie, idPhoto, prix, etat) VALUES (:nom, :categorie, :photos, :prix, :etat)";
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([

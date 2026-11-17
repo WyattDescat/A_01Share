@@ -66,4 +66,17 @@ class ControllerMarketPlace extends Controller{
 
         
     }
+            public function aficher(){
+        $id = $_GET['id'];
+
+        $managerUstensiles = new UstensileDao($this->getPdo());
+        $ustensile = $managerUstensiles->find($id);
+        $template = $this->getTwig()->load('page_ustensile.html.twig');
+        echo $template->render(array(
+            'menu' => 'page_ustensile',
+            'ustensile' => $ustensile
+            
+        ));
+        
+    }
 }

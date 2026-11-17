@@ -14,7 +14,7 @@
                         <p class="card-text">Catégorie: {{ ustensile.categorie.nom }}</p>
                         <p class="card-text">État: {{ ustensile.etat }}</p>
                         <p class="card-text">Prix: {{ ustensile.prix }} €</p>
-                        <a href="/*Liens vers la page de l'ustensile*/" class="btn-solid theme-primary">Page de l'ustensile</a>
+                        <a href="?controleur=MarketPlace&methode=aficher&id={{ ustensile.id }}" class="btn-solid theme-primary">Page de l'ustensile</a>
                     </div>
                 </section>
             {% endfor %}

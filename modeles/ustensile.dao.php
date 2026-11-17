@@ -23,6 +23,20 @@ class UstensileDao {
         $this->pdo = $pdo;
     }
 
+
+    
+    public function find(int $id): ?Ustensile{// Méthode pour trouver un ustensile par son ID
+        $sql = "SELECT * FROM ".PREFIXE_TABLE."ustensile WHERE id = :id";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([':id' => $id]);
+        $tabAssoc = $pdoStatement->fetch(PDO::FETCH_ASSOC);
+        if($tabAssoc){// Si un ustensile est trouvé, on retourne un objet Ustensile
+            return $this->hydrate($tabAssoc);
+        } else {
+            return null;
+        }
+    }
+
     public function findAll(){
         $sql = "SELECT * FROM ".PREFIXE_TABLE."ustensile";
         $pdoStatement = $this->pdo->prepare($sql);

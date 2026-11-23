@@ -1,0 +1,69 @@
+<?php
+
+class ControllerMarketPlace extends Controller{
+    public function __construct(\TWIG\Loader\FilesystemLoader $loader, \TWIG\Environment $twig){
+        parent::__construct($loader, $twig);
+    }
+    
+    
+    public function lister(){
+        // récupération des ustensiles de la base de données
+        $managerUstensiles = new UstensileDao($this->getPdo());
+        $tab = $managerUstensiles->findAll();
+        $ustensiles = $managerUstensiles->hydrateAll($tab);
+
+        $managerUstensileCategorie = new Ustensile_categorieDAO($this->getPdo());
+        $tabCategorie = $managerUstensileCategorie->findAll();
+        $ustensile_categories = $managerUstensileCategorie->hydrateAll($tabCategorie);
+
+        $managerPhoto = new photoDAO($this->getPdo());
+        $tabPhoto = $managerPhoto->findAll();
+        $photos = $managerPhoto->hydrateAll($tabPhoto);
+
+        $template = $this->getTwig()->load('marketPlace.html.twig');
+        echo $template->render(array(
+            'menu' => 'marketPlace',
+            'ustensiles' => $ustensiles,
+            'ustensile_categories' => $ustensile_categories,
+            'photos' => $photos
+        ));
+    }
+
+        public function importer(){// Méthode pour afficher le formulaire d'importation d'un ustensile
+        $template = $this->getTwig()->load('importer_ustensile.html.twig');
+        $managerUstensileCategorie = new Ustensile_categorieDAO($this->getPdo());
+        $tab = $managerUstensileCategorie->findAll();
+        $ustensile_categories = $managerUstensileCategorie->hydrateAll($tab);
+        echo $template->render(array(
+            'menu' => 'marketPlace',
+            'ustensile_categories' => $ustensile_categories,
+        ));
+    }
+    public function import(){
+        $nom = $_POST['nom'];
+        $categorie = $_POST['categorie'];
+        $managerUstensileCategorie = new Ustensile_categorieDAO($this->getPdo());
+        $categorie = $managerUstensileCategorie->findCategorieByName($categorie);// On récupère l'objet catégorie correspondant au nom de la catégorie sélectionnée
+        $prix = $_POST['prix'];
+        $etat = $_POST['etat'];
+        
+        $nomFichier = $_FILES['photo']['name'];
+        $cheminTemporaire = $_FILES['photo']['tmp_name'];// On récupère le chemin temporaire du fichier téléchargé
+        $cheminDestination = 'upload/ustensiles/' . $nomFichier;
+        move_uploaded_file($cheminTemporaire, $cheminDestination);// On déplace le fichier téléchargé vers le dossier de destination
+           
+        $photo = new photo(null, $cheminDestination);// On crée un nouvel objet photo avec le chemin de la photo téléchargée
+        $managerPhoto = new photoDAO($this->getPdo());// On crée un nouvel objet photoDAO pour gérer les photos dans la base de données
+        $managerPhoto->ajoutPhoto($photo);// On ajoute la photo à la base de données et on récupère l'ID généré par la base de données pour l'objet photo
+
+
+        $ustensile = new Ustensile(null, $nom, $prix, $etat, $categorie, $photo);// On crée un nouvel ustensile avec les données du formulaire sans la photo pour l'instant
+  
+        $managerUstensiles = new UstensileDao($this->getPdo());
+        $managerUstensiles->ajoutUstensile($ustensile); // On ajoute l'ustensile à la base de données sans la photo pour l'instant
+        
+        header('Location: ?controleur=MarketPlace&methode=lister');
+
+        
+    }
+}

@@ -1,0 +1,8 @@
+config_perso.php
+config.yml
+/node_modules
+/vendor
+/vendor/php-ffmpeg
+/getID3-master
+*.sql
+/bin

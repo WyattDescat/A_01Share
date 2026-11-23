@@ -1,0 +1,27 @@
+{% extends "base_template.html.twig" %}
+
+{% block title %} Market Place  - {{ constant('WEBSITE_TITLE')}}  {% endblock %}
+
+{% block content %}
+    <main class="container">
+        <div class="grid text-center grid-cols-3">
+            
+            {% for ustensile in ustensiles %}
+                <section class="card" style="max-width: 320px">
+                    <img src="{{ ustensile.photos.chemin }}" class="card-img-top" alt="{{  ustensile.photos.chemin }}">
+                    <div class="card-body">
+                        <h4 class="card-title">{{ ustensile.nom }}</h4>
+                        <p class="card-text">Catégorie: {{ ustensile.categorie.nom }}</p>
+                        <p class="card-text">État: {{ ustensile.etat }}</p>
+                        <p class="card-text">Prix: {{ ustensile.prix }} €</p>
+                        <a href="/*Liens vers la page de l'ustensile*/" class="btn-solid theme-primary">Page de l'ustensile</a>
+                    </div>
+                </section>
+            {% endfor %}
+
+        </div>
+        <a href="?controleur=marketPlace&methode=importer" class="btn-solid theme-primary">Importer un ustensile</a>
+    </main>
+
+
+{% endblock %}

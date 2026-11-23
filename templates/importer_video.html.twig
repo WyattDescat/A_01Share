@@ -5,16 +5,16 @@
 {% block content %}
     <div class="container justify-content-center d-flex p-10">
         <section class="card" style="max-width: 1000px">
-            <form action="index.php?controleur=video&methode=upload" method="post">
+            <form method="POST" action="?controleur=video&methode=import" enctype="multipart/form-data">
                 <!--Modifier le form pour réaliser l'importation-->
                 <div class="card-body">
                     <h4 class="card-title">Importer une vidéo</h4>
                     <div class="form-field">
-                        <input class="form-control" type="file" id="chemin">
+                        <input class="form-control" type="file" name="chemin">
                     </div>
                     <div class="form-field">
                         <label for="libelle" class="form-field">Titre de la vidéo</label>
-                        <input class="form-control" type="text" id="libelle">
+                        <input class="form-control" type="text" id="libelle" name="libelle">
                     </div>
                     <div class="form-field">
                         <label>Catégorie</label>
@@ -36,14 +36,17 @@
                     </div>
                     <div class="form-field">
                         <label for="description" class="form-label">Description</label>
-                        <textarea class="form-control" id="description"></textarea>
+                        <textarea class="form-control" name="description"></textarea>
                     </div>
                     <div>
-                        <input class="btn-solid theme-primary" type="submit" value="Importer">
+                        <input  class="btn-solid theme-primary" type="submit" value="Importer">
                     </div>
                 </div>
             </form>
         </section>
     </div>
 
+{% endblock %}
+{% block js %}
+    <script type="module" src="JS/importer.js"></script>
 {% endblock %}

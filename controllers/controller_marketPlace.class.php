@@ -46,7 +46,8 @@ class ControllerMarketPlace extends Controller{
         $categorie = $managerUstensileCategorie->findCategorieByName($categorie);// On récupère l'objet catégorie correspondant au nom de la catégorie sélectionnée
         $prix = $_POST['prix'];
         $etat = $_POST['etat'];
-        
+        $description = $_POST['description'];
+
         $nomFichier = $_FILES['photo']['name'];
         $cheminTemporaire = $_FILES['photo']['tmp_name'];// On récupère le chemin temporaire du fichier téléchargé
         $cheminDestination = 'upload/ustensiles/' . $nomFichier;
@@ -57,7 +58,7 @@ class ControllerMarketPlace extends Controller{
         $managerPhoto->ajoutPhoto($photo);// On ajoute la photo à la base de données et on récupère l'ID généré par la base de données pour l'objet photo
 
 
-        $ustensile = new Ustensile(null, $nom, $prix, $etat, $categorie, $photo);// On crée un nouvel ustensile avec les données du formulaire sans la photo pour l'instant
+        $ustensile = new Ustensile(null, $nom, $prix, $etat, $categorie, $photo, $description);// On crée un nouvel ustensile avec les données du formulaire sans la photo pour l'instant
   
         $managerUstensiles = new UstensileDao($this->getPdo());
         $managerUstensiles->ajoutUstensile($ustensile); // On ajoute l'ustensile à la base de données sans la photo pour l'instant

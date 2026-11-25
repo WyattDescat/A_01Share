@@ -4,8 +4,27 @@
 {% block content %}
 
 
+<main class="container">
+        <div class="grid text-center grid-cols-2">
+            <div>
+                <img src="{{ ustensile.photos.chemin }}" class="img-fluid" alt="{{  ustensile.photos.chemin }}">
+                <h1>{{ ustensile.nom }}</h1>
+                <p>Prix: {{ ustensile.prix }} €</p>
+                <p>État: {{ ustensile.etat }}</p>
+                <p>Catégorie: {{ ustensile.categorie.nom }}</p>
+                <p>{{ ustensile.description }}</p>
+            </div>
+            <div class="grid text-center grid-cols-3">
+                
+
+                    <div><button class="btn-solid theme-primary">Acheter</button></div>
+                    <div><button class="btn-solid theme-primary">Entrer en contact</button></div>
 
 
+            </div>
+        </div>    
+
+</main>
 
 
 

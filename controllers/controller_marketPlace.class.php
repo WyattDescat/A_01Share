@@ -67,7 +67,7 @@ class ControllerMarketPlace extends Controller{
 
         
     }
-            public function aficher(){
+            public function afficher(){
         $id = $_GET['id'];
 
         $managerUstensiles = new UstensileDao($this->getPdo());

@@ -48,25 +48,45 @@ class ControllerVideo extends Controller
         $libelle = $_POST['libelle'];
         $categorie = $_POST['categorie'];
         $description = $_POST['description'];
+        echo "<br>ALLO";
 
-        if (pathinfo($videoFile['name'])['extension'] == "mp4") {
-            if (is_uploaded_file($videoFile['tmp_name'])) {
+        if ($videoFile['error'] !== UPLOAD_ERR_OK) {
+            $errors = [
+                UPLOAD_ERR_INI_SIZE   => 'La vidéo dépasse la limite upload_max_filesize du serveur.',
+                UPLOAD_ERR_FORM_SIZE  => 'La vidéo dépasse la taille maximale autorisée par le formulaire.',
+                UPLOAD_ERR_PARTIAL    => 'La vidéo n’a été que partiellement transférée.',
+                UPLOAD_ERR_NO_FILE    => 'Aucun fichier sélectionné.',
+                UPLOAD_ERR_NO_TMP_DIR => 'Dossier temporaire manquant sur le serveur.',
+                UPLOAD_ERR_CANT_WRITE => 'Impossible d’écrire le fichier sur le disque.',
+            ];
+            exit($errors[$videoFile['error']] ?? 'Erreur inconnue lors de l’upload.');
+        }
+
+        if (true) {
+            echo "<br>JE SUIS DANS LA PREMIERE CONDITION";
+            if (is_uploaded_file($_FILES['video']['tmp_name'])) {
+                echo $_FILES['video']['tmp_name'];
                 // Vérification du format de fichier
-                if (pathinfo($videoFile['tmp_name'])['extension'] == "mp4") {
-                    $id = random_int(0, 9999999999); // génère un nom aléatoire
-                    while (file_exists("upload/video/$id.mp4")) {
-                        $id = random_int(0, 9999999999);
-                    }
-                    $videoPath = "upload/video/" . $id . pathinfo($videoFile['tmp_name'])['extension'];
-                    move_uploaded_file($videoFile['tmp_name'], $videoPath);
+                // if (pathinfo($videoFile['tmp_name'])['extension'] == "mp4") {
+                //     $id = random_int(0, 9999999999); // génère un nom aléatoire
+                //     while (file_exists("upload/video/$id.mp4")) {
+                //         $id = random_int(0, 9999999999);
+                //     }
+                $videoPath = "upload/videos/test.mp4";
+                echo $videoPath;
+                // $videoPath = "upload/video/" . $id . pathinfo($videoFile['tmp_name'])['extension'];
+                move_uploaded_file($videoFile['tmp_name'], $videoPath);
+                // if (!move_uploaded_file($videoFile['tmp_name'], $videoPath)) {
+                //     throw new Exception("Upload échoué !");
+                // }
 
-                    // Insertion dans la BD
-                    $video = new Video($id, $libelle, $description, null/*Faudra réussir à calculer la durée*/, $categorie, $videoPath, 0);
-                    $managerVideo = new VideoDao(Bd::getInstance()->getConnexion());
-                    $managerVideo->ajoutVideo($video);
-                    echo '<body onLoad="alert(\'Upload réussi\')">';
-                    echo '<meta http-equiv="refresh" content="0;URL=?controleur=video&methode=lister">';
-                }
+                // Insertion dans la BD
+                // $video = new Video($id, $libelle, $description, null/*Faudra réussir à calculer la durée*/, $categorie, $videoPath, 0);
+                // $managerVideo = new VideoDao(Bd::getInstance()->getConnexion());
+                // $managerVideo->ajoutVideo($video);
+                echo '<body onLoad="alert(\'Upload réussi\')">';
+                echo '<meta http-equiv="refresh" content="0;URL=?controleur=video&methode=lister">';
+                // }
             }
         } else {
             echo '<body onLoad="alert(\'Format de vidéo invalide\')">';

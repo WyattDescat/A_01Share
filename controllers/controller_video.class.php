@@ -1,17 +1,18 @@
 <?php
-require_once 'vendor/autoload.php';
 class ControllerVideo extends Controller{
     public function __construct(\TWIG\Loader\FilesystemLoader $loader, \TWIG\Environment $twig){
         parent::__construct($loader, $twig);
     }
-    
-    public function afficher(){
+
+    public function afficher()
+    {
         $template = $this->getTwig()->load('index.html.twig');
         echo $template->render(array(
             'menu' => 'accueil'
         ));
     }
-    public function lister(){
+    public function lister()
+    {
         // récupération des vidéos
         $managerVideo = new VideoDao($this->getPdo());
         $tab = $managerVideo->findAll();
@@ -25,9 +26,9 @@ class ControllerVideo extends Controller{
         ));
     }
 
-    public function importer(){
-        
-        
+    public function importer()
+    {
+        // Menu d'importation de la video
         $template = $this->getTwig()->load('importer_video.html.twig');
         // Affichage de la page
         echo $template->render(array(
@@ -35,15 +36,61 @@ class ControllerVideo extends Controller{
         ));
     }
     public function import(){
-        $managerVideo = new VideoDao($this->getPdo());
+        // Logique d'upload de la vidéo sur le serveur (fait en branche)
+        echo "upload video";
+        $videoFile = $_FILES['video'];
+        var_dump($videoFile);
+        $libelle = $_POST['libelle'];
+        $categorie = $_POST['categorie'];
+        $description = $_POST['description'];
+        echo "<br>ALLO";
 
-        require_once('getID3-master/getid3/getid3.php');
-        $getID3 = new getID3();
-        $filename= $_POST['chemin'];
-        var_dump($filename);
-        $fileinfo = $getID3->analyze($filename);
-        $duree = $fileinfo['playtime_seconds'];
+        if ($videoFile['error'] !== UPLOAD_ERR_OK) {
+            $errors = [
+                UPLOAD_ERR_INI_SIZE   => 'La vidéo dépasse la limite upload_max_filesize du serveur.',
+                UPLOAD_ERR_FORM_SIZE  => 'La vidéo dépasse la taille maximale autorisée par le formulaire.',
+                UPLOAD_ERR_PARTIAL    => 'La vidéo n’a été que partiellement transférée.',
+                UPLOAD_ERR_NO_FILE    => 'Aucun fichier sélectionné.',
+                UPLOAD_ERR_NO_TMP_DIR => 'Dossier temporaire manquant sur le serveur.',
+                UPLOAD_ERR_CANT_WRITE => 'Impossible d’écrire le fichier sur le disque.',
+            ];
+            exit($errors[$videoFile['error']] ?? 'Erreur inconnue lors de l’upload.');
+        }
 
-        //$managerVideo->upload(new Video(null, $_POST['libelle'], $_POST['description'], $duree, $_POST['categorie'], $cheminVideo, 1));
+        if (true) {
+            echo "<br>JE SUIS DANS LA PREMIERE CONDITION";
+            if (is_uploaded_file($_FILES['video']['tmp_name'])) {
+                echo $_FILES['video']['tmp_name'];
+                //Vérification du format de fichier
+                var_dump($videoFile);
+                //if (pathinfo($videoFile['tmp_name'])['extension'] == "mp4") {
+                    $id = random_int(0, 9999999999); // génère un nom aléatoire
+                    while (file_exists("upload/video/$id.mp4")) {
+                       $id = random_int(0, 9999999999);
+                    }
+                
+                $videoPath = dirname(__DIR__) . "/upload/videos/" . $id . ".mp4";
+                echo $videoPath;
+                if (!move_uploaded_file($videoFile['tmp_name'], $videoPath)) {
+                    throw new Exception("Upload échoué !");
+                }
+
+                // Insertion dans la BD
+                $managerVideo = new VideoDao($this->getPdo());
+
+                require_once('getID3-master/getid3/getid3.php');
+                $getID3 = new getID3();
+                $fileinfo = $getID3->analyze($videoPath);
+                $duree = $fileinfo['playtime_seconds'];
+                echo "<br>" . $duree;
+                $managerVideo->ajoutVideo(new Video(null, $libelle, $description, $duree,  $videoPath, 0));
+                echo '<body onLoad="alert(\'Upload réussi\')">';
+                echo '<meta http-equiv="refresh" content="0;URL=?controleur=video&methode=lister">';
+                }
+        } else {
+            echo '<body onLoad="alert(\'Format de vidéo invalide\')">';
+            echo '<meta http-equiv="refresh" content="0;URL=?controleur=video&methode=importer">';
+        }
+          
     }
 }

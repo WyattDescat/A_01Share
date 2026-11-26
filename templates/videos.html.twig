@@ -7,16 +7,15 @@
         <aside class="d-flex flex-column" >
             <h2>Le profil de l'auteur</h2>
             <div>
-                {% for video in videos %}
-                    <p>Nom de la recette : {{ video.libelle }}</p>
-                    <p>Description de la recette : {{ video.description }}</p>
-                    <p>Categorie de la recette : {{ video.categorie }}</p>
-                {% endfor %}
-                    {{ dump(videos) }}
+                <p>{{ video.libelle }}</p>
+                <p>{{ video.description }}</p>
             </div>
         </aside>
         <section class="d-flex align-items-center justify-content-center">
-            <iframe id="video" width="478" height="849" src="https://www.youtube.com/embed/mN-UgHhBnik" title="Le Tacos Raclette parfait pour l’hiver ! ❄️" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <video width="478" height="849" controls>
+                <source src="{{ video.cheminVideo }}" type="video/mp4">
+                Impossible de lire la vidéo. Votre navigateur ne supporte pas le format vidéo.
+            </video>
         </section>
         <aside class="d-flex flex-column justify-content-between">
             <div class="d-flex justify-content-end">
@@ -24,35 +23,35 @@
                 <button class="btn-solid theme-primary" id="button-suivant"><i class="fa-solid fa-angle-down"></i></button>
             </div>
             <div class="d-flex justify-content-end">
-                <a href="index.php?controleur=video&methode=importer"><button class="btn-solid theme-primary">Importer une vidéo</button></a>
+                <a href="?controleur=MarketPlace&methode=afficherUneVideo&id=2"><button class="btn-solid theme-primary">Importer une vidéo</button></a>
                 <button class="btn-solid theme-primary">Signaler cette vidéo</button>
             </div>
         </aside>
     </main>
 
-    <script>
-        const video = document.getElementById('video');
-        const btnSuivant = document.getElementById('button-suivant');
-        const btnPrecedent = document.getElementById('button-precedent')
+    // <script>
+    //     const video = document.getElementById('video');
+    //     const btnSuivant = document.getElementById('button-suivant');
+    //     const btnPrecedent = document.getElementById('button-precedent')
 
-        //liste des vidéos
-        const videoPrecedente = video.src
-        const videoSuivante = "https://www.youtube.com/embed/8eUAwCyrUZo"; //video exemple
+    //     //liste des vidéos
+    //     const videoPrecedente = video.src
+    //     const videoSuivante = "https://www.youtube.com/embed/8eUAwCyrUZo"; //video exemple
 
 
-        //pour passer entre les vidéos, il faudra créer un tableau avec toutes les vidéos (ou une liste (on verra)) 
-        // et gérer l'index pour passer à la suivante ou précédente
-        //passer à la vidéo suivante au clic sur le bouton
-        btnSuivant.addEventListener('click', () => {
-            video.src = videoSuivante; //changer l'index pour passer à la vidéo suivante
-        });
+    //     //pour passer entre les vidéos, il faudra créer un tableau avec toutes les vidéos (ou une liste (on verra)) 
+    //     // et gérer l'index pour passer à la suivante ou précédente
+    //     //passer à la vidéo suivante au clic sur le bouton
+    //     btnSuivant.addEventListener('click', () => {
+    //         video.src = videoSuivante; //changer l'index pour passer à la vidéo suivante
+    //     });
 
-        //revenir à la vidéo précédente au clic sur le bouton
-        btnPrecedent.addEventListener('click', () => {
-            video.src = videoPrecedente; //changer l'index pour revenir à la vidéo précédente
-        });
+    //     //revenir à la vidéo précédente au clic sur le bouton
+    //     btnPrecedent.addEventListener('click', () => {
+    //         video.src = videoPrecedente; //changer l'index pour revenir à la vidéo précédente
+    //     });
 
-    </script>
+    // </script>
     <script src="https://kit.fontawesome.com/dbe0e81f3b.js" crossorigin="anonymous"></script>
 
 

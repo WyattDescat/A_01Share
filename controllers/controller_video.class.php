@@ -40,12 +40,10 @@ class ControllerVideo extends Controller{
         require_once('getID3-master/getid3/getid3.php');
         $getID3 = new getID3();
         $filename= $_POST['chemin'];
+        var_dump($filename);
         $fileinfo = $getID3->analyze($filename);
         $duree = $fileinfo['playtime_seconds'];
 
-
-        $cheminVideo = $_POST['chemin'];
-        $libelle = $_POST['libelle']; 
-        $managerVideo->upload(new Video(null, $_POST['libelle'], $_POST['description'], $duree, $_POST['categorie'], $cheminVideo, 1));
+        //$managerVideo->upload(new Video(null, $_POST['libelle'], $_POST['description'], $duree, $_POST['categorie'], $cheminVideo, 1));
     }
 }

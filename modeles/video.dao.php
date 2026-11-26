@@ -49,9 +49,10 @@ class VideoDao {
     }
 
     public function ajoutVideo(Video $video){
-        $sql = "INSERT INTO ". PREFIXE_TABLE ."video (libelle, description, duree, cheminVideo, nbVues, idAuteur, idCategorie) VALUES (:libelle, :description, :duree, :cheminVideo, :nbVues, :idAuteur, :idCategorie)";
+        $sql = "INSERT INTO ". PREFIXE_TABLE ."video (id, libelle, description, duree, cheminVideo, nbVues, idAuteur, idCategorie) VALUES (:id, :libelle, :description, :duree, :cheminVideo, :nbVues, :idAuteur, :idCategorie)";
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([
+            ":id" =>$video->getId(),
             ":libelle" => $video->getLibelle(),
             ":description" => $video->getDescription(),
             ":duree" => $video->getDuree(),

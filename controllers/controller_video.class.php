@@ -83,7 +83,7 @@ class ControllerVideo extends Controller{
                 $fileinfo = $getID3->analyze($videoPath);
                 $duree = $fileinfo['playtime_seconds'];
                 echo "<br>" . $duree;
-                $managerVideo->ajoutVideo(new Video(null, $libelle, $description, $duree,  $videoPath, 0));
+                $managerVideo->ajoutVideo(new Video($id, $libelle, $description, $duree,  $videoPath, 0));
                 echo '<body onLoad="alert(\'Upload réussi\')">';
                 echo '<meta http-equiv="refresh" content="0;URL=?controleur=video&methode=lister">';
                 }

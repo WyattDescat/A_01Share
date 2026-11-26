@@ -10,12 +10,11 @@
                 <div class="card-body">
                     <h4 class="card-title">Importer une vidéo</h4>
                     <div class="form-field">
-                        <input class="form-control" type="file" name="video">
-                        <label for="video" class="">Formats supportés : MP4</label>
+                        <input class="form-control" type="file" name="chemin" accept="video/mp4">
                     </div>
                     <div class="form-field">
                         <label for="libelle" class="form-field">Titre de la vidéo</label>
-                        <input class="form-control" type="text" name="libelle">
+                        <input class="form-control" type="text" id="libelle" name="libelle" placeholder="Ex: Comment cuisiner un steak...">
                     </div>
                     <div class="form-field">
                         <label>Catégorie</label>
@@ -37,10 +36,10 @@
                     </div>
                     <div class="form-field">
                         <label for="description" class="form-label">Description</label>
-                        <textarea class="form-control" name="description"></textarea>
+                        <textarea class="form-control" name="description" min="2" max="200" placeholder="Ex: Je vous montre comment cuire un steack..."></textarea>
                     </div>
                     <div>
-                        <input  class="btn-solid theme-primary" type="submit" value="Importer">
+                        <input  class="btn-solid theme-primary" type="submit" value="Importer" >
                     </div>
                 </div>
             </form>

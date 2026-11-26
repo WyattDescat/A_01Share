@@ -14,7 +14,7 @@
                     </div>
                     <div class="form-field">
                         <label for="libelle" class="form-field">Titre de l'ustensile</label>
-                        <input class="form-control" type="text" id="nom" name="nom">
+                        <input class="form-control" type="text" id="nom" name="nom" min="2" max="50" placeholder="Ex: Couteau de cuisine...">
                     </div>
                     <div class="form-field">
                         <label>Catégorie</label>
@@ -38,11 +38,15 @@
                     </div>
                     <div class="form-field">
                         <label for="libelle" class="form-field">État de l'ustensile</label>
-                        <input class="form-control" type="text" id="etat" name="etat">
+                        <input class="form-control" type="text" id="etat" name="etat" min="2" max="50" placeholder="Ex: Parfait état...">
+                    </div>
+                    <div class="form-field">
+                        <label for="description" class="form-field">Description de l'ustensile</label>
+                        <textarea class="form-control" id="description" name="description" min="2" max="255" placeholder="Ex: Un couteau bien aiguisé..."></textarea>
                     </div>
                     <div class="form-field">
                         <label for="prix" class="form-field">Prix de l'ustensile</label>
-                        <input class="form-control" type="number" id="prix" name="prix" step="0.01">
+                        <input class="form-control" type="number" id="prix" name="prix" step="0.01" min="0" placeholder="Ex: 20 ...">
                     </div>
                     <div>
                         <input class="btn-solid theme-primary" type="submit" value="Importer" >

@@ -23,7 +23,21 @@ class UstensileDao {
         $this->pdo = $pdo;
     }
 
-    public function findAll(){// Méthode pour récupérer tous les ustensiles de la base de données
+
+    
+    public function find(int $id): ?Ustensile{// Méthode pour trouver un ustensile par son ID
+        $sql = "SELECT * FROM ".PREFIXE_TABLE."ustensile WHERE id = :id";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([':id' => $id]);
+        $tabAssoc = $pdoStatement->fetch(PDO::FETCH_ASSOC);
+        if($tabAssoc){// Si un ustensile est trouvé, on retourne un objet Ustensile
+            return $this->hydrate($tabAssoc);
+        } else {
+            return null;
+        }
+    }
+
+    public function findAll(){
         $sql = "SELECT * FROM ".PREFIXE_TABLE."ustensile";
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute();
@@ -31,8 +45,8 @@ class UstensileDao {
         return $ustensiles;
     }
 
-    public function hydrate(?array $tabAssoc){// Méthode pour hydrater un objet Ustensile à partir d'un tableau associatif
-        $ustensile = new Ustensile($tabAssoc['id'],$tabAssoc['nom'],$tabAssoc['prix'],$tabAssoc ['etat'], null,null);
+    public function hydrate(?array $tabAssoc){
+        $ustensile = new Ustensile($tabAssoc['id'],$tabAssoc['nom'],$tabAssoc['prix'],$tabAssoc ['etat'], null,null, $tabAssoc['description']);
         
         $categorieDAO = new Ustensile_categorieDAO($this->pdo);
         $categorie = $categorieDAO->findCategorieById($tabAssoc['idCategorie']);
@@ -53,15 +67,16 @@ class UstensileDao {
         }
         return $ustensiles;
     }
-    public function ajoutUstensile(Ustensile $ustensile){// Méthode pour ajouter un ustensile à la base de données
-        $sql = "INSERT INTO ".PREFIXE_TABLE."ustensile (nom, idCategorie, idPhoto, prix, etat) VALUES (:nom, :categorie, :photos, :prix, :etat)";
+    public function ajoutUstensile(Ustensile $ustensile){
+        $sql = "INSERT INTO ".PREFIXE_TABLE."ustensile (nom, idCategorie, idPhoto, prix, etat, description) VALUES (:nom, :categorie, :photos, :prix, :etat, :description)";// On prépare la requête SQL pour insérer un nouvel ustensile dans la base de données sans l'id car auto incrémenté
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([
             ':nom' => $ustensile->getNom(),
             ':categorie' => $ustensile->getCategorie()->getId(),
             ':photos' => $ustensile->getPhotos()->getId(),
             ':prix' => $ustensile->getPrix(),
-            ':etat' => $ustensile->getEtat()
+            ':etat' => $ustensile->getEtat(),
+            ':description' => $ustensile->getDescription()
         ]);
     }
     

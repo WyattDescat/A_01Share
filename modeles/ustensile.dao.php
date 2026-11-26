@@ -68,7 +68,7 @@ class UstensileDao {
         return $ustensiles;
     }
     public function ajoutUstensile(Ustensile $ustensile){
-        $sql = "INSERT INTO ".PREFIXE_TABLE."ustensile (nom, idCategorie, idPhoto, prix, etat, description) VALUES (:nom, :categorie, :photos, :prix, :etat, :description)";
+        $sql = "INSERT INTO ".PREFIXE_TABLE."ustensile (nom, idCategorie, idPhoto, prix, etat, description) VALUES (:nom, :categorie, :photos, :prix, :etat, :description)";// On prépare la requête SQL pour insérer un nouvel ustensile dans la base de données sans l'id car auto incrémenté
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([
             ':nom' => $ustensile->getNom(),

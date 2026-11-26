@@ -47,4 +47,18 @@ class VideoDao {
         }
         return $videos;
     }
+
+    public function upload(Video $video){
+        //echo $video->getDuree();
+        // $sql = "INSERT INTO ". PREFIXE_TABLE. "video (libelle, description, duree, categorie, cheminVideo, nbVues) VALUES (:libelle, :description, :duree, :categorie, :cheminVideo, :nbVues)";
+        // $pdoStatement = $this->pdo->prepare($sql);
+        // $pdoStatement->execute([
+        //     ':libelle' => $video->getLibelle(),
+        //     ':description' => $video->getDescription(),
+        //     ':duree' => $video->getDuree(),
+        //     ':categorie' => $video->getCategorie(),
+        //     ':cheminVideo' => $video->getCheminVideo(),
+        //     ':nbVues' => $video->getNbVues()
+        // ]);
+    }
 }

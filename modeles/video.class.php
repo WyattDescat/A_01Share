@@ -4,14 +4,14 @@ class Video {
     private ?int $id;
     private ?string $libelle;
     private ?string $description;
-    private ?string $duree;
+    private ?float $duree;
     private ?int $categorie;
     private ?string $cheminVideo;
     private ?int $nbVues;
     // Rajouter un attribut Utilisateur
 
 
-    public function __construct(?int $id=null, ?string $libelle=null, ?string $description=null, ?string $duree=null, ?string $cheminAcces=null, ?int $nbVus=null, ?int $categorie=null){
+    public function __construct(?int $id=null, ?string $libelle=null, ?string $description=null, ?float $duree=null, ?string $cheminAcces=null, ?int $nbVus=null, ?int $categorie=null){
         $this->id = $id;
         $this->libelle = $libelle;
         $this->description = $description;
@@ -61,7 +61,7 @@ class Video {
     /**
      * Get the value of duree
      */ 
-    public function getDuree(): ?int
+    public function getDuree(): ?float
     {
         return $this->duree;
     }
@@ -70,7 +70,7 @@ class Video {
      * Set the value of duree
 
      */ 
-    public function setDuree(?int $duree): void
+    public function setDuree(?float $duree): void
     {
         $this->duree = $duree;
 

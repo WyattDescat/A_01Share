@@ -36,9 +36,9 @@
                     </ul>
                     {% if menu!='accueil'%}
                     <form class="hstack gap-2" role="search">
-                    <input class="form-control" type="search" placeholder="Search" aria-label="Search"/>
+                    <input class="form-control" type="search" placeholder="Rechercher..." aria-label="Search"/>
                     <button class="btn-solid btn-icon theme-secondary" type="submit">
-                        <svg class="bi" width="16" height="16"><use href="#search" /></svg>
+                        <i class="fa-solid fa-magnifying-glass"></i>
                     </button>
                     </form>
                     {% endif %}
@@ -65,4 +65,5 @@
     </footer>
 {% block js %}{% endblock %}
 </body>
+<script src="https://kit.fontawesome.com/dbe0e81f3b.js" crossorigin="anonymous"></script>
 </html>

@@ -26,6 +26,18 @@ class VideoDao {
         $this->pdo = $pdo;
     }
 
+    public function find(int $id): ?Video{// Méthode pour trouver un video par son ID
+        $sql = "SELECT * FROM ".PREFIXE_TABLE."video WHERE id = :id";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([':id' => $id]);
+        $tabAssoc = $pdoStatement->fetch(PDO::FETCH_ASSOC);
+        if($tabAssoc){// Si une video est trouvé, on retourne un objet Video
+            return $this->hydrate($tabAssoc);
+        } else {
+            return null;
+        }
+    }
+
     public function findAll(){
         $sql = "SELECT * FROM ".PREFIXE_TABLE."video";
         $pdoStatement = $this->pdo->prepare($sql);
@@ -59,7 +71,7 @@ class VideoDao {
             ":cheminVideo" => $video->getCheminVideo(),
             ":nbVues" => $video->getNbVues(),
             ":idAuteur" => 1,
-            ":idCategorie" => 1
+            ":idCategorie" => $video->getCategorie()
         ]);
     }
 }

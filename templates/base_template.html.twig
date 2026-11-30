@@ -28,7 +28,7 @@
                 <div class="drawer-body mb-2 md:mb-0">
                     <ul class="nav navbar-nav me-auto">
                     <li class="nav-item">
-                        <a class="nav-link {% if menu=='video' %} active {% endif %}" aria-current="page" href="./?controleur=video&methode=lister">Vidéos</a>
+                        <a class="nav-link {% if menu=='video' %} active {% endif %}" aria-current="page" href="./?controleur=video&methode=afficherUneVideo&id=1">Vidéos</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link {% if menu=='ustensiles' %} active {% endif %}" href="?controleur=marketPlace&methode=lister">Marketplace</a>
@@ -38,7 +38,7 @@
                     <form class="hstack gap-2" role="search">
                     <input class="form-control" type="search" placeholder="Rechercher..." aria-label="Search"/>
                     <button class="btn-solid btn-icon theme-secondary" type="submit">
-                        <svg class="bi" width="16" height="16"><use href="#search" /></svg>
+                        <i class="fa-solid fa-magnifying-glass"></i>
                     </button>
                     </form>
                     {% endif %}
@@ -70,4 +70,5 @@
     </footer>
 {% block js %}{% endblock %}
 </body>
+<script src="https://kit.fontawesome.com/dbe0e81f3b.js" crossorigin="anonymous"></script>
 </html>

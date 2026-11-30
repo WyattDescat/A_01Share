@@ -38,12 +38,17 @@ class ControllerVideo extends Controller{
     public function import(){
         // Logique d'upload de la vidéo sur le serveur (fait en branche)
         echo "upload video";
-        $videoFile = $_FILES['video'];
+        $videoFile = $_FILES['chemin'];
         var_dump($videoFile);
         $libelle = $_POST['libelle'];
         $categorie = $_POST['categorie'];
         $description = $_POST['description'];
-        echo "<br>ALLO";
+        
+        // Récupération de la catégorie de la vidéo
+        $managerVideoCategorie = new VideoCategorieDao($this->getPdo());
+        $tab = $managerVideoCategorie->findId($categorie);
+        $videoCategorie = $managerVideoCategorie->hydrateId($tab);
+        $idVideoCategorie = $videoCategorie->getId();
 
         if ($videoFile['error'] !== UPLOAD_ERR_OK) {
             $errors = [
@@ -58,15 +63,14 @@ class ControllerVideo extends Controller{
         }
 
         if (true) {
-            echo "<br>JE SUIS DANS LA PREMIERE CONDITION";
-            if (is_uploaded_file($_FILES['video']['tmp_name'])) {
-                echo $_FILES['video']['tmp_name'];
+            if (is_uploaded_file($_FILES['chemin']['tmp_name'])) {
+                echo $_FILES['chemin']['tmp_name'];
                 //Vérification du format de fichier
                 var_dump($videoFile);
                 //if (pathinfo($videoFile['tmp_name'])['extension'] == "mp4") {
-                    $id = random_int(0, 9999999999); // génère un nom aléatoire
+                    $id = random_int(0, 2147483647); // génère un nom aléatoire
                     while (file_exists("upload/video/$id.mp4")) {
-                       $id = random_int(0, 9999999999);
+                       $id = random_int(0, 2147483647);
                     }
                 
                 $videoPath = dirname(__DIR__) . "/upload/videos/" . $id . ".mp4";
@@ -83,7 +87,7 @@ class ControllerVideo extends Controller{
                 $fileinfo = $getID3->analyze($videoPath);
                 $duree = $fileinfo['playtime_seconds'];
                 echo "<br>" . $duree;
-                $managerVideo->ajoutVideo(new Video($id, $libelle, $description, $duree,  $videoPath, 0));
+                $managerVideo->ajoutVideo(new Video($id, $libelle, $description, $duree,  $videoPath, 0, $idVideoCategorie));
                 echo '<body onLoad="alert(\'Upload réussi\')">';
                 echo '<meta http-equiv="refresh" content="0;URL=?controleur=video&methode=lister">';
                 }

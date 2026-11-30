@@ -22,6 +22,9 @@ require_once 'modeles/bd.class.php';
 require_once 'modeles/video.class.php';
 require_once 'modeles/video.dao.php';
 
+require_once 'modeles/video_categorie.class.php';
+require_once 'modeles/video_categorie.dao.php';
+
 require_once 'modeles/ustensile.class.php';
 require_once 'modeles/ustensile.dao.php';
 

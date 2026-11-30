@@ -71,7 +71,7 @@ class VideoDao {
             ":cheminVideo" => $video->getCheminVideo(),
             ":nbVues" => $video->getNbVues(),
             ":idAuteur" => 1,
-            ":idCategorie" => 1
+            ":idCategorie" => $video->getCategorie()
         ]);
     }
 }

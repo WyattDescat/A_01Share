@@ -12,18 +12,18 @@
             </div>
         </aside>
         <section class="d-flex align-items-center justify-content-center">
-            <video width="478" height="849" controls>
+            <video autoplay width="478" height="849" controls>
                 <source src="{{ video.cheminVideo }}" type="video/mp4">
                 Impossible de lire la vidéo. Votre navigateur ne supporte pas le format vidéo.
             </video>
         </section>
         <aside class="d-flex flex-column justify-content-between">
             <div class="d-flex justify-content-end">
-                <button class="btn-solid theme-primary" id="button-precedent"><i class="fa-solid fa-angle-up"></i></button>
-                <button class="btn-solid theme-primary" id="button-suivant"><i class="fa-solid fa-angle-down"></i></button>
+                <a href="./?controleur=video&methode=afficherUneVideo&id=1"><button class="btn-solid theme-primary" id="button-precedent"><i class="fa-solid fa-angle-up"></i></button></a>
+                <a href="./?controleur=video&methode=afficherUneVideo&id=2"><button class="btn-solid theme-primary" id="button-suivant"><i class="fa-solid fa-angle-down"></i></button></a>
             </div>
             <div class="d-flex justify-content-end">
-                <a href="?controleur=MarketPlace&methode=afficherUneVideo&id=2"><button class="btn-solid theme-primary">Importer une vidéo</button></a>
+                <a href="./?controleur=video&methode=importer"><button class="btn-solid theme-primary">Importer une vidéo</button></a>
                 <button class="btn-solid theme-primary">Signaler cette vidéo</button>
             </div>
         </aside>

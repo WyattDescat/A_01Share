@@ -82,7 +82,6 @@ class ControllerVideo extends Controller{
                 // Insertion dans la BD
                 $managerVideo = new VideoDao($this->getPdo());
 
-                require_once('getID3-master/getid3/getid3.php');
                 $getID3 = new getID3();
                 $fileinfo = $getID3->analyze($videoPath);
                 $duree = $fileinfo['playtime_seconds'];

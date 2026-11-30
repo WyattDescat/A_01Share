@@ -15,11 +15,20 @@ db:
 ```
 
 ## Libraries
+
+
 Avec NPM, installez :
 - Composer
 - Bootstrap
+> [!TIP]
+> Installez automatiquement les libraries avec
+> ```npm install```
 
 Avec Composer, installez :
 - twig/twig
 - twig/intl-extra
 - symfony/yaml
+- james-heinrich/getid3
+> [!TIP]
+> Installer automatiquement les libraries avec
+> ```composer install```

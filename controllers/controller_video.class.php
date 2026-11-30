@@ -38,7 +38,7 @@ class ControllerVideo extends Controller{
     public function import(){
         // Logique d'upload de la vidéo sur le serveur (fait en branche)
         echo "upload video";
-        $videoFile = $_FILES['video'];
+        $videoFile = $_FILES['chemin'];
         var_dump($videoFile);
         $libelle = $_POST['libelle'];
         $categorie = $_POST['categorie'];
@@ -59,8 +59,8 @@ class ControllerVideo extends Controller{
 
         if (true) {
             echo "<br>JE SUIS DANS LA PREMIERE CONDITION";
-            if (is_uploaded_file($_FILES['video']['tmp_name'])) {
-                echo $_FILES['video']['tmp_name'];
+            if (is_uploaded_file($_FILES['chemin']['tmp_name'])) {
+                echo $_FILES['chemin']['tmp_name'];
                 //Vérification du format de fichier
                 var_dump($videoFile);
                 //if (pathinfo($videoFile['tmp_name'])['extension'] == "mp4") {

@@ -43,12 +43,7 @@ class UtilisateurDao{
     }
 
     public function hydrate(?array $tabAssoc){
-        $utilisateur = new Utilisateur($tabAssoc['id'],$tabAssoc['nom'],$tabAssoc['mdp'],$tabAssoc ['email'], null);
-        
-        $photoDAO = new photoDAO($this->pdo);
-        $photo = $photoDAO->findPhotoById($tabAssoc['idPhoto']);
-        $utilisateur->setPhotoProfil($photo);
-
+        $utilisateur = new Utilisateur($tabAssoc['id'],$tabAssoc['nom'],$tabAssoc['mdp'],$tabAssoc ['email'], $tabAssoc['cheminPhotoProfil']);
         return $utilisateur;
     }
 
@@ -60,17 +55,18 @@ class UtilisateurDao{
         return $utilisateurs;
     }
 
-    public function ajoutUtilisateur(Utilisateur $utilisateur): bool{
-        $sql = "INSERT INTO ".PREFIXE_TABLE."utilisateur (nom, mdp, email, idPhoto) VALUES (:nom, :mdp, :email, :idPhoto)";
+    public function insert(Utilisateur $utilisateur): bool{
+        
+        $sql = "INSERT INTO ".PREFIXE_TABLE."utilisateur (nom, mdp, email, cheminPhotoProfil,dateCreation) VALUES (:nom, :mdp, :email, :cheminPhotoProfil, SYSDATE())";
+        
         $pdoStatement = $this->pdo->prepare($sql);
         $resultat = $pdoStatement->execute([
             ':nom' => $utilisateur->getNom(),
             ':mdp' => $utilisateur->getMdp(),
             ':email' => $utilisateur->getEmail(),
-            ':idPhoto' => $utilisateur->getPhotoProfil() ? $utilisateur->getPhotoProfil()->getId() : null
+            ':cheminPhotoProfil' => $utilisateur->getPhotoProfil()
         ]);
+ 
         return $resultat;
     }
-
-
 }

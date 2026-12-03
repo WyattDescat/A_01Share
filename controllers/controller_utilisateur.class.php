@@ -67,4 +67,11 @@
         $managerUtilisateur = new UtilisateurDao($this->getPdo());
         $managerUtilisateur->insert($utilisateur);
     }
+    public function page_connexion() {
+        $template = $this->getTwig()->load('connexion_utilisateur.html.twig');
+        echo $template->render(array(
+            'menu' => 'page_utilisateur',
+        ));
+    }
+
     }

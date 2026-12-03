@@ -1,0 +1,49 @@
+{% extends "base_template.html.twig" %}
+
+{% block title %} Mon compte - {{ constant('WEBSITE_TITLE') }} {% endblock %}
+
+{% block content %}
+<main class="container d-flex justify-content-center align-items-center py-5">
+    <section class="card bg-2 p-5" style="width: 100%; max-width: 700px;">
+        <div class="card-body">
+            <div class="row align-items-center mb-4">
+                <div class="sm:col-4 d-flex justify-content-center">
+                    <div class="bg-3 border d-flex align-items-center justify-content-center" style="width: 120px; height: 140px;">
+                        <i class="fa-solid fa-user fs-2 fg-3"></i>
+                    </div>
+                </div>
+                <div class="sm:col-8">
+                    <p class="fg-2 mb-2">{{ utilisateur.nomPrenom ?? 'nom et prenom utilisateur' }}</p>
+                    <p class="fw-semibold mb-0">{{ utilisateur.email ?? 'adresse mail utilisateur' }}</p>
+                </div>
+            </div>
+
+            <div class="sm:offset-3 sm:col-9 space-y-3">
+                <p class="mb-2">{{ utilisateur.telephone ?? 'numéro de téléphone utilisateur' }}</p>
+                <p class="mb-2">{{ utilisateur.adresse ?? 'Adresse postale utilisateur' }}</p>
+                <p class="fg-2 mb-2">{{ utilisateur.dateNaissance ?? 'Date de naissance utilisateur' }}</p>
+                <p class="mb-0">••••••••••••</p>
+            </div>
+        </div>
+    </section>
+
+    {% if succes is defined and succes %}
+    <dialog class="dialog" id="popupSucces">
+        <div class="dialog-body text-center p-5">
+            <h3 class="mb-4">magnifique !!!</h3>
+            <i class="fa-solid fa-certificate fs-2 mycolorVert mb-4"></i>
+            <p class="fg-2 mb-4">Vous êtes maintenant inscrit.</p>
+            <button type="button" class="btn-solid theme-primary" onclick="document.getElementById('popupSucces').close()">Continuer</button>
+        </div>
+    </dialog>
+    {% endif %}
+</main>
+{% endblock %}
+
+{% block js %}
+    {% if succes is defined and succes %}
+    <script>
+        document.getElementById('popupSucces').showModal();
+    </script>
+    {% endif %}
+{% endblock %}

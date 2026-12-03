@@ -80,4 +80,17 @@ class ControllerMarketPlace extends Controller{
         ));
         
     }
+
+    public function acheter(){
+        $id = $_GET['id'];
+
+        $managerUstensiles = new UstensileDao($this->getPdo());
+        $ustensile = $managerUstensiles->find($id);
+        $template = $this->getTwig()->load('acheter_ustensile.html.twig');
+        echo $template->render(array(
+            'menu' => 'acheter',
+            'ustensile' => $ustensile
+            
+        ));
+    }
 }

@@ -1,0 +1,54 @@
+{% extends "base_template.html.twig" %}
+
+{% block title %} Market Place - Acheter - {{ constant('WEBSITE_TITLE')}}  {% endblock %}
+
+{% block content %}
+    <main class="container">
+        <div class="grid text-center grid-cols-2">
+            <div>
+                <img src="{{ ustensile.photos.chemin }}" class="img-fluid" alt="{{  ustensile.photos.chemin }}">
+                <h1>{{ ustensile.nom }}</h1>
+                <p>Prix: {{ ustensile.prix }} €</p>
+                <p>État: {{ ustensile.etat }}</p>
+                <p>Catégorie: {{ ustensile.categorie.nom }}</p>
+                <p>{{ ustensile.description }}</p>
+            </div>
+            
+        <div class="container justify-content-center d-flex ">
+        <section class="card" style="max-width: 1000px">
+            <form method="POST" action="?controleur=video&methode=import" enctype="multipart/form-data">
+                <!--Modifier le form pour réaliser l'importation-->
+                <div class="card-body">
+                    <h4 class="card-title">Acheter {{ ustensile.nom }}</h4>
+                    <label for="Titulaire" class="form-field"> Titulaire de la carte bancaire</label>
+                    <label for="numeroCarteBancaire" class="form-field">Numéro de carte bancaire</label>
+                    <div class="form-field d-flex">
+                        <input class="form-control" type="text" inputmode="numeric" autocomplete="cc-number" id="numeroCarteBancaire" name="numeroCarteBancaire" placeholder="Ex: Comment cuisiner un steak...">
+                    </div>
+                    <label>Date d'expiration</label>
+                    <div class="form-field d-flex bd-highlight">
+                        <div class="bd-highlight">
+                            <input class="form-control" type="numeric" max="2" id="dateExpirationMonth" name="dateExpirationMonth"  placeholder="Ex : 05">
+                        </div>
+                        <div class=" bd-highlight">
+                            <label>/</label>
+                        </div>
+                        <div class="bd-highlight">
+                            <input class="form-control" type="numeric" max="2" id="dateExpirationYear" name="dateExpirationYear"  placeholder="Ex : 27">
+                        </div>
+                    </div>
+                    <label for="description" class="form-label">CVC</label>
+                    <div class="form-field d-flex">
+                        <input class="form-control" type="numeric" name="cvc" max="3" placeholder="Ex: 489"></input>
+                    </div>
+                    <div>
+                        <input  class="btn-solid theme-primary" type="submit" value="Importer" >
+                    </div>
+                </div>
+            </form>
+        </section>
+    </div>
+    </main>
+
+
+{% endblock %}

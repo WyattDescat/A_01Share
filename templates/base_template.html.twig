@@ -1,74 +1,78 @@
 <!DOCTYPE html>
-<html lang="{{ constant('WEBSITE_LANGUAGE')}}">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script type="module" src="node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
-    {# <link rel="stylesheet" type="text/css" href="node_modules/bootstrap/dist/css/bootstrap.min.css"> #}
-    <link rel="stylesheet" type="text/css" href="./CSS/styles.css">
-    {# police #}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <title> {% block title %} {{ constant('WEBSITE_TITLE') }} {% endblock %} </title>
-</head>
-<body>
-    <header>
-        <nav class="navbar md:navbar-expand bg-1">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="./?controleur=video&methode=afficher">Share</a>
-                <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon" aria-hidden="true"></span>
-                </button>
-                <dialog class="drawer drawer-end" tabindex="-1" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
-                <div class="drawer-header">
-                    <h5 class="drawer-title" id="navbarDrawerLabel">Menu</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
-                </div>
-                <div class="drawer-body mb-2 md:mb-0">
-                    <ul class="nav navbar-nav me-auto">
-                    <li class="nav-item">
-                        <a class="nav-link {% if menu=='video' %} active {% endif %}" aria-current="page" href="./?controleur=video&methode=afficherUneVideo&id=1">Vidéos</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link {% if menu=='ustensiles' %} active {% endif %}" href="?controleur=marketPlace&methode=lister">Marketplace</a>
-                    </li>
-                    </ul>
-                    {% if menu!='accueil' or menu!='page_utilisateur' %}
-                    <form class="hstack gap-2" role="search">
-                    <input class="form-control" type="search" placeholder="Rechercher..." aria-label="Search"/>
-                    <button class="btn-solid btn-icon theme-secondary" type="submit">
-                        <i class="fa-solid fa-magnifying-glass"></i>
+<html lang="{{ constant('WEBSITE_LANGUAGE') }}">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script type="module" src="node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+        {# <link rel="stylesheet" type="text/css" href="node_modules/bootstrap/dist/css/bootstrap.min.css"> #}
+        <link rel="stylesheet" type="text/css" href="./CSS/styles.css">
+        {# police #}
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <title> {% block title %} {{ constant('WEBSITE_TITLE') }} {% endblock %} </title>
+    </head>
+    <body>
+        <header>
+            <nav class="navbar md:navbar-expand bg-1">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="./?controleur=video&methode=afficher">Share</a>
+                    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon" aria-hidden="true"></span>
                     </button>
-                    </form>
-                    {% endif %}
+                    <dialog class="drawer drawer-end" tabindex="-1" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
+                        <div class="drawer-header">
+                            <h5 class="drawer-title" id="navbarDrawerLabel">Menu</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+                        </div>
+                        <div class="drawer-body mb-2 md:mb-0">
+                            <ul class="nav navbar-nav me-auto">
+                                <li class="nav-item">
+                                    <a class="nav-link {% if menu == 'video' %} active {% endif %}" aria-current="page" href="./?controleur=video&methode=afficherUneVideo&id=1">Vidéos</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link {% if menu == 'ustensiles' %} active {% endif %}" href="?controleur=marketPlace&methode=lister">Marketplace</a>
+                                </li>
+                            </ul>
+                            {% if menu != 'accueil' or menu != 'page_utilisateur' %}
+                                <form class="hstack gap-2" role="search">
+                                    <input class="form-control" type="search" placeholder="Rechercher..." aria-label="Search"/>
+                                    <button class="btn-solid btn-icon theme-secondary" type="submit">
+                                        <i class="fa-solid fa-magnifying-glass"></i>
+                                    </button>
+                                </form>
+                            {% endif %}
 
-                    <a class="nav-link" href="./?controleur=utilisateur&methode=afficher">
-                    <i class="fa-regular fa-user"></i>
-                    </a>
+                            <button class="nav-link" data-bs-toggle="menu" aria-expanded="false">
+                                <i class="fa-regular fa-user"></i>
+                            </button>
+                            <div class="menu">
+                                <a class="menu-item" href="#">S'inscrire</a>
+                                <a class="menu-item" href="#">Se connecter</a>
+                            </div>
 
+                        </div>
+                    </dialog>
                 </div>
-                </dialog>
-            </div>
-        </nav>
+            </nav>
         
         
-    </header>
-    {% block content %}
-    {% endblock %}
-    <footer class="text-body-secondary py-5">
+        </header>
+        {% block content %}
+        {% endblock %}
+        <footer class="text-body-secondary py-5">
             <footer class="text-body-secondary py-5">
-            <div class="card">
-                <div class="card-body">
-                    <p class="card-text">
-                        <a href="formulaire.html" class="btn-solid theme-primary">S'inscrire a la newsletter</a>
-                        <a href="licence.php" class="btn-solid theme-primary">Aller vers les licences</a>
-                    </p>   
+                <div class="card">
+                    <div class="card-body">
+                        <p class="card-text">
+                            <a href="formulaire.html" class="btn-solid theme-primary">S'inscrire a la newsletter</a>
+                            <a href="licence.php" class="btn-solid theme-primary">Aller vers les licences</a>
+                        </p>   
+                    </div>
                 </div>
-            </div>
-    </footer>
-    </footer>
-{% block js %}{% endblock %}
-</body>
-<script src="https://kit.fontawesome.com/dbe0e81f3b.js" crossorigin="anonymous"></script>
+            </footer>
+        </footer>
+        {% block js %}{% endblock %}
+    </body>
+    <script src="https://kit.fontawesome.com/dbe0e81f3b.js" crossorigin="anonymous"></script>
 </html>

@@ -1,14 +1,71 @@
 {% extends "base_template.html.twig" %}
 
-{% block title %} S'inscrire - {{ constant('WEBSITE_TITLE) }} {% endblock %}
+{% block title %} S'inscrire - {{ constant('WEBSITE_TITLE') }} {% endblock %}
 
 {% block content %}
 
 <main class= "container d-flex justify-content-center align-items-center py-5">
     <div class = "card shadow-sm" style="width: 100%; max-width: 600px;">
-        <div class="card body p-4">
+        <div class="card-body p-4">
             <h4 class ="card-title text-center mb-4 mycolorVert">S'inscrire</h4>
 
+            {% if erreur is defined and erreur %}
+                <div class="alert theme-danger text-center mb-3" role="alert">
+                    <strong>ERREUR !</strong> Les informations sont invalides, impossible de continuer.
+                </div>
+            {% endif %}
+
+            <form action="./?controleur=utilisateur&methode=sauvegarder" method="POST" class="space-y-3" data-bs-validate>
+                <div class="form-field">
+                    <label class="form-label" for="email">Adresse mail <span class="mycolorVert">*</span></label>
+                    <input type="email" class="form-control" name="email" id="email" placeholder="adresse@email.com" required>
+                    <div class="invalid-feedback">Veuillez saisir une adresse mail valide.</div>
+                </div>
+
+                <div class="form-field">
+                    <label class="form-label" for="mdp">Mot de passe <span class="mycolorVert">*</span></label>
+                    <input type="password" class="form-control" name="mdp" id="mdp" placeholder="Votre mot de passe" required>
+                    <div class="invalid-feedback">Veuillez saisir un mot de passe.</div>
+                </div>
+
+                <div class="form-field">
+                    <label class="form-label" for="telephone">Numéro de téléphone</label>
+                    <input type="tel" class="form-control" name="telephone" id="telephone" placeholder="06 00 00 00 00">
+                </div>
+
+                <div class="form-field">
+                    <label class="form-label" for="nom_prenom">Nom et prénom <span class="mycolorVert">*</span></label>
+                    <input type="text" class="form-control" name="nom_prenom" id="nom_prenom" placeholder="Ex: Jean Dupont" required>
+                    <div class="invalid-feedback">Veuillez saisir votre nom et prénom.</div>
+                </div>
+
+                <div class="form-field">
+                    <label class="form-label" for="date_naissance">Date de naissance</label>
+                    <input type="date" class="form-control" name="date_naissance" id="date_naissance">
+                </div>
+
+                <div class="form-field">
+                    <label class="form-label" for="adresse">Adresse postale</label>
+                    <input type="text" class="form-control" name="adresse" id="adresse" placeholder="Ex: 10 rue de la Cuisine, 64600 Anglet">
+                </div>
+
+                <div class="d-flex justify-content-center gap-3 mt-4">
+                    <a href="./?controleur=video&methode=afficher" class="btn-solid theme-secondary">Annuler</a>
+                    <input type="submit" class="btn-solid theme-primary" value="Valider">
+                </div>
+            </form>
+
+            <div class="text-center mt-3">
+                <small class="form-text">Déjà un compte ? <a href="./?controleur=utilisateur&methode=connexion" class="mycolorVert">Se connecter</a></small>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}
+
+{% block js %}
+    <script src="JS/script.js"></script>
+{% endblock %}
             
 
             

@@ -29,7 +29,7 @@ class ControllerMarketPlace extends Controller{
         ));
     }
 
-        public function importer(){// Méthode pour afficher le formulaire d'importation d'un ustensile
+    public function importer(){// Méthode pour afficher le formulaire d'importation d'un ustensile
         $template = $this->getTwig()->load('importer_ustensile.html.twig');
         $managerUstensileCategorie = new Ustensile_categorieDAO($this->getPdo());
         $tab = $managerUstensileCategorie->findAll();
@@ -67,7 +67,7 @@ class ControllerMarketPlace extends Controller{
 
         
     }
-            public function afficher(){
+    public function afficher(){
         $id = $_GET['id'];
 
         $managerUstensiles = new UstensileDao($this->getPdo());

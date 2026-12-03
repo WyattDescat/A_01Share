@@ -34,7 +34,7 @@
                         <a class="nav-link {% if menu=='ustensiles' %} active {% endif %}" href="?controleur=marketPlace&methode=lister">Marketplace</a>
                     </li>
                     </ul>
-                    {% if menu!='accueil'%}
+                    {% if menu!='accueil' or menu!='page_utilisateur' %}
                     <form class="hstack gap-2" role="search">
                     <input class="form-control" type="search" placeholder="Rechercher..." aria-label="Search"/>
                     <button class="btn-solid btn-icon theme-secondary" type="submit">

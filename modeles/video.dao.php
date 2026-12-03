@@ -74,4 +74,11 @@ class VideoDao {
             ":idCategorie" => $video->getCategorie()
         ]);
     }
+
+    public function findIdMax(){
+        $sql = "SELECT MAX(id) FROM " . PREFIXE_TABLE;
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute();
+        
+    }
 }

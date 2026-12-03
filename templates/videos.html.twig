@@ -1,10 +1,10 @@
 {% extends "base_template.html.twig" %}
 
-{% block title %} Vidéos  - {{ constant('WEBSITE_TITLE')}}  {% endblock %}
+{% block title %} Vidéos  - {{ constant('WEBSITE_TITLE') }}  {% endblock %}
 
 {% block content %}
     <main class="grid-3-cols" style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 1rem; padding: 1rem;">
-        <aside class="d-flex flex-column" >
+        <aside class="d-flex flex-column">
             <h2>Le profil de l'auteur</h2>
             <div>
                 <p>{{ video.libelle }}</p>
@@ -22,8 +22,23 @@
         </section>
         <aside class="d-flex flex-column justify-content-between">
             <div class="d-flex justify-content-end">
-                <a href="./?controleur=video&methode=afficherUneVideo&id=1"><button class="btn-solid theme-primary" id="button-precedent"><i class="fa-solid fa-angle-up"></i></button></a>
-                <a href="./?controleur=video&methode=afficherUneVideo&id=random_int(1, 2)"><button class="btn-solid theme-primary" id="button-suivant"><i class="fa-solid fa-angle-down"></i></button></a>
+                {# bouton precedent #}
+                {% if video.id <= 1 %}
+                    <a href="./?controleur=video&methode=afficherUneVideo&id=1">
+                        <button class="btn-solid theme-primary" id="button-precedent"><i class="fa-solid fa-angle-up"></i></button></a>
+                {% else %}
+                    <a href="./?controleur=video&methode=afficherUneVideo&id={{ video.id - 1 }}">
+                        <button class="btn-solid theme-primary" id="button-precedent"><i class="fa-solid fa-angle-up"></i></button></a>
+                {% endif %}
+                
+                {# bouton suivant #}
+                {% if video.id >= 5 %}
+                    <a href="./?controleur=video&methode=afficherUneVideo&id=1">
+                        <button class="btn-solid theme-primary" id="button-suivant"><i class="fa-solid fa-angle-down"></i></button></a>
+                {% else %}
+                     <a href="./?controleur=video&methode=afficherUneVideo&id={{ video.id + 1 }}">
+                        <button class="btn-solid theme-primary" id="button-suivant"><i class="fa-solid fa-angle-down"></i></button></a>
+                {% endif %}
             </div>
             <div class="d-flex justify-content-end">
                 <a href="./?controleur=video&methode=importer"><button class="btn-solid theme-primary">Importer une vidéo</button></a>

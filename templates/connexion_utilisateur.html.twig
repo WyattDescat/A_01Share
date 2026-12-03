@@ -1,0 +1,30 @@
+{% extends "base_template.html.twig" %}
+
+{% block title %} S'inscrire - {{ constant('WEBSITE_TITLE') }} {% endblock %}
+
+{% block content %}
+        <div class="container justify-content-center d-flex p-10">
+        <section class="card" style="max-width: 1000px">
+            <form action="?controleur=Utilisateur&methode=connexion" method="post" enctype="multipart/form-data">
+                <div class="card-body">
+                    <h4 class="card-title">Connexion</h4>
+                    
+                    <div class="form-field">
+                        <label for="libelle" class="form-field">Adresse e-mail</label>
+                        <input class="form-control" type="email" id="email" name="email" min="2" max="100" placeholder="Votre adresse e-mail...">
+                    </div>
+                    <div class="form-field">
+                        <label for="libelle" class="form-field">Mot de passe</label>
+                        <input class="form-control" type="password" id="mdp" name="mdp" min="2" max="50" placeholder="Votre mot de passe...">
+                    </div>
+                    <div>
+                        <input class="btn-solid theme-primary" type="submit" value="Se connecter" >
+                    </div>
+                </div>
+            </form>
+        </section>
+    </div>
+
+
+
+{% endblock %}

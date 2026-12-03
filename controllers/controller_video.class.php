@@ -4,15 +4,26 @@ class ControllerVideo extends Controller{
         parent::__construct($loader, $twig);
     }
 
-    public function afficher()
-    {
+    public function afficher(){
         $template = $this->getTwig()->load('index.html.twig');
         echo $template->render(array(
             'menu' => 'accueil'
         ));
     }
-    public function lister()
-    {
+    
+    public function afficherUneVideo(){
+        $id = $_GET['id'];
+
+        $managerVideos = new VideoDao($this->getPdo());
+        $video = $managerVideos->find($id);
+        $template = $this->getTwig()->load('videos.html.twig');
+        echo $template->render(array(
+            'menu' => 'video',
+            'video' => $video
+            
+        ));
+    }
+    public function lister(){
         // récupération des vidéos
         $managerVideo = new VideoDao($this->getPdo());
         $tab = $managerVideo->findAll();

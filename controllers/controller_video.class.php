@@ -37,9 +37,7 @@ class ControllerVideo extends Controller{
     }
     public function import(){
         // Logique d'upload de la vidéo sur le serveur (fait en branche)
-        echo "upload video";
         $videoFile = $_FILES['chemin'];
-        var_dump($videoFile);
         $libelle = $_POST['libelle'];
         $categorie = $_POST['categorie'];
         $description = $_POST['description'];

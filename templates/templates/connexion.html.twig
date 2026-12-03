@@ -1,0 +1,54 @@
+{% extends "base_template.html.twig" %}
+
+{% block title %} S'identifier - {{ constant('WEBSITE_TITLE') }} {% endblock %}
+
+{% block content %}
+<main class="container d-flex justify-content-center align-items-center py-5" style="min-height: 60vh;">
+    <section class="card shadow-sm" style="width: 100%; max-width: 500px;">
+        <div class="card-body p-4">
+            <div class="text-center mb-3">
+                <img src="images/share_logo.png" alt="Logo Share" style="max-width: 120px;">
+                <h4 class="card-title mt-3 mycolorVert">S'identifier</h4>
+            </div>
+
+            {% if erreur is defined and erreur %}
+                <div class="alert theme-danger text-center mb-3" role="alert">
+                    <strong>ERREUR !</strong> Les informations sont invalides, impossible de continuer.
+                </div>
+            {% endif %}
+
+            {% if succes is defined and succes %}
+                <div class="alert theme-success text-center mb-3" role="alert">
+                    <strong>Magnifique !!!</strong> Vous êtes maintenant inscrit.
+                </div>
+            {% endif %}
+
+            <form action="./?controleur=utilisateur&methode=authentifier" method="POST" class="space-y-3" data-bs-validate>
+                <div class="form-field">
+                    <label class="form-label" for="email">Adresse mail <span class="mycolorVert">*</span></label>
+                    <input type="email" class="form-control" name="email" id="email" placeholder="adresse@email.com" required>
+                    <div class="invalid-feedback">Veuillez saisir une adresse mail valide.</div>
+                </div>
+
+                <div class="form-field">
+                    <label class="form-label" for="mdp">Mot de passe <span class="mycolorVert">*</span></label>
+                    <input type="password" class="form-control" name="mdp" id="mdp" placeholder="Votre mot de passe" required>
+                    <div class="invalid-feedback">Veuillez saisir votre mot de passe.</div>
+                </div>
+
+                <div class="d-flex justify-content-center mt-4">
+                    <input type="submit" class="btn-solid theme-primary" value="Valider">
+                </div>
+            </form>
+
+            <div class="text-center mt-3">
+                <small class="form-text">Pas encore de compte ? <a href="./?controleur=utilisateur&methode=inscription" class="mycolorVert">S'inscrire</a></small>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}
+
+{% block js %}
+    <script src="JS/script.js"></script>
+{% endblock %}

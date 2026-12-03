@@ -5,11 +5,11 @@
         }
     public function afficher(){
 
-        $template = $this->getTwig()->load('index.html.twig');
+        $template = $this->getTwig()->load('inscription_utilisateur.html.twig');
         echo $template->render(array(
             'menu' => 'page_utilisateur',
         ));
+
     }
+
     }
-        
-    

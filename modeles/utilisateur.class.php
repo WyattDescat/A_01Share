@@ -5,14 +5,14 @@ class Utilisateur{
     private ?string $nom;
     private ?string $mdp;
     private ?string $email;
-    private ?Photo $photoProfil;
+    private ?string $cheminPhotoProfil;
 
-    public function __construct(?int $id=null, ?string $nom=null, ?string $mdp=null, ?string $email=null, ?Photo $photoProfil=null){
+    public function __construct(?int $id=null, ?string $nom=null, ?string $mdp=null, ?string $email=null, ?string $cheminPhotoProfil=null){
         $this->id = $id;
         $this->nom = $nom;
         $this->mdp = $mdp;
         $this->email = $email;
-        $this->photoProfil = $photoProfil;
+        $this->cheminPhotoProfil = $cheminPhotoProfil;
     }
 
     /**
@@ -82,17 +82,17 @@ class Utilisateur{
     /**
      * Get the value of photoProfil
      */
-    public function getPhotoProfil(): ?Photo
+    public function getPhotoProfil(): ?string
     {
-        return $this->photoProfil;
+        return $this->cheminPhotoProfil;
     }
 
     /**
      * Set the value of photoProfil
      */
-    public function setPhotoProfil(?Photo $photoProfil): void
+    public function setPhotoProfil(?string $cheminPhotoProfil): void
     {
-        $this->photoProfil = $photoProfil;
+        $this->cheminPhotoProfil = $cheminPhotoProfil;
     }
 
 

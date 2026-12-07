@@ -16,36 +16,47 @@
             
         <div class="container justify-content-center d-flex ">
         <section class="card" style="max-width: 1000px">
-            <form method="POST" action="?controleur=video&methode=import" enctype="multipart/form-data">
+            <form method="POST" action="?controleur=marketPlace&methode=payer&id={{ ustensile.id }}" enctype="multipart/form-data">
                 <!--Modifier le form pour réaliser l'importation-->
                 <div class="card-body">
                     <h4 class="card-title">Acheter {{ ustensile.nom }}</h4>
-                    <label for="Titulaire" class="form-field"> Titulaire de la carte bancaire</label>
-                    <label for="numeroCarteBancaire" class="form-field">Numéro de carte bancaire</label>
+                    <label for="Titulaire" class="form-field text-start" > Titulaire de la carte bancaire</label>
+                    <input class="form-control" style="width: 250px; height: 35px;" type="text" id="TitulaireCB" name="TitulaireCB" placeholder="Ex: Dupont Henry">
+                    <label for="numeroCarteBancaire" class="form-field text-start">Numéro de carte bancaire</label>
                     <div class="form-field d-flex">
-                        <input class="form-control" type="text" inputmode="numeric" autocomplete="cc-number" id="numeroCarteBancaire" name="numeroCarteBancaire" placeholder="Ex: Comment cuisiner un steak...">
+                        <input class="form-control" style="width: 250px; height: 35px;" type="text" inputmode="numeric" autocomplete="cc-number" id="numeroCarteBancaire" name="numeroCarteBancaire" placeholder="Ex: 1785145247859647">
                     </div>
-                    <label>Date d'expiration</label>
+                    <label for="dateExpiration" class="form-field text-start">Date d'expiration</label>
                     <div class="form-field d-flex bd-highlight">
                         <div class="bd-highlight">
-                            <input class="form-control" type="numeric" max="2" id="dateExpirationMonth" name="dateExpirationMonth"  placeholder="Ex : 05">
+                            <input class="form-control" style="width: 100px; height: 35px;" type="numeric" max="2" id="dateExpirationMonth" name="dateExpirationMonth"  placeholder="Ex : 05">
                         </div>
                         <div class=" bd-highlight">
                             <label>/</label>
                         </div>
                         <div class="bd-highlight">
-                            <input class="form-control" type="numeric" max="2" id="dateExpirationYear" name="dateExpirationYear"  placeholder="Ex : 27">
+                            <input class="form-control" style="width: 100px; height: 35px;" type="numeric" max="2" id="dateExpirationYear" name="dateExpirationYear"  placeholder="Ex : 27">
                         </div>
                     </div>
-                    <label for="description" class="form-label">CVC</label>
+                    <label for="description" class="form-field text-start">CVC</label>
                     <div class="form-field d-flex">
-                        <input class="form-control" type="numeric" name="cvc" max="3" placeholder="Ex: 489"></input>
+                        <input class="form-control" style="width: 100px; height: 35px;" type="numeric" name="cvc" max="3" placeholder="Ex: 489"></input>
                     </div>
                     <div>
-                        <input  class="btn-solid theme-primary" type="submit" value="Importer" >
+                        <input  class="btn-solid theme-primary" type="submit" value="Payer" >
                     </div>
                 </div>
             </form>
+            {% if messagesErreurs is defined and messagesErreurs is not empty %}
+                <div class="alert alert-danger">
+                    <h4>Erreurs de validation :</h4>
+                    <ul>
+                        {% for erreur in messagesErreurs %}
+                            <li>{{ erreur }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
         </section>
     </div>
     </main>

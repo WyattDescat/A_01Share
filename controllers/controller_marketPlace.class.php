@@ -93,4 +93,72 @@ class ControllerMarketPlace extends Controller{
             
         ));
     }
+
+    public function payer(){
+
+        $reglesValidation = [
+            'TitulaireCB' => [
+                'obligatoire' => true,
+                'type' => 'string',
+                'longueur_min' => 5,
+                'longueur_max' => 50,
+                'format' => '/^[a-zA-ZÀ-ÿ]+$/'
+                    ],
+            'numeroCarteBancaire' => [
+                'obligatoire' => true,
+                'type' => 'numeric',
+                'plage_min' => 16,
+                'plage_max' => 16,
+                ],
+            'dateExpirationMonth' => [
+                'obligatoire' => true,
+                'type' => 'numeric',
+                'plage_min' => 2,
+                'plage_max' => 2,
+                ],
+            'dateExpirationYear' => [
+                'obligatoire' => true,
+                'type' => 'string',
+                'plage_min' => 2,
+                'plage_max' => 2,
+                ],
+            'cvc' => [
+                'obligatoire' => true,
+                'type' => 'numeric',
+                'plage_min' => 3,
+                'plage_max' => 3
+                ],
+        ];
+        
+        // Instanciation de la classe de validation
+        $validator = new Validator($reglesValidation);
+
+        // Récupération des données du formulaire
+        $donnees = $_POST;
+
+        // Validation des données
+        $donneesValides = $validator->valider($donnees);
+        $messagesErreurs = $validator->getMessagesErreurs();
+
+        if ($donneesValides){
+            echo '<body onLoad="alert(\'Paiement réussi\')">';
+            header('Location: ?controleur=MarketPlace&methode=lister');
+        }
+        else{
+            $managerUstensiles = new UstensileDao($this->getPdo());
+            $ustensile = $managerUstensiles->find($_GET['id']);
+
+            $template = $this->getTwig()->load('acheter_ustensile.html.twig');
+
+            echo $template->render([
+                'menu' => 'acheter',
+                'ustensile' => $ustensile,
+                'messagesErreurs' => $messagesErreurs
+            ]);
+            
+
+        }
+
+       
+    }
 }

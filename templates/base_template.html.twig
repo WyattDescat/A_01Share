@@ -6,10 +6,6 @@
     <script type="module" src="node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
     {# <link rel="stylesheet" type="text/css" href="node_modules/bootstrap/dist/css/bootstrap.min.css"> #}
     <link rel="stylesheet" type="text/css" href="./CSS/styles.css">
-    {# police #}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <title> {% block title %} {{ constant('WEBSITE_TITLE') }} {% endblock %} </title>
 </head>
 <body>
@@ -58,16 +54,14 @@
     {% block content %}
     {% endblock %}
     <footer class="text-body-secondary py-5">
-            <footer class="text-body-secondary py-5">
-            <div class="card">
-                <div class="card-body">
-                    <p class="card-text">
-                        <a href="formulaire.html" class="btn-solid theme-primary">S'inscrire a la newsletter</a>
-                        <a href="licence.php" class="btn-solid theme-primary">Aller vers les licences</a>
-                    </p>   
-                </div>
+        <div class="card">
+            <div class="card-body">
+                <p class="card-text">
+                    <a href="formulaire.html" class="btn-solid theme-primary-vert">S'inscrire a la newsletter</a>
+                    <a href="licence.php" class="btn-solid theme-primary-orange">Aller vers les licences</a>
+                </p>   
             </div>
-    </footer>
+        </div>
     </footer>
 {% block js %}{% endblock %}
 </body>

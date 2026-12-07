@@ -1,3 +1,70 @@
+// 2. Définition de vos variables locales
+$primaryVert: #7bc47f;
+$secondaryVert: #b8e986;
+$primaryOrange: #ffd4b8;
+$secondaryOrange: #ffb38a;
+
+// 3. Chargement de Bootstrap 6 (remplace @import)
+@use "../node_modules/bootstrap/scss/bootstrap" with (
+  $root-tokens: (
+    --font-sans-serif: ('Montserrat', sans-serif),
+    --border-radius: 0.75rem,
+    --primary: #{$primaryVert},
+    --secondary: #{$secondaryVert},
+  ),
+  $button-tokens: (
+    --btn-border-radius: 50rem,
+  )
+);
+
+// 4. Surcharge de .theme-primary et création de vos thèmes personnalisés
+.theme-primary,
+.theme-primary-vert {
+  --theme-bg: #{$primaryVert};
+  --theme-bg-hover: #68b26c;
+  --theme-bg-active: #5ba15f;
+  --theme-border-color: #{$primaryVert};
+  --theme-color: #fff;
+}
+
+.theme-secondary,
+.theme-secondary-vert {
+  --theme-bg: #{$secondaryVert};
+  --theme-bg-hover: #a5da70;
+  --theme-bg-active: #96cc60;
+  --theme-border-color: #{$secondaryVert};
+  --theme-color: #000;
+}
+
+.theme-primary-orange {
+  --theme-bg: #{$primaryOrange};
+  --theme-bg-hover: #f5c09e;
+  --theme-bg-active: #ebb08b;
+  --theme-border-color: #{$primaryOrange};
+  --theme-color: #000;
+}
+
+.theme-secondary-orange {
+  --theme-bg: #{$secondaryOrange};
+  --theme-bg-hover: #f29d70;
+  --theme-bg-active: #e68c5e;
+  --theme-border-color: #{$secondaryOrange};
+  --theme-color: #000;
+}
+
+// 5. Vos classes utilitaires personnalisées
+.mycolorLG { color: $secondaryVert; }
+.mycolorDG { color: $primaryVert; }
+.mycolorLO { color: $primaryOrange; }
+.mycolorDO { color: $secondaryOrange; }
+
+
+
+
+
+
+
+
 // Custom.scss
 // Option A: Include all of Bootstrap
 
@@ -6,55 +73,42 @@
 
 // Required
 
-@import "../node_modules/bootstrap/scss/bootstrap.scss";
-$primary: #0026a3;
-$vert : #9CC7B8;
-$orange : #F9D4B7;
-$rouge: #ad1328;
+// @import "../node_modules/bootstrap/scss/bootstrap.scss";
+// $primary: #0026a3;
+// $vert : #9CC7B8;
+// $orange : #F9D4B7;
+// $rouge: #ad1328;
 
 
-// Required
+// // Required
 
-$theme-colors: (
-        "primary": $primary,
+// $theme-colors: (
+//         "primary": $primary,
 
-);
+// );
 
-.mycolorVert {
-  color: $vert;
-}
+// .mycolorVert {
+//   color: $vert;
+// }
 
-.mycolorOrange {
-    color : $orange;
-}
+// .mycolorOrange {
+//     color : $orange;
+// }
 
-.grid-auto-flow-row {
-  grid-auto-flow: row;
-}
+// .grid-auto-flow-row {
+//   grid-auto-flow: row;
+// }
 
-.grid-auto-flow-column {
-  grid-auto-flow: column;
-}
+// .grid-auto-flow-column {
+//   grid-auto-flow: column;
+// }
 
-.grid-auto-flow-dense {
-  grid-auto-flow: dense;
-}
+// .grid-auto-flow-dense {
+//   grid-auto-flow: dense;
+// }
 
-$font-family-sans-serif: ('Montserrat', sans-serif);
+// $font-family-sans-serif: ('Montserrat', sans-serif);
 
-.mycolorRouge {
-  color: $rouge;
-}
-
-
-// @import "../node_modules/bootstrap/scss/functions";
-
-// $primary : #9CC7B8;
-// $secondary : #F9D4B7;
-
-// @import "../node_modules/bootstrap/scss/bootstrap";
-
-// .mycolor {
-//   color : $primary;
-//   color : $secondary;
+// .mycolorRouge {
+//   color: $rouge;
 // }

@@ -80,4 +80,11 @@ class UstensileDao {
         ]);
     }
     
+    public function supprimerUstensile(int $id){
+        $sql = "DELETE FROM " . PREFIXE_TABLE. "ustensile WHERE id = :id";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([':id' => $id]);
+        
     }
+    
+}

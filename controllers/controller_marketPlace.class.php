@@ -147,12 +147,15 @@ class ControllerMarketPlace extends Controller{
         $mois = $donnees['dateExpirationMonth'];
         $dateExpiration = DateTime::createFromFormat('!Y-m', $annee . '-' .$mois);
 
+        $managerUstensiles = new UstensileDao($this->getPdo());
+
         if (($donneesValides) && ($dateExpiration !== false) && ($dateExpiration > $dateLimite)){
+            $managerUstensiles->supprimerUstensile($_GET['id']);
             echo '<body onLoad="alert(\'Paiement réussi\')">';
             echo '<meta http-equiv="refresh" content="0;URL=?controleur=marketPlace&methode=lister">';
         }
         else{
-            $managerUstensiles = new UstensileDao($this->getPdo());
+            
             $ustensile = $managerUstensiles->find($_GET['id']);
             $template = $this->getTwig()->load('acheter_ustensile.html.twig');
             if ($dateExpiration == false){

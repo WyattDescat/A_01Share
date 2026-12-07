@@ -48,9 +48,9 @@
                 </div>
             </form>
             {% if messagesErreurs is defined and messagesErreurs is not empty %}
-                <div class="alert alert-danger">
+                <div class="alert alert-danger text-start" style="width: 100%; display: block;">
                     <h4>Erreurs de validation :</h4>
-                    <ul>
+                    <ul class="mb-0" style="text-align: left; padding-left: 20px;">
                         {% for erreur in messagesErreurs %}
                             <li>{{ erreur }}</li>
                         {% endfor %}

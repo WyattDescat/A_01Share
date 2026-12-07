@@ -1,15 +1,17 @@
 <?php
-    class ControllerUtilisateur extends Controller{
-            public function __construct(\TWIG\Loader\FilesystemLoader $loader, \TWIG\Environment $twig){
+class ControllerUtilisateur extends Controller
+{
+    public function __construct(\TWIG\Loader\FilesystemLoader $loader, \TWIG\Environment $twig)
+    {
         parent::__construct($loader, $twig);
-        }
-    public function afficher(){
+    }
+    public function afficher()
+    {
 
         $template = $this->getTwig()->load('inscription_utilisateur.html.twig');
         echo $template->render(array(
             'menu' => 'page_utilisateur',
         ));
-
     }
 
     public function inscription(){
@@ -67,11 +69,28 @@
         $managerUtilisateur = new UtilisateurDao($this->getPdo());
         $managerUtilisateur->insert($utilisateur);
     }
-    public function page_connexion() {
+    public function se_connecter() {
         $template = $this->getTwig()->load('connexion_utilisateur.html.twig');
         echo $template->render(array(
             'menu' => 'page_utilisateur',
         ));
     }
 
+    public function connexion()
+    {
+        $emailSaisi = $_POST['email'];
+        $mdpSaisi = $_POST['mdp'];
+        $managerUtilisateur = new UtilisateurDao($this->getPdo());
+        $user = $managerUtilisateur->findByEmail($emailSaisi);
+        if ($user == null) {
+            echo "<body onLoad=\"alert(\"Compte introuvable\")\">";
+            header('location: index.php?controleur=utilisateur&methode=se_connecter');
+        } else if (hash('sha256', $mdpSaisi) != $user->getMdp()) {
+            echo "<body onLoad=\"alert(\"MDP Invalide\")\">";
+            header('location: index.php?controleur=utilisateur&methode=se_connecter');
+        } else {
+            echo "<body onLoad=\"alert(\"Connexion réussie\")\">";
+            header('location: index.php');
+        }
     }
+}

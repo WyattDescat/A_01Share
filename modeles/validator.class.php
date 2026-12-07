@@ -138,6 +138,7 @@ class Validator
                         $estValide = false;
                     }
                     break;
+            
             }
         }
 
@@ -152,5 +153,10 @@ class Validator
     public function getMessagesErreurs(): array
     {
         return $this->messagesErreurs;
+    }
+
+    public function setMessagesErreurs(?string $erreur): void
+    {
+        $this->messagesErreurs[] = $erreur;
     }
 }

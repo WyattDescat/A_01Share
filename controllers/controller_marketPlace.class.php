@@ -102,31 +102,33 @@ class ControllerMarketPlace extends Controller{
                 'type' => 'string',
                 'longueur_min' => 5,
                 'longueur_max' => 50,
-                'format' => '/^[a-zA-ZÀ-ÿ]+$/'
+                'format' => '/^[a-zA-ZÀ-ÿ ]+$/'
                     ],
             'numeroCarteBancaire' => [
                 'obligatoire' => true,
                 'type' => 'numeric',
-                'plage_min' => 16,
-                'plage_max' => 16,
+                'longueur_exacte' => 16
                 ],
             'dateExpirationMonth' => [
                 'obligatoire' => true,
                 'type' => 'numeric',
-                'plage_min' => 2,
-                'plage_max' => 2,
+                'plage_min' => 0,
+                'plage_max' => 12,
+                'longueur_exacte' => 2
                 ],
             'dateExpirationYear' => [
                 'obligatoire' => true,
                 'type' => 'string',
-                'plage_min' => 2,
-                'plage_max' => 2,
+                'plage_min' => 0,
+                'plage_max' => 99,
+                'longueur_exacte' => 2
                 ],
             'cvc' => [
                 'obligatoire' => true,
                 'type' => 'numeric',
-                'plage_min' => 3,
-                'plage_max' => 3
+                'plage_min' => 0,
+                'plage_max' => 999,
+                'longueur_exacte' => 3
                 ],
         ];
         
@@ -138,18 +140,28 @@ class ControllerMarketPlace extends Controller{
 
         // Validation des données
         $donneesValides = $validator->valider($donnees);
-        $messagesErreurs = $validator->getMessagesErreurs();
+        
 
-        if ($donneesValides){
+        $dateLimite = new DateTime();
+        $annee = 2000 + $donnees['dateExpirationYear'];
+        $mois = $donnees['dateExpirationMonth'];
+        $dateExpiration = DateTime::createFromFormat('!Y-m', $annee . '-' .$mois);
+
+        if (($donneesValides) && ($dateExpiration !== false) && ($dateExpiration > $dateLimite)){
             echo '<body onLoad="alert(\'Paiement réussi\')">';
-            header('Location: ?controleur=MarketPlace&methode=lister');
+            echo '<meta http-equiv="refresh" content="0;URL=?controleur=marketPlace&methode=lister">';
         }
         else{
             $managerUstensiles = new UstensileDao($this->getPdo());
             $ustensile = $managerUstensiles->find($_GET['id']);
-
             $template = $this->getTwig()->load('acheter_ustensile.html.twig');
-
+            if ($dateExpiration == false){
+                $validator->setMessagesErreurs("La date n'est pas dans le bon format");
+            }
+            if ($dateExpiration < $dateLimite){
+                $validator->setMessagesErreurs("La date a expiré");
+            }
+            $messagesErreurs = $validator->getMessagesErreurs();
             echo $template->render([
                 'menu' => 'acheter',
                 'ustensile' => $ustensile,

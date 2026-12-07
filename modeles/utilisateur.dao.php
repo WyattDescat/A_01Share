@@ -57,14 +57,6 @@ class UtilisateurDao{
 
     public function hydrate(?array $tabAssoc){
         $utilisateur = new Utilisateur($tabAssoc['id'],$tabAssoc['nom'],$tabAssoc['mdp'],$tabAssoc ['email'], $tabAssoc['cheminPhotoProfil']);
-<<<<<<< HEAD
-=======
-        
-        // $photoDAO = new photoDAO($this->pdo);
-        // $photo = $photoDAO->findPhotoById($tabAssoc['idPhoto']);
-        // $utilisateur->setPhotoProfil($photo);
-
->>>>>>> 9e0b317 (Ajout de la page Se Connecter : connexion fonctionnelle (Alertes non fonctionnelles))
         return $utilisateur;
     }
 
@@ -76,25 +68,16 @@ class UtilisateurDao{
         return $utilisateurs;
     }
 
-<<<<<<< HEAD
     public function insert(Utilisateur $utilisateur): bool{
         
         $sql = "INSERT INTO ".PREFIXE_TABLE."utilisateur (nom, mdp, email, cheminPhotoProfil,dateCreation) VALUES (:nom, :mdp, :email, :cheminPhotoProfil, SYSDATE())";
         
-=======
-    public function ajoutUtilisateur(Utilisateur $utilisateur): bool{
-        $sql = "INSERT INTO ".PREFIXE_TABLE."utilisateur (nom, mdp, email, cheminPhotoProfil) VALUES (:nom, :mdp, :email, :cheminPhotoProfil)";
->>>>>>> 9e0b317 (Ajout de la page Se Connecter : connexion fonctionnelle (Alertes non fonctionnelles))
         $pdoStatement = $this->pdo->prepare($sql);
         $resultat = $pdoStatement->execute([
             ':nom' => $utilisateur->getNom(),
             ':mdp' => $utilisateur->getMdp(),
             ':email' => $utilisateur->getEmail(),
-<<<<<<< HEAD
             ':cheminPhotoProfil' => $utilisateur->getPhotoProfil()
-=======
-            ':cheminPhotoProfil' => $utilisateur->getPhotoProfil() ? $utilisateur->getPhotoProfil()->getId() : null
->>>>>>> 9e0b317 (Ajout de la page Se Connecter : connexion fonctionnelle (Alertes non fonctionnelles))
         ]);
  
         return $resultat;

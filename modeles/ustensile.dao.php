@@ -46,7 +46,7 @@ class UstensileDao {
     }
 
     public function hydrate(?array $tabAssoc){
-        $ustensile = new Ustensile($tabAssoc['id'],$tabAssoc['nom'],$tabAssoc['prix'],$tabAssoc ['etat'], null,null, $tabAssoc['description']);
+        $ustensile = new Ustensile($tabAssoc['id'],$tabAssoc['nom'], $tabAssoc['description'], $tabAssoc['prix'],$tabAssoc ['etat'], null,null);
         
         $categorieDAO = new Ustensile_categorieDAO($this->pdo);
         $categorie = $categorieDAO->findCategorieById($tabAssoc['idCategorie']);

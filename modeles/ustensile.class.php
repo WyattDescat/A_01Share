@@ -2,24 +2,26 @@
     class ustensile {
         private ?int $id;
         private ?string $nom;
+        private ?string $description;
         private ?float $prix;
         private ?string $etat;
         private ?Ustensile_categorie $categorie;
         // private ?int $idProprietaire;
         private ?Photo $Photos;
-        private ?string $description;
+        
 
 //Il faut ajouter un utilisateur pour savoir à qui appartient l'ustensile
 
-        public function __construct(?int $id=null, ?string $nom=null, ?float $prix=null, ?string $etat=null /*, ?int $idProprietaire=null*/, ?Ustensile_categorie $categorie=null, ?Photo $photos=null, ?string $description=null){
+        public function __construct(?int $id=null, ?string $nom=null, ?string $description=null, ?float $prix=null, ?string $etat=null /*, ?int $idProprietaire=null*/, ?Ustensile_categorie $categorie=null, ?Photo $photos=null){
             $this->id = $id;
             $this->nom = $nom;
+            $this->description = $description;
             $this->categorie = $categorie;
             //$this->idProprietaire = $idProprietaire;
             $this->Photos = $photos;
             $this->prix = $prix;
             $this->etat = $etat;
-            $this->description = $description;
+            
         }
         
 
@@ -53,6 +55,23 @@
         public function setNom(?string $nom): void
         {
                 $this->nom = $nom;
+        }
+
+        /**
+         * Get the value of description
+         */
+        public function getDescription(): ?string
+        {
+                return $this->description;
+        }
+
+        /**
+         * Set the value of description
+         *
+         */
+        public function setDescription(?string $description): void
+        {
+                $this->description = $description;
         }
 
         /**
@@ -137,21 +156,6 @@
                 $this->etat = $etat;
         }
         
-        /**
-         * Get the value of description
-         */
-        public function getDescription(): ?string
-        {
-                return $this->description;
-        }
-
-        /**
-         * Set the value of description
-         *
-         */
-        public function setDescription(?string $description): void
-        {
-                $this->description = $description;
-        }
+        
         
     }

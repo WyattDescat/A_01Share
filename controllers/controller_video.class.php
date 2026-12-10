@@ -15,9 +15,9 @@ class ControllerVideo extends Controller{
         $id = $_GET['id'];
         
         $managerVideos = new VideoDao($this->getPdo());
-
+        // Récupération de l'id max
         $idMax = $managerVideos->findIdMax();
-
+        // Récupération de la vidéo
         $video = $managerVideos->find($id);
         $template = $this->getTwig()->load('videos.html.twig');
         echo $template->render(array(
@@ -75,25 +75,27 @@ class ControllerVideo extends Controller{
             exit($errors[$videoFile['error']] ?? 'Erreur inconnue lors de l’upload.');
         }
 
+        // Insertion dans la BD
+        $managerVideo = new VideoDao($this->getPdo());
+
         if (true) {
             if (is_uploaded_file($_FILES['chemin']['tmp_name'])) {
                 echo $_FILES['chemin']['tmp_name'];
                 //Vérification du format de fichier
                 var_dump($videoFile);
                 //if (pathinfo($videoFile['tmp_name'])['extension'] == "mp4") {
-                    $id = random_int(0, 2147483647); // génère un nom aléatoire
+                    $id = $managerVideo->findIdMax() + 1; // génère un id issus idMax + 1
                     while (file_exists("upload/video/$id.mp4")) {
-                       $id = random_int(0, 2147483647);
+                       $id = $managerVideo->findIdMax() + 1;
                     }
                 
-                $videoPath = dirname(__DIR__) . "/upload/videos/" . $id . ".mp4";
+                $videoPath = "./upload/videos/" . $id . ".mp4";
                 echo $videoPath;
                 if (!move_uploaded_file($videoFile['tmp_name'], $videoPath)) {
                     throw new Exception("Upload échoué !");
                 }
 
-                // Insertion dans la BD
-                $managerVideo = new VideoDao($this->getPdo());
+                
 
                 $getID3 = new getID3();
                 $fileinfo = $getID3->analyze($videoPath);

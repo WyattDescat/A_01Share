@@ -87,14 +87,14 @@ class ControllerUtilisateur extends Controller
         $managerUtilisateur = new UtilisateurDao($this->getPdo());
         $user = $managerUtilisateur->findByEmail($emailSaisi);
         if ($user == null) {
-            echo "<body onLoad=\"alert(\"Compte introuvable\")\">";
-            header('location: index.php?controleur=utilisateur&methode=se_connecter');
-        } else if (password_hash($mdpSaisi, PASSWORD_DEFAULT) != $user->getMdp()) {
-            echo "<body onLoad=\"alert(\"MDP Invalide\")\">";
-            header('location: index.php?controleur=utilisateur&methode=se_connecter');
+            echo "Compte introuvable";
+            // header('location: index.php?controleur=utilisateur&methode=se_connecter');
+        } else if (password_verify($mdpSaisi, $user->getMdp())) {
+            echo "MDP Invalide";
+            // header('location: index.php?controleur=utilisateur&methode=se_connecter');
         } else {
-            echo "<body onLoad=\"alert(\"Connexion réussie\")\">";
-            header('location: index.php');
+            echo "Connexion réussie";
+            // header('location: index.php');
         }
     }
 }

@@ -82,4 +82,28 @@ class UtilisateurDao{
  
         return $resultat;
     }
+
+    /**
+     * Tente l'authentification de l'utilisateur.
+     * 
+     * Elle teste l'existence de l'utilisateur dans la base de données
+     * et vérifie la correspondance du mot de passe
+     *  
+     * @param Utilisateur $utilisateur
+     * @return boolean
+     */
+    public function authentification(Utilisateur $utilisateur): bool {
+        // Tester la présence
+        if ($this->findByEmail($utilisateur->getEmail()) == $utilisateur) {
+            # TRUE
+        } else {
+            throw new Exception("utilisateur_introuvable");
+        }
+
+        // Tester la désactivation
+
+        // Tester le mot de passe
+
+        return true;
+    }
 }

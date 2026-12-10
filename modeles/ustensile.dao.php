@@ -79,6 +79,15 @@ class UstensileDao {
             ':description' => $ustensile->getDescription()
         ]);
     }
+
+    public function modifEtatUstensile(int $id, string $etat){
+        $sql = "UPDATE ".PREFIXE_TABLE."ustensile SET etat = :etat WHERE id = :id";// On prépare la requête SQL pour modifier l'état d'un ustensile dans la base de données
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([
+            ':etat' => $etat,
+            ':id' => $id
+        ]);
+    }
     
     public function supprimerUstensile(int $id){
         $sql = "DELETE FROM " . PREFIXE_TABLE. "ustensile WHERE id = :id";

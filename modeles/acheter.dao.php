@@ -16,25 +16,27 @@ class AcheterDAO {
         $this->pdo = $pdo;
     }
 
-    public function ajouter(Acheter $achat): void {
+    public function miseEnLigne(Acheter $achat): void {
         $sql = "INSERT INTO ".PREFIXE_TABLE."acheter (idProprietaire, idUstensile, idAcheteur, dateMiseEnVente, dateVente, prixFinal) VALUES (:idProprietaire, :idUstensile, :idAcheteur, :dateMiseEnVente, :dateVente, :prixFinal)";
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([
             ':idProprietaire' => $achat->getProprietaire()->getId(),
             ':idUstensile' => $achat->getUstensile()->getId(),
-            ':idAcheteur' => $achat->getAcheteur()->getId(),
+            ':idAcheteur' => null,
             ':dateMiseEnVente' => $achat->getDateMiseEnVente()->format('Y-m-d H:i:s'),
-            ':dateVente' => $achat->getDateVente()->format('Y-m-d H:i:s'),
-            ':prixFinal' => $achat->getPrixFinal()
+            ':dateVente' => null,
+            ':prixFinal' => null,
         ]);
     }
 
-    public function modifDateVente(int $idProprietaire, int $idUstensile, int $idAcheteur, DateTime $dateVente): void {
-        $sql = "UPDATE ".PREFIXE_TABLE."acheter SET dateVente = :dateVente WHERE idUstensile = :idUstensile AND idProprietaire = :idProprietaire";
+    public function ajouterDateVente(int $idProprietaire, int $idUstensile, int $idAcheteur, DateTime $dateVente): void {
+        $sql = "UPDATE ".PREFIXE_TABLE."acheter SET dateVente = :dateVente AND idAcheteur = :idAcheteur WHERE idUstensile = :idUstensile AND idProprietaire = :idProprietaire";
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([
             ':dateVente' => $dateVente->format('Y-m-d H:i:s'),
-            ':idUstensile' => $idUstensile
+            ':idAcheteur' => $idAcheteur,
+            ':idUstensile' => $idUstensile,
+            ':idProprietaire' => $idProprietaire
         ]);
     }
 }

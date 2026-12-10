@@ -147,10 +147,17 @@ class ControllerMarketPlace extends Controller{
         $mois = $donnees['dateExpirationMonth'];
         $dateExpiration = DateTime::createFromFormat('!Y-m', $annee . '-' .$mois);
 
+        // Création des managers pour interagir avec la base de données
+        $managerAcheter = new AcheterDAO($this->getPdo());
         $managerUstensiles = new UstensileDao($this->getPdo());
 
         if (($donneesValides) && ($dateExpiration !== false) && ($dateExpiration > $dateLimite)){
-            $managerUstensiles->supprimerUstensile($_GET['id']);
+            // Si les données sont valides et que la date d'expiration est correcte, on modifie l'état de l'ustensile en "vendu" et on ajoute la date de vente dans la table "acheter"
+            $managerUstensiles->modifEtatUstensile($_GET['id'], 'vendu');
+
+            // Récupération de l'ustensile pour obtenir l'idProprietaire et le prixFinal
+            $ustensile = $managerUstensiles->find($_GET['id']);
+            $managerAcheter->ajouterDateVente($ustensile->getProprietaire()->getId(), $_GET['id'], $_SESSION['id'], new DateTime());
             echo '<body onLoad="alert(\'Paiement réussi\')">';
             echo '<meta http-equiv="refresh" content="0;URL=?controleur=marketPlace&methode=lister">';
         }

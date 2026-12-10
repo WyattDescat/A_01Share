@@ -24,7 +24,7 @@
             <div class="d-flex justify-content-end">
                 {# bouton precedent #}
                 {% if video.id <= 1 %}
-                    <a href="./?controleur=video&methode=afficherUneVideo&id=1">
+                    <a href="./?controleur=video&methode=afficherUneVideo&id={{idMax}}">
                         <button class="btn-solid theme-primary" id="button-precedent"><i class="fa-solid fa-angle-up"></i></button></a>
                 {% else %}
                     <a href="./?controleur=video&methode=afficherUneVideo&id={{ video.id - 1 }}">
@@ -32,7 +32,7 @@
                 {% endif %}
                 
                 {# bouton suivant #}
-                {% if video.id >= 5 %}
+                {% if video.id >= idMax %}
                     <a href="./?controleur=video&methode=afficherUneVideo&id=1">
                         <button class="btn-solid theme-primary" id="button-suivant"><i class="fa-solid fa-angle-down"></i></button></a>
                 {% else %}

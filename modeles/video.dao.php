@@ -76,9 +76,10 @@ class VideoDao {
     }
 
     public function findIdMax(){
-        $sql = "SELECT MAX(id) FROM " . PREFIXE_TABLE;
+        $sql = "SELECT MAX(id) FROM " . PREFIXE_TABLE . "video";
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute();
-        
+        $result = $pdoStatement->fetch(PDO::FETCH_ASSOC);
+        return $result['MAX(id)'];
     }
 }

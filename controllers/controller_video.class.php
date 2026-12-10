@@ -13,13 +13,17 @@ class ControllerVideo extends Controller{
     
     public function afficherUneVideo(){
         $id = $_GET['id'];
-
+        
         $managerVideos = new VideoDao($this->getPdo());
+
+        $idMax = $managerVideos->findIdMax();
+
         $video = $managerVideos->find($id);
         $template = $this->getTwig()->load('videos.html.twig');
         echo $template->render(array(
             'menu' => 'video',
-            'video' => $video
+            'video' => $video,
+            'idMax' => $idMax
             
         ));
     }

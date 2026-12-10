@@ -63,8 +63,22 @@ class ControllerMarketPlace extends Controller{
         $managerUstensiles = new UstensileDao($this->getPdo());
         $managerUstensiles->ajoutUstensile($ustensile); // On ajoute l'ustensile à la base de données
 
-        $managerAcheter = new AcheterDAO($this->getPdo());
-        $managerAcheter->miseEnLigne(new Acheter($_SESSION['utilisateur'], $ustensile, null, new DateTime(), null, null));// On ajoute l'ustensile à la table acheter avec la date de mise en vente et sans date de vente ni acheteur
+        switch ($etat) {
+            case 'À vendre':
+                $managerAcheter = new AcheterDAO($this->getPdo());
+                // On ajoute l'ustensile à la table acheter avec la date de mise en vente et sans date de vente ni acheteur
+                $managerAcheter->miseEnLigne(new Acheter($_SESSION['utilisateur'], $ustensile, null, new DateTime(), null, null));
+                break;
+            case 'À donner':
+                // À faire
+                break;
+            case 'À prêter':
+                // À faire
+                break;
+            default:
+                break;
+        }
+        
         
         header('Location: ?controleur=MarketPlace&methode=lister');
 

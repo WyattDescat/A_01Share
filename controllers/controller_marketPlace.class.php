@@ -61,7 +61,10 @@ class ControllerMarketPlace extends Controller{
         $ustensile = new Ustensile(null, $nom, $prix, $etat, $categorie, $photo, $description);// On crée un nouvel ustensile avec les données du formulaire sans la photo pour l'instant
   
         $managerUstensiles = new UstensileDao($this->getPdo());
-        $managerUstensiles->ajoutUstensile($ustensile); // On ajoute l'ustensile à la base de données sans la photo pour l'instant
+        $managerUstensiles->ajoutUstensile($ustensile); // On ajoute l'ustensile à la base de données
+
+        $managerAcheter = new AcheterDAO($this->getPdo());
+        $managerAcheter->miseEnLigne(new Acheter($_SESSION['utilisateur'], $ustensile, null, new DateTime(), null, null));// On ajoute l'ustensile à la table acheter avec la date de mise en vente et sans date de vente ni acheteur
         
         header('Location: ?controleur=MarketPlace&methode=lister');
 
@@ -157,7 +160,7 @@ class ControllerMarketPlace extends Controller{
 
             // Récupération de l'ustensile pour obtenir l'idProprietaire et le prixFinal
             $ustensile = $managerUstensiles->find($_GET['id']);
-            $managerAcheter->ajouterDateVente($ustensile->getProprietaire()->getId(), $_GET['id'], $_SESSION['id'], new DateTime());
+            $managerAcheter->ajouterDateVente($ustensile->getProprietaire()->getId(), $_GET['id'], $_SESSION['id'], new DateTime(), $ustensile->getPrix());
             echo '<body onLoad="alert(\'Paiement réussi\')">';
             echo '<meta http-equiv="refresh" content="0;URL=?controleur=marketPlace&methode=lister">';
         }

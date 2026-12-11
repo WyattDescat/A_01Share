@@ -200,4 +200,17 @@ class ControllerMarketPlace extends Controller{
 
        
     }
+
+    public function contacter(){
+        $id = $_GET['id'];
+
+        $managerUstensiles = new UstensileDao($this->getPdo());
+        $ustensile = $managerUstensiles->find($id);
+        $template = $this->getTwig()->load('contacter_vendeur.html.twig');
+        echo $template->render(array(
+            'menu' => 'contacter',
+            'ustensile' => $ustensile
+            
+        ));
+    }
 }

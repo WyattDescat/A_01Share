@@ -18255,6 +18255,15 @@
     transform: scale(1);
   }
 }
+@layer reboot {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+}
 .theme-primary,
 .theme-primary-vert {
   --theme-bg: #7bc47f;

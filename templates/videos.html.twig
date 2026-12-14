@@ -21,36 +21,6 @@
             </video>
         </section>
 
-        <script>
-            document.addEventListener('DOMContentLoaded', () => {
-                const precedent = document.getElementById('button-precedent').closest('a');
-                const suivant = document.getElementById('button-suivant').closest('a');
-                const zone = document.getElementById('page-video');
-
-                // Bloqué au chargement, pour éviter que l'élan du pavé tactile saute plusieurs vidéos
-                let bloque = true;
-                let minuteur = setTimeout(() => bloque = false, 600);
-
-                function changerVideo(direction) {
-                    bloque = true;
-                    window.location.href = direction > 0 ? suivant.href : precedent.href;
-                }
-
-                // Ordinateur : molette ou pavé tactile
-                window.addEventListener('wheel', (e) => {
-                    if (bloque) {
-                        clearTimeout(minuteur);
-                        minuteur = setTimeout(() => bloque = false, 600);
-                        return;
-                    }
-                    if (Math.abs(e.deltaY) > 20) {
-                        changerVideo(e.deltaY);
-                    }
-                }, { passive: true });
-            });
-        </script>
-
-
         <aside class="d-flex flex-column justify-content-between">
             <div class="d-flex justify-content-end">
                 {# bouton precedent #}
@@ -77,4 +47,35 @@
             </div>
         </aside>
     </main>
+{% endblock %}
+
+{% block js %}
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+        const precedent = document.getElementById('button-precedent').closest('a');
+        const suivant = document.getElementById('button-suivant').closest('a');
+        const zone = document.getElementById('page-video');
+
+        // Bloqué au chargement, pour éviter que l'élan du pavé tactile saute plusieurs vidéos
+        let bloque = true;
+        let minuteur = setTimeout(() => bloque = false, 600);
+
+        function changerVideo(direction) {
+            bloque = true;
+            window.location.href = direction > 0 ? suivant.href : precedent.href;
+        }
+
+        // Ordinateur : molette ou pavé tactile
+        window.addEventListener('wheel', (e) => {
+            if (bloque) {
+                clearTimeout(minuteur);
+                minuteur = setTimeout(() => bloque = false, 600);
+                return;
+            }
+            if (Math.abs(e.deltaY) > 20) {
+                changerVideo(e.deltaY);
+            }
+        }, { passive: true });
+        });
+    </script>
 {% endblock %}

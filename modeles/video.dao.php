@@ -82,4 +82,10 @@ class VideoDao {
         $result = $pdoStatement->fetch(PDO::FETCH_ASSOC);
         return $result['MAX(id)'];
     }
+
+    public function ajouterVue(int $idVideo){
+        $sql = "UPDATE ".PREFIXE_TABLE."video SET nbVues = nbVues + 1 WHERE id = :id";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([':id' => $idVideo]);
+    }
 }

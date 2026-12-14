@@ -26,6 +26,7 @@ class ControllerVideo extends Controller{
             'idMax' => $idMax
             
         ));
+        $managerVideos->ajouterVue($id);
     }
     public function lister(){
         // récupération des vidéos

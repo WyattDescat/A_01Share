@@ -1,0 +1,34 @@
+{% extends "base_template.html.twig" %}
+
+{% block title %} Market Place - Acheter - {{ constant('WEBSITE_TITLE')}}  {% endblock %}
+
+{% block content %}
+    <main class="container">
+        <div class="grid text-center grid-cols-2">
+            <div>
+                <img src="{{ ustensile.photos.chemin }}" class="img-fluid" alt="{{  ustensile.photos.chemin }}">
+                <h1>{{ ustensile.nom }}</h1>
+                <p>Prix: {{ ustensile.prix }} €</p>
+                <p>État: {{ ustensile.etat }}</p>
+                <p>Catégorie: {{ ustensile.categorie.nom }}</p>
+                <p>{{ ustensile.description }}</p>
+            </div>
+            
+        {# <div class="container justify-content-center d-flex ">
+        <section class="card" style="max-width: 1000px"> #}
+            <button id="ouvrir">Afficher le message</button>
+
+            <dialog id="fenetre-message">
+                <h2>Information</h2>
+                <p id="texte-message">Bonjour, voici votre message.</p>
+                <form method="dialog">
+                    <button id="fermer">Fermer</button>
+                </form>
+            </dialog>
+        {# </section>
+    </div> #}
+    </main>
+
+
+
+{% endblock %}

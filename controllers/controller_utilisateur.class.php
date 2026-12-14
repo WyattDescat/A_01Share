@@ -25,19 +25,37 @@ class ControllerUtilisateur extends Controller
 
         // Vérification des champs obligatoires
         if (empty($nom) || empty($mdp) || empty($email)) {
-            echo "Veuillez remplir tous les champs obligatoires.";
+            echo '<body onLoad="alert(\'Veuillez remplir tous les champs obligatoires.\')">';
+            echo '<meta http-equiv="refresh" content="0;URL=?controleur=utilisateur&methode=s_inscrire">';
             return;
         }
 
+        //Vérificatin de la disponibilité du nom d'utilisateur
+        $managerUtilisateur = new UtilisateurDao($this->getPdo());
+        $utilisateurExistant = $managerUtilisateur->findByNom($nom);
+        if ($utilisateurExistant) {
+            echo '<body onLoad="alert(\'Le pseudonyme est déjà utilisé. Veuillez en choisir un autre.\')">';
+            echo '<meta http-equiv="refresh" content="0;URL=?controleur=utilisateur&methode=s_inscrire">';
+            return;
+        }
         // Vérification de l'email
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            echo "Veuillez entrer une adresse e-mail valide.";
+            echo '<body onLoad="alert(\'Veuillez entrer une adresse e-mail valide.\')">';
+            echo '<meta http-equiv="refresh" content="0;URL=?controleur=utilisateur&methode=s_inscrire">';
+            return;
+        }
+        // Vérification de la disponibilité de l'email
+        $utilisateurExistant = $managerUtilisateur->findByEmail($email);
+        if ($utilisateurExistant) {
+            echo '<body onLoad="alert(\'L\'adresse e-mail est déjà utilisée. Veuillez en choisir une autre.\')">';
+            echo '<meta http-equiv="refresh" content="0;URL=?controleur=utilisateur&methode=s_inscrire">';
             return;
         }
 
-        // Vérification du mot de passe (au moins 8 caractères)
-        if (strlen($mdp) < 8) {
-            echo "Le mot de passe doit contenir au moins 8 caractères.";
+        // Vérification du mot de passe (au moins 12 caractères)
+        if (preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*#^&])[A-Za-z\d@$!%*#^&]{12,40}$/D', $mdp) !== 1) {
+            echo '<body onLoad="alert(\'Le mot de passe doit contenir au moins 12 caractères, au moins une majuscule, une minuscule, un chiffre et un caractère spécial.\')">';
+            echo '<meta http-equiv="refresh" content="0;URL=?controleur=utilisateur&methode=s_inscrire">';
             return;
         }
 
@@ -47,7 +65,7 @@ class ControllerUtilisateur extends Controller
             var_dump($photo['tmp_name']);
             var_dump($photo['name']);
             $id = random_int(0, 2147483647); // génère un nom aléatoire
-            while (file_exists("upload/video/$id.$extension")) {
+            while (file_exists("upload/utilisateurs/$id.$extension")) {
                 $id = random_int(0, 2147483647);
             }
             $cheminPhotoProfil = __DIR__ . '/../upload/utilisateurs/' . $id . '.' . $extension;
@@ -69,7 +87,7 @@ class ControllerUtilisateur extends Controller
         $managerUtilisateur->insert($utilisateur);
 
         echo "<body onLoad=\"alert(\"Inscription réussie\")\">";
-        header('location: index.php');
+        echo '<meta http-equiv="refresh" content="0;URL=?controleur=video&methode=afficher">';
     }
 
     public function se_connecter()

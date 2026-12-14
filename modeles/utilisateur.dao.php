@@ -46,6 +46,17 @@ class UtilisateurDao{
             return null;
         }
     }
+    public function findByNom(string $nom) : ?Utilisateur {
+        $sql = "SELECT * FROM ".PREFIXE_TABLE."utilisateur WHERE nom = :nom";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([':nom' => $nom]);
+        $tabAssoc = $pdoStatement->fetch(PDO::FETCH_ASSOC);
+        if($tabAssoc){// Si un utilisateur est trouvé, on retourne un objet Utilisateur
+            return $this->hydrate($tabAssoc);
+        } else {
+            return null;
+        }
+    }
 
     public function findAll(){
         $sql = "SELECT * FROM ".PREFIXE_TABLE."utilisateur";

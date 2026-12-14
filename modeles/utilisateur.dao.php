@@ -1,13 +1,35 @@
 <?php
+/**
+ * @file    utilisateur.dao.php
+ * @author Erwin Boyrie
+ * @brief   Définit une classe permettant de gérer les opérations sur les Utilisateur.
+ * @date    14/12/2026
+ */
+
+
+/**
+ * @brief Classe UtilisateurDao pour intéragir avec la table d'Utilisateur de la base de donnée 
+ * 
+ * @details Cette classe permet de gérer les opérations sur les Utilisateur, telles que 
+ * la création, la lecture, la mise à jour et la suppression d'Utilisateur dans la base de données.
+ * 
+ * 
+ */
 class UtilisateurDao{
     private ?PDO $pdo;
 
+    /**
+     * @brief
+     * @param PDO|null $pdo
+     */
     public function __construct(?PDO $pdo=null){
         $this->pdo = $pdo;
     }
 
     /**
-     * Get the value of pdo
+     * @brief Retourne l'objet PDO
+     * 
+     * @return PDO|null L'objet PDO
      */ 
     public function getPdo(): ?PDO
     {
@@ -16,13 +38,21 @@ class UtilisateurDao{
 
     /**
      * Set the value of pdo
-     *
-     */ 
+     * @brief Définit la valeur de l'objet PDO
+     * @param PDO|null $pdo
+     * @return void
+     */
     public function setPdo(?PDO $pdo): void
     {
         $this->pdo = $pdo;
     }
 
+    /**
+     * @brief Trouve un utilisateur par son identifiant
+     *
+     * @param integer $id L'identifiant de l'utilisateur à trouver
+     * @return Utilisateur|null L'objet Utilisateur correspondant à l'identifiant, ou null si aucun utilisateur n'est trouvé
+     */
     public function find(int $id): ?Utilisateur{// Méthode pour trouver un utilisateur par son ID
         $sql = "SELECT * FROM ".PREFIXE_TABLE."utilisateur WHERE id = :id";
         $pdoStatement = $this->pdo->prepare($sql);
@@ -35,6 +65,12 @@ class UtilisateurDao{
         }
     }
 
+    /**
+     * @brief Trouve un utilisateur par son email
+     *
+     * @param string $email L'email de l'utilisateur à trouver
+     * @return Utilisateur|null L'objet Utilisateur correspondant à l'email, ou null si aucun utilisateur n'est trouvé
+     */
     public function findByEmail(string $email) : ?Utilisateur {
         $sql = "SELECT * FROM ".PREFIXE_TABLE."utilisateur WHERE email = :email";
         $pdoStatement = $this->pdo->prepare($sql);
@@ -46,6 +82,12 @@ class UtilisateurDao{
             return null;
         }
     }
+    /**
+     * @brief Trouve un utilisateur par son nom
+     *
+     * @param string $nom Le nom de l'utilisateur à trouver
+     * @return Utilisateur|null L'objet Utilisateur correspondant au nom, ou null si aucun utilisateur n'est trouvé
+     */
     public function findByNom(string $nom) : ?Utilisateur {
         $sql = "SELECT * FROM ".PREFIXE_TABLE."utilisateur WHERE nom = :nom";
         $pdoStatement = $this->pdo->prepare($sql);
@@ -58,6 +100,11 @@ class UtilisateurDao{
         }
     }
 
+    /**
+     * @brief Retourne tous les utilisateurs
+     *
+     * @return array L'ensemble des objets Utilisateur
+     */
     public function findAll(){
         $sql = "SELECT * FROM ".PREFIXE_TABLE."utilisateur";
         $pdoStatement = $this->pdo->prepare($sql);
@@ -66,11 +113,23 @@ class UtilisateurDao{
         return $utilisateurs;
     }
 
+    /**
+     * @brief Crée un objet Utilisateur à partir d'un tableau associatif
+     *
+     * @param array|null $tabAssoc Le tableau associatif contenant les données de l'utilisateur
+     * @return Utilisateur L'objet Utilisateur créé
+     */
     public function hydrate(?array $tabAssoc){
         $utilisateur = new Utilisateur($tabAssoc['id'],$tabAssoc['nom'],$tabAssoc['mdp'],$tabAssoc ['email'], $tabAssoc['cheminPhotoProfil']);
         return $utilisateur;
     }
 
+    /**
+     * @brief Crée un tableau d'objets Utilisateur à partir d'un tableau associatif
+     *
+     * @param array|null $tabAssoc Le tableau associatif contenant les données des utilisateurs
+     * @return array L'ensemble des objets Utilisateur créés
+     */
     public function hydrateAll(?array $tabAssoc){
         $utilisateurs = [];
         foreach($tabAssoc as $utilisateur){
@@ -79,6 +138,12 @@ class UtilisateurDao{
         return $utilisateurs;
     }
 
+    /**
+     * @brief Insère un nouvel utilisateur dans la base de données
+     *
+     * @param Utilisateur $utilisateur L'objet Utilisateur à insérer
+     * @return boolean TRUE si l'insertion a réussi, FALSE sinon
+     */
     public function insert(Utilisateur $utilisateur): bool{
         
         $sql = "INSERT INTO ".PREFIXE_TABLE."utilisateur (nom, mdp, email, cheminPhotoProfil,dateCreation) VALUES (:nom, :mdp, :email, :cheminPhotoProfil, SYSDATE())";

@@ -1,4 +1,18 @@
 <?php
+/**
+ * @file    controller_utilisateur.class.php
+ * @author Boyrie Erwin, Durroux Kylian
+ * @brief   Définit une classe permettant de gérer les opérations sur les Utilisateur.
+ * @date    14/12/2026
+ */
+
+
+/**
+ * @brief Classe ControllerUtilisateur pour  
+ * 
+ * 
+ * 
+ */
 class ControllerUtilisateur extends Controller
 {
     public function __construct(\TWIG\Loader\FilesystemLoader $loader, \TWIG\Environment $twig)

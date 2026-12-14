@@ -1,5 +1,25 @@
 <?php
+/**
+ * @file    video.class.php
+ * @author  Wyatt Descat
+ * @brief   Définit une classe permettant de représenter une Video avec
+ *          son Utilisateur et sa Categorie(entrée, plat, ...).
+ * @date    03/12/2026
+ */
 
+
+/**
+ * @brief Classe Video pour représenter une vidéo de recette de cuisine
+ *
+ * @details Cette classe permet de gérer les informations d'une vidéo, telles que
+ * l'identifiant, le libelle, la description, la durée, l'identifiant d'une categorie, le chemin de la vidéo,
+ * le nombre de vues et l'auteur de la vidéo.
+ *
+ * La catégorie est représentée par un identifiant qui nous permet de faire un lien vers 
+ * un objet VideoCategorie et l'auteur est représenté par un objet Utilisateur.
+ * 
+ */
+ 
 class Video {
     private ?int $id;
     private ?string $libelle;
@@ -10,7 +30,16 @@ class Video {
     private ?int $nbVues;
     // Rajouter un attribut Utilisateur
 
-
+    /**
+     * @brief                  Constructeur de la classe Video.
+     * @param integer|null $id Identifiant de la Video
+     * @param string|null $libelle Libelle de la Video
+     * @param string|null $description Description de la Video
+     * @param float|null $duree Duree en seconde de la Video
+     * @param string|null $cheminAcces Le chemin pour accéder à la Video
+     * @param integer|null $nbVus Le nombre de vues de la Video
+     * @param integer|null $categorie L'identifiant d'une VideoCategorie de la Video.
+     */
     public function __construct(?int $id=null, ?string $libelle=null, ?string $description=null, ?float $duree=null, ?string $cheminAcces=null, ?int $nbVus=null, ?int $categorie=null){
         $this->id = $id;
         $this->libelle = $libelle;
@@ -24,16 +53,21 @@ class Video {
 
 
     /**
-     * Get the value of id
-     */ 
+     * @brief Retourne l'identifiant de la Video
+     *
+     * @return integer|null L'identifiant de la Video
+     */
     public function getId(): ?int
     {
         return $this->id;
     }
 
     /**
-     * Set the value of id
-     */ 
+     * @brief Modifie l'identifiant de la Video
+     *
+     * @param integer|null $id l'identifiant de la Video
+     * @return void
+     */
     public function setId(?int $id): void
     {
         $this->id = $id;
@@ -41,17 +75,21 @@ class Video {
     }
 
     /**
-     * Get the value of libelle
-     */ 
+     * @brief Retourne le libelle de la Video
+     *
+     * @return string|null Le libelle de la Video
+     */
     public function getLibelle(): ?string
     {
         return $this->libelle;
     }
 
     /**
-     * Set the value of libelle
-
-     */ 
+     * @brief Modifie le libelle de la Video
+     *
+     * @param string|null $libelle Le libelle de la Video
+     * @return void
+     */
     public function setLibelle(?string $libelle): void
     {
         $this->libelle = $libelle;
@@ -59,17 +97,43 @@ class Video {
     }
 
     /**
-     * Get the value of duree
-     */ 
+     * @brief Retourne la description de la Video
+     *
+     * @return string|null La description de la Video
+     */
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
+    /**
+     * @brief Modifie la description de la Video
+     *
+     * @param string|null $description La description de la Video
+     * @return void
+     */
+    public function setDescription(?string $description): void
+    {
+        $this->description = $description;
+
+    }
+
+    /**
+     * @brief Retourne la duree en seconde de la Video
+     *
+     * @return float|null La duree en seconde de la Video
+     */
     public function getDuree(): ?float
     {
         return $this->duree;
     }
 
     /**
-     * Set the value of duree
-
-     */ 
+     * @brief Modifie la duree en seconde de la Video
+     *
+     * @param float|null $duree La duree en seconde de la Video
+     * @return void
+     */
     public function setDuree(?float $duree): void
     {
         $this->duree = $duree;
@@ -77,17 +141,21 @@ class Video {
     }
 
     /**
-     * Get the value of categorie
-     */ 
+     * @brief Retourne l'identifiant de la Categorie de la Video
+     *
+     * @return int|null L'identifiant de la Categorie de la Video
+     */
     public function getCategorie(): ?int
     {
         return $this->categorie;
     }
 
     /**
-     * Set the value of categorie
-
-     */ 
+     * @brief Modifie l'identifiant de la Categorie de la Video
+     *
+     * @param int|null $categorie L'identifiant de la Categorie de la Video
+     * @return void
+     */
     public function setCategorie(?int $categorie): void
     {
         $this->categorie = $categorie;
@@ -95,17 +163,21 @@ class Video {
     }
 
     /**
-     * Get the value of cheminAcces
-     */ 
+     * @brief Retourne le chemin relatif de la Video en chaine de caractère
+     *
+     * @return string|null Le chemin relatif de la Video en chaine de caractère
+     */
     public function getCheminVideo(): ?string
     {
         return $this->cheminVideo;
     }
 
     /**
-     * Set the value of cheminAcces
-
-     */ 
+     * @brief Modifie le chemin relatif de la Video en chaine de caractère
+     *
+     * @param string|null $cheminAcces Le chemin relatif de la Video en chaine de caractère
+     * @return void
+     */
     public function setCheminVideo(?string $cheminAcces): void
     {
         $this->cheminVideo = $cheminAcces;
@@ -113,37 +185,27 @@ class Video {
     }
 
     /**
-     * Get the value of nbVus
-     */ 
+     * @brief Retourne le nombre de vues de la Video 
+     *
+     * @return string|null Le nombre de vues de la Video 
+     */
     public function getNbVues(): ?int
     {
         return $this->nbVues;
     }
 
     /**
-     * Set the value of nbVus
-
-     */ 
+     * @brief Modifie le nombre de vues de la Video
+     *
+     * @param int|null $nbVues Le nombre de vues de la Video
+     * @return void
+     */
     public function setNbVues(?int $nbVues): void
     {
         $this->nbVues = $nbVues;
 
     }
 
-    /**
-     * Get the value of description
-     */ 
-    public function getDescription(): ?string
-    {
-        return $this->description;
-    }
 
-    /**
-     * Set the value of description
-     */ 
-    public function setDescription(?string $description): void
-    {
-        $this->description = $description;
-
-    }
+    
 }

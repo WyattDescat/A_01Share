@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @file    controller_utilisateur.class.php
  * @author Boyrie Erwin, Durroux Kylian
@@ -20,7 +21,7 @@ class ControllerUtilisateur extends Controller
      *
      * @param \TWIG\Loader\FilesystemLoader $loader
      * @param \TWIG\Environment $twig
-     */ 
+     */
     public function __construct(\TWIG\Loader\FilesystemLoader $loader, \TWIG\Environment $twig)
     {
         parent::__construct($loader, $twig);
@@ -155,9 +156,17 @@ class ControllerUtilisateur extends Controller
             echo "MDP Invalide";
             // header('location: index.php?controleur=utilisateur&methode=se_connecter');
         } else {
-
-            echo "Connexion réussie";
-            // header('location: index.php');
+            session_regenerate_id(true);
+            $_SESSION['authentifie'] = true;
+            $_SESSION['utilisateur'] = [
+                'id' => $user->getId(),
+                'nom' => $user->getNom(),
+                'email' => $user->getEmail(),
+                'photoProfil' => $user->getPhotoProfil(),
+                'role' => $user->getRole()
+            ];
+            echo "<body onLoad=\"alert(\"Connexion réussie\")\">";
+            echo '<meta http-equiv="refresh" content="0;URL=?controleur=video&methode=afficher">';
         }
     }
 }

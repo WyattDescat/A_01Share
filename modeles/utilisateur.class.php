@@ -23,8 +23,8 @@ class Utilisateur{
     private ?string $dateCreation;
     private ?int $tentativesEchouees = 0;
     private ?string $dateDernierEchecConnexion = null;
-    private ?StatutCompte $statutCompte = StatutCompte::Actif;
-    private ?Role $role = Role::User;
+    private ?string $statutCompte = 'actif';
+    private ?string $role = 'user';
 
     /**
      * @brief                  Constructeur de la classe Utilisateur.
@@ -34,7 +34,7 @@ class Utilisateur{
      * @param string|null $email Email de l'Utilisateur
      * @param string|null $cheminPhotoProfil Chemin de la photo de profil de l'Utilisateur
      */
-    public function __construct(?int $id=null, ?string $nom=null, ?string $mdp=null, ?string $email=null, ?string $cheminPhotoProfil=null, ?string $dateCreation=null, ?int $tentativesEchouees=null, ?string $dateDernierEchecConnexion=null, ?StatutCompte $statutCompte=null, ?Role $role=null){
+    public function __construct(?int $id=null, ?string $nom=null, ?string $mdp=null, ?string $email=null, ?string $cheminPhotoProfil=null, ?string $dateCreation=null, ?int $tentativesEchouees=null, ?string $dateDernierEchecConnexion=null, ?string $statutCompte=null, ?string $role=null){
         $this->id = $id;
         $this->nom = $nom;
         $this->mdp = $mdp;
@@ -219,9 +219,9 @@ class Utilisateur{
     /**
      * @brief Retourne le statut du compte de l'Utilisateur
      *
-     * @return StatutCompte|null Le statut du compte de l'Utilisateur
+     * @return string|null Le statut du compte de l'Utilisateur
      */ 
-    public function getStatutCompte(): ?StatutCompte
+    public function getStatutCompte(): ?string
     {
         return $this->statutCompte;
     }
@@ -240,9 +240,9 @@ class Utilisateur{
     /**
      * @brief Retourne le rôle de l'Utilisateur
      *
-     * @return Role|null Le rôle de l'Utilisateur
+     * @return string|null Le rôle de l'Utilisateur
      */ 
-    public function getRole(): ?Role
+    public function getRole(): ?string
     {
         return $this->role;
     }

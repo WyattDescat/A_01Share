@@ -44,11 +44,20 @@
                             {% endif %}
 
                             <button class="nav-link" data-bs-toggle="menu" aria-expanded="false">
-                                <i class="fa-regular fa-user"></i>
+                                {% if authentifie %}
+                                    <img src="{{ utilisateur.photoProfil }}" alt="Photo de profil" class="rounded-circle" width="30" height="30">
+                                {% else %}
+                                    <i class="fa-regular fa-user"></i>
+                                {% endif %}
                             </button>
                             <div class="menu">
-                                <a class="menu-item" href="?controleur=utilisateur&methode=s_inscrire">S'inscrire</a>
-                                <a class="menu-item" href="?controleur=utilisateur&methode=se_connecter">Se connecter</a>
+                                {% if authentifie %}
+                                    <a class="menu-item" href="?controleur=utilisateur&methode=page_utilisateur">{{ utilisateur.nom }}</a>
+                                    <a class="menu-item" href="?controleur=utilisateur&methode=deconnexion">Se déconnecter</a>
+                                {% else %}
+                                    <a class="menu-item" href="?controleur=utilisateur&methode=s_inscrire">S'inscrire</a>
+                                    <a class="menu-item" href="?controleur=utilisateur&methode=se_connecter">Se connecter</a>
+                                {% endif %}
                             </div>
 
                         </div>

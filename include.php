@@ -14,6 +14,7 @@ require_once 'controllers/controller.class.php';
 require_once 'controllers/controller_factory.class.php';
 require_once 'controllers/controller_video.class.php';
 require_once 'controllers/controller_marketPlace.class.php';
+require_once 'controllers/controller_utilisateur.class.php';
 
 
 // Ajout des modeles 
@@ -35,3 +36,6 @@ require_once 'modeles/ustensile_categorie.dao.php';
 
 require_once 'modeles/photo.class.php';
 require_once 'modeles/photo.dao.php';
+
+require_once 'modeles/utilisateur.class.php';
+require_once 'modeles/utilisateur.dao.php';

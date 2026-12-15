@@ -20,6 +20,9 @@ class Utilisateur{
     private ?string $mdp;
     private ?string $email;
     private ?string $cheminPhotoProfil;
+    private ?Role $role = Role::User;
+    private ?StatutCompte $statutCompte = StatutCompte::Actif;
+
     /**
      * @brief                  Constructeur de la classe Utilisateur.
      * @param integer|null $id Identifiant de l'Utilisateur

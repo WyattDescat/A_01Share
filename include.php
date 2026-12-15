@@ -36,3 +36,7 @@ require_once 'modeles/photo.dao.php';
 
 require_once 'modeles/utilisateur.class.php';
 require_once 'modeles/utilisateur.dao.php';
+
+// Ajout des enums
+require_once 'enums/role_compte.enum.php';
+require_once 'enums/statut_compte.enum.php';

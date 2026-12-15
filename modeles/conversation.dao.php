@@ -12,10 +12,14 @@ class ConversationDao {
         return $this->pdo;
     }
 
-    public function find(int $id): ?Conversation {
-        $sql = "SELECT * FROM ".PREFIXE_TABLE."conversation WHERE id = :id";
+    public function find(Utilisateur $idUtilisateur1, Utilisateur $idUtilisateur2, Ustensile $idUstensile): ?Conversation {
+        $sql = "SELECT * FROM ".PREFIXE_TABLE."conversation WHERE idUtilisateur1 = :idUtilisateur1 AND idUtilisateur2 = :idUtilisateur2 AND idUstensile = :idUstensile";
         $pdoStatement = $this->pdo->prepare($sql);
-        $pdoStatement->execute([':id' => $id]);
+        $pdoStatement->execute([
+            ':idUtilisateur1' => $idUtilisateur1->getId(),
+            ':idUtilisateur2' => $idUtilisateur2->getId(),
+            ':idUstensile' => $idUstensile->getId()
+        ]);
         $tabAssoc = $pdoStatement->fetch(PDO::FETCH_ASSOC);
         if ($tabAssoc) {
             return $this->hydrate($tabAssoc);
@@ -36,13 +40,13 @@ class ConversationDao {
         return null;
     }
 
-    public function newConversation(int $id_utilisateur1, int $id_utilisateur2, int $idUstensile): void {
-        $sql = "INSERT INTO ".PREFIXE_TABLE."conversation (id_utilisateur1, id_utilisateur2, idUstensile) VALUES (:id_utilisateur1, :id_utilisateur2, :idUstensile)";
+    public function newConversation(Utilisateur $idUtilisateur1, Utilisateur $idUtilisateur2, Ustensile $idUstensile): void {
+        $sql = "INSERT INTO ".PREFIXE_TABLE."conversation (idUtilisateur1, idUtilisateur2, idUstensile) VALUES (:idUtilisateur1, :idUtilisateur2, :idUstensile)";
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([
-            ':id_utilisateur1' => $id_utilisateur1,
-            ':id_utilisateur2' => $id_utilisateur2,
-            ':idUstensile' => $idUstensile
+            ':idUtilisateur1' => $idUtilisateur1->getId(),
+            ':idUtilisateur2' => $idUtilisateur2->getId(),
+            ':idUstensile' => $idUstensile->getId()
         ]);
     }
 }

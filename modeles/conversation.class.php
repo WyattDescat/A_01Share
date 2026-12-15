@@ -2,12 +2,12 @@
 
 class Conversation{
     private int $id;
-    private int $idUtilisateur1;
-    private int $idUtilisateur2;
-    private int $idUstensile;
+    private Utilisateur $idUtilisateur1;
+    private Utilisateur $idUtilisateur2;
+    private Ustensile $idUstensile;
 
 
-    public function __construct(int $id, int $id_utilisateur1, int $id_utilisateur2, int $idUstensile){
+    public function __construct(int $id, Utilisateur $id_utilisateur1, Utilisateur $id_utilisateur2, Ustensile $idUstensile){
         $this->id = $id;
         $this->idUtilisateur1 = $id_utilisateur1;
         $this->idUtilisateur2 = $id_utilisateur2;
@@ -18,15 +18,15 @@ class Conversation{
         return $this->id;
     }
 
-    public function getIdUtilisateur1(): int{
+    public function getIdUtilisateur1(): Utilisateur{
         return $this->idUtilisateur1;
     }
 
-    public function getIdUtilisateur2(): int{
+    public function getIdUtilisateur2(): Utilisateur{
         return $this->idUtilisateur2;
     }
 
-    public function getIdUstensile(): int{
+    public function getIdUstensile(): Ustensile{
         return $this->idUstensile;
     }
 
@@ -34,15 +34,15 @@ class Conversation{
         $this->id = $id;
     }
 
-    public function setIdUtilisateur1(int $id_utilisateur1): void{
+    public function setIdUtilisateur1(Utilisateur $id_utilisateur1): void{
         $this->idUtilisateur1 = $id_utilisateur1;
     }
 
-    public function setIdUtilisateur2(int $id_utilisateur2): void{
+    public function setIdUtilisateur2(Utilisateur $id_utilisateur2): void{
         $this->idUtilisateur2 = $id_utilisateur2;
     }
 
-    public function setIdUstensile(int $idUstensile): void{
+    public function setIdUstensile(Ustensile $idUstensile): void{
         $this->idUstensile = $idUstensile;
     }
 

@@ -14,19 +14,35 @@
                 <p>{{ ustensile.description }}</p>
             </div>
             
-        {# <div class="container justify-content-center d-flex ">
-        <section class="card" style="max-width: 1000px"> #}
-            <button id="ouvrir">Afficher le message</button>
-
-            <dialog id="fenetre-message">
-                <h2>Information</h2>
-                <p id="texte-message">Bonjour, voici votre message.</p>
-                <form method="dialog">
-                    <button id="fermer">Fermer</button>
+            <div>
+                <h2>Contacter le vendeur</h2>
+                {% if messages is not empty %}
+                    <div class="fil">
+                        {% for message in messages %}
+                            <div class="container justify-content-center d-flex ">
+                                <section class="card" style="max-width: 1000px">
+                                    <div class="card-body">
+                                        <h4 class="card-title">{{ message.idExpediteur.nom }}</h4>
+                                        <p>{{ message.dateEnvoi|date("d/m/Y H:i") }}:</p>
+                                        <p>{{ message.contenu }}</p>
+                                        {% if message.idPhoto is not empty %}
+                                            <img src="{{ message.idPhoto.chemin }}" class="img-fluid" alt="{{ message.idPhoto.chemin }}">
+                                        {% endif %}
+                                    </div>
+                                </section>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p>Aucun message précédent.</p>
+                {% endif %}
+                <form method="post" action="?controller=marketPlace&action=contacter&id={{ ustensile.id }}">
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea class="form-control" id="message" name="message" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Envoyer</button>
                 </form>
-            </dialog>
-        {# </section>
-    </div> #}
     </main>
 
 

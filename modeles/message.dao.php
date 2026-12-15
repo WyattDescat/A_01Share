@@ -11,10 +11,10 @@ class MessageDao {
         return $this->pdo;
     }
 
-    public function findAllByConversationId(int $idConversation): array {
+    public function findAllByConversationId(Conversation $idConversation): array {
         $sql = "SELECT * FROM ".PREFIXE_TABLE."message WHERE id_conversation = :id_conversation ORDER BY date_envoi ASC";
         $pdoStatement = $this->pdo->prepare($sql);
-        $pdoStatement->execute([':id_conversation' => $idConversation]);
+        $pdoStatement->execute([':id_conversation' => $idConversation->getId()]);
         $tabAssoc = $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
         $messages = [];
         foreach ($tabAssoc as $row) {

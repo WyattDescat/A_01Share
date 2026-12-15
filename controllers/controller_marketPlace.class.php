@@ -203,13 +203,25 @@ class ControllerMarketPlace extends Controller{
 
     public function contacter(){
         $id = $_GET['id'];
-
+        
+        // Affichage des informations de l'ustensile.
         $managerUstensiles = new UstensileDao($this->getPdo());
         $ustensile = $managerUstensiles->find($id);
+        
+        $managerConversation = new ConversationDao($this->getPdo());
+        if ($managerConversation->find($_SESSION['id'], $ustensile->getProprietaire()->getId(), $ustensile->getId()) == null) {
+            $managerConversation->newConversation($_SESSION['id'], $ustensile->getProprietaire()->getId(), $ustensile->getId());
+        }
+        $conversation = $managerConversation->find($_SESSION['id'], $ustensile->getProprietaire()->getId(), $ustensile->getId());
+
+        $managerMessage = new MessageDao($this->getPdo());
+        $messages = $managerMessage->findAllByConversationId($conversation->getId());
+
         $template = $this->getTwig()->load('contact_vendeur.html.twig');
         echo $template->render(array(
             'menu' => 'contacter',
-            'ustensile' => $ustensile
+            'ustensile' => $ustensile,
+            'messages' => $messages
             
         ));
     }

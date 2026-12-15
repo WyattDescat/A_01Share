@@ -4,12 +4,12 @@ class Message{
     private int $id;
     private DateTime $date;
     private ?string $contenu;
-    private int $idExpediteur;
-    private int $idConversation;
+    private Utilisateur $idExpediteur;
+    private Conversation $idConversation;
     private ?Photo $photos;
     
 
-    public function __construct(int $id, int $id_conversation, int $id_utilisateur, string $contenu, string $date_envoi, ?Photo $photos = null){
+    public function __construct(int $id, Conversation $id_conversation, Utilisateur $id_utilisateur, string $contenu, string $date_envoi, ?Photo $photos = null){
         $this->id = $id;
         $this->idConversation = $id_conversation;
         $this->idExpediteur = $id_utilisateur;
@@ -22,11 +22,11 @@ class Message{
         return $this->id;
     }
 
-    public function getIdConversation(): int{
+    public function getIdConversation(): Conversation{
         return $this->idConversation;
     }
 
-    public function getIdExpediteur(): int{
+    public function getIdExpediteur(): Utilisateur{
         return $this->idExpediteur;
     }
 
@@ -46,11 +46,11 @@ class Message{
         $this->id = $id;
     }
 
-    public function setIdConversation(int $id_conversation): void{
+    public function setIdConversation(Conversation $id_conversation): void{
         $this->idConversation = $id_conversation;
     }
 
-    public function setIdExpediteur(int $id_utilisateur): void{
+    public function setIdExpediteur(Utilisateur $id_utilisateur): void{
         $this->idExpediteur = $id_utilisateur;
     }
 

@@ -124,11 +124,12 @@ class UstensileDao {
      * @return void
      */
     public function ajoutUstensile(Ustensile $ustensile){
-        $sql = "INSERT INTO ".PREFIXE_TABLE."ustensile (nom, idCategorie, idPhoto, prix, etat, description) VALUES (:nom, :categorie, :photos, :prix, :etat, :description)";// On prépare la requête SQL pour insérer un nouvel ustensile dans la base de données sans l'id car auto incrémenté
+        $sql = "INSERT INTO ".PREFIXE_TABLE."ustensile (nom, idCategorie, idProprietaire, idPhoto, prix, etat, description) VALUES (:nom, :categorie, :proprietaire, :photos, :prix, :etat, :description)";// On prépare la requête SQL pour insérer un nouvel ustensile dans la base de données sans l'id car auto incrémenté
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([
             ':nom' => $ustensile->getNom(),
             ':categorie' => $ustensile->getCategorie()->getId(),
+            ':proprietaire' => $ustensile->getProprietaire()->getId(),
             ':photos' => $ustensile->getPhotos()->getId(),
             ':prix' => $ustensile->getPrix(),
             ':etat' => $ustensile->getEtat(),

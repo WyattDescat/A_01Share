@@ -152,7 +152,7 @@ class ControllerUtilisateur extends Controller
         if ($user == null) {
             echo "Compte introuvable";
             // header('location: index.php?controleur=utilisateur&methode=se_connecter');
-        } else if (password_verify($mdpSaisi, $user->getMdp())) {
+        } else if (!password_verify($mdpSaisi, $user->getMdp())) {
             echo "MDP Invalide";
             // header('location: index.php?controleur=utilisateur&methode=se_connecter');
         } else {
@@ -168,5 +168,13 @@ class ControllerUtilisateur extends Controller
             echo "<body onLoad=\"alert(\"Connexion réussie\")\">";
             echo '<meta http-equiv="refresh" content="0;URL=?controleur=video&methode=afficher">';
         }
+    }
+
+    public function deconnexion()
+    {
+        session_start();
+        session_destroy();
+        echo "<body onLoad=\"alert(\"Déconnexion réussie\")\">";
+        echo '<meta http-equiv="refresh" content="0;URL=?controleur=video&methode=afficher">';
     }
 }

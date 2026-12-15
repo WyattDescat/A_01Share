@@ -86,15 +86,17 @@ class UstensileDao {
      * @return Ustensile|null L'ustensile hydraté ou null s'il n'est pas valide
      */
     public function hydrate(?array $tabAssoc){
-        $ustensile = new Ustensile($tabAssoc['id'],$tabAssoc['nom'], $tabAssoc['description'], $tabAssoc['prix'],$tabAssoc ['etat'], null,null);
-        
+
         $categorieDAO = new Ustensile_categorieDAO($this->pdo);
         $categorie = $categorieDAO->findCategorieById($tabAssoc['idCategorie']);
-        $ustensile->setCategorie($categorie);
-        
+
+        $utilisateurDAO = new UtilisateurDAO($this->pdo);
+        $proprietaire = $utilisateurDAO->find($tabAssoc['idProprietaire']);
+
         $photoDAO = new photoDAO($this->pdo);
         $photo = $photoDAO->findPhotoById($tabAssoc['idPhoto']);
-        $ustensile->setPhotos($photo);
+
+        $ustensile = new Ustensile($tabAssoc['id'],$tabAssoc['nom'], $tabAssoc['description'], $tabAssoc['prix'],$tabAssoc ['etat'], $categorie, $proprietaire, $photo);
 
         return $ustensile;
     }

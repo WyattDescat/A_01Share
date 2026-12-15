@@ -105,7 +105,7 @@ class ControllerUtilisateur extends Controller
 
         // Création de l'utilisateur
         if (!isset($cheminPhotoProfil)) {
-            $utilisateur = new Utilisateur(null, $nom, password_hash($mdp, PASSWORD_DEFAULT), $email);
+            $utilisateur = new Utilisateur(null, $nom, password_hash($mdp, PASSWORD_DEFAULT), $email, "./images/photo_utilisateur_default.jpg");
         } else {
             $utilisateur = new Utilisateur(null, $nom, password_hash($mdp, PASSWORD_DEFAULT), $email, $cheminPhotoProfil);
         }

@@ -225,4 +225,17 @@ class ControllerMarketPlace extends Controller{
             
         ));
     }
+
+    public function envoyerMessage(){
+        $id = $_GET['id'];
+        $contenu = $_POST['message'];
+        $managerUstensiles = new UstensileDao($this->getPdo());
+        $ustensile = $managerUstensiles->find($id);
+        $managerConversation = new ConversationDao($this->getPdo());
+        $conversation = $managerConversation->find($_SESSION['id'], $ustensile->getProprietaire()->getId(), $ustensile->getId());
+        $managerMessage = new MessageDao($this->getPdo());
+        $message = new Message(null, $conversation, $_SESSION['utilisateur'], $contenu, date('Y-m-d H:i:s'), null);
+        $managerMessage->ajouterMessage($message);
+        header('Location: ?controleur=marketPlace&methode=contacter&id=' . $id);
+    }
 }

@@ -34,9 +34,17 @@
                         {% endfor %}
                     </div>
                 {% else %}
-                    <p>Aucun message précédent.</p>
+                    <div class="fil">
+                        <div class="container justify-content-center d-flex ">
+                            <section class="card" style="max-width: 1000px">
+                                <div class="card-body">
+                                    <p>Aucun message précédent.</p>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
                 {% endif %}
-                <form method="post" action="?controller=marketPlace&action=contacter&id={{ ustensile.id }}">
+                <form method="post" action="?controller=marketPlace&action=envoyerMessage&id={{ ustensile.id }}">
                     <div class="mb-3">
                         <label for="message" class="form-label">Message</label>
                         <textarea class="form-control" id="message" name="message" rows="3"></textarea>

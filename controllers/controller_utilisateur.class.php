@@ -10,16 +10,27 @@
 /**
  * @brief Classe ControllerUtilisateur pour  
  * 
- * 
+ * @details Cette classe permet de gérer les opérations sur les Utilisateur, telles que l'inscription, la connexion et la déconnexion.
  * 
  */
 class ControllerUtilisateur extends Controller
 {
+    /**
+     * @brief Constructeur de la classe ControllerUtilisateur.
+     *
+     * @param \TWIG\Loader\FilesystemLoader $loader
+     * @param \TWIG\Environment $twig
+     */ 
     public function __construct(\TWIG\Loader\FilesystemLoader $loader, \TWIG\Environment $twig)
     {
         parent::__construct($loader, $twig);
     }
 
+    /**
+     * @brief Affiche la page d'inscription de l'utilisateur.
+     *
+     * @return void
+     */
     public function s_inscrire()
     {
         $template = $this->getTwig()->load('inscription_utilisateur.html.twig');
@@ -28,6 +39,11 @@ class ControllerUtilisateur extends Controller
         ));
     }
 
+    /**
+     * @brief Gère l'inscription d'un nouvel utilisateur.
+     *
+     * @return void
+     */
     public function inscription()
     {
         $nom = $_POST['nom'];
@@ -104,6 +120,11 @@ class ControllerUtilisateur extends Controller
         echo '<meta http-equiv="refresh" content="0;URL=?controleur=video&methode=afficher">';
     }
 
+    /**
+     * @brief Affiche la page de connexion de l'utilisateur.
+     *
+     * @return void
+     */
     public function se_connecter()
     {
         $template = $this->getTwig()->load('connexion_utilisateur.html.twig');
@@ -112,6 +133,11 @@ class ControllerUtilisateur extends Controller
         ));
     }
 
+    /**
+     * @brief Gère la connexion d'un utilisateur existant.
+     *
+     * @return void
+     */
     public function connexion()
     {
         $emailSaisi = $_POST['email'];

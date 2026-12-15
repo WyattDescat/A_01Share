@@ -78,7 +78,7 @@ class ControllerUtilisateur extends Controller
         // Vérification de la disponibilité de l'email
         $utilisateurExistant = $managerUtilisateur->findByEmail($email);
         if ($utilisateurExistant) {
-            echo '<body onLoad="alert(\'L\'adresse e-mail est déjà utilisée. Veuillez en choisir une autre.\')">';
+            echo '<body onLoad="alert(\'L\\\'adresse e-mail est déjà utilisée. Veuillez en choisir une autre.\')">';
             echo '<meta http-equiv="refresh" content="0;URL=?controleur=utilisateur&methode=s_inscrire">';
             return;
         }
@@ -93,15 +93,12 @@ class ControllerUtilisateur extends Controller
         // Gestion de l'upload de la photo
 
         if (is_uploaded_file($photo['tmp_name'])) {
-            var_dump($photo['tmp_name']);
-            var_dump($photo['name']);
+            
             $id = random_int(0, 2147483647); // génère un nom aléatoire
             while (file_exists("upload/utilisateurs/$id.$extension")) {
                 $id = random_int(0, 2147483647);
             }
             $cheminPhotoProfil = __DIR__ . '/../upload/utilisateurs/' . $id . '.' . $extension;
-            var_dump($photo);
-            var_dump($cheminPhotoProfil);
             move_uploaded_file($photo['tmp_name'], $cheminPhotoProfil);
             $cheminPhotoProfil = 'upload/utilisateurs/' . $id . '.' . $extension;
         }
@@ -115,7 +112,6 @@ class ControllerUtilisateur extends Controller
 
         // Insertion dans la base de données
         $managerUtilisateur = new UtilisateurDao($this->getPdo());
-        var_dump($utilisateur);
         $managerUtilisateur->insert($utilisateur);
 
         echo "<body onLoad=\"alert(\"Inscription réussie\")\">";

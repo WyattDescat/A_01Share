@@ -5,9 +5,18 @@ class ControllerVideo extends Controller{
     }
 
     public function afficher(){
+        session_start();
+        if(!isset($_SESSION['authentifie']) || $_SESSION['authentifie'] !== true){
+            $authentifie = false;
+        } else {
+            $authentifie = true;
+        }
+
         $template = $this->getTwig()->load('index.html.twig');
         echo $template->render(array(
-            'menu' => 'accueil'
+            'menu' => 'accueil',
+            'authentifie' => $authentifie,
+            'utilisateur' => $_SESSION['utilisateur'] ?? null
         ));
     }
     

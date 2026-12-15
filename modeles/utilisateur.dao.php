@@ -120,7 +120,7 @@ class UtilisateurDao{
      * @return Utilisateur L'objet Utilisateur créé
      */
     public function hydrate(?array $tabAssoc){
-        $utilisateur = new Utilisateur($tabAssoc['id'],$tabAssoc['nom'],$tabAssoc['mdp'],$tabAssoc ['email'], $tabAssoc['cheminPhotoProfil']);
+        $utilisateur = new Utilisateur($tabAssoc['id'],$tabAssoc['nom'],$tabAssoc['mdp'],$tabAssoc ['email'], $tabAssoc['cheminPhotoProfil'], $tabAssoc['dateCreation'],$tabAssoc['tentative_echouees'],$tabAssoc['date_dernier_echec_connexion'],$tabAssoc['statut_compte'],$tabAssoc['role']);
         return $utilisateur;
     }
 
@@ -146,14 +146,16 @@ class UtilisateurDao{
      */
     public function insert(Utilisateur $utilisateur): bool{
         
-        $sql = "INSERT INTO ".PREFIXE_TABLE."utilisateur (nom, mdp, email, cheminPhotoProfil,dateCreation) VALUES (:nom, :mdp, :email, :cheminPhotoProfil, SYSDATE())";
+        $sql = "INSERT INTO ".PREFIXE_TABLE."utilisateur (nom, mdp, email, cheminPhotoProfil,dateCreation,tentative_echouees)
+                                             VALUES (:nom, :mdp, :email, :cheminPhotoProfil,SYSDATE(),0)";
         
         $pdoStatement = $this->pdo->prepare($sql);
         $resultat = $pdoStatement->execute([
             ':nom' => $utilisateur->getNom(),
             ':mdp' => $utilisateur->getMdp(),
             ':email' => $utilisateur->getEmail(),
-            ':cheminPhotoProfil' => $utilisateur->getPhotoProfil()
+            ':cheminPhotoProfil' => $utilisateur->getPhotoProfil(),
+            ':dateCreation' => $utilisateur->getDateCreation()
         ]);
  
         return $resultat;

@@ -134,6 +134,8 @@ class ControllerUtilisateur extends Controller
     /**
      * @brief Gère la connexion d'un utilisateur existant.
      *
+     * Ajoute les informations de l'utilisateur à la session si la connexion est réussie.
+     * Affiche un message d'erreur si l'utilisateur n'existe pas ou si le mot de passe est incorrect.
      * @return void
      */
     public function connexion()
@@ -167,6 +169,12 @@ class ControllerUtilisateur extends Controller
         }
     }
 
+    /**
+     * @brief Déconnexion de l'utilisateur
+     *
+     * Supprime les informations de session et redirige vers la page d'accueil.
+     * @return void
+     */
     public function deconnexion()
     {
         session_start();

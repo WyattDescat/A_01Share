@@ -115,7 +115,6 @@ class ControllerUtilisateur extends Controller
 
         // Insertion dans la base de données
         $managerUtilisateur = new UtilisateurDao($this->getPdo());
-        var_dump($utilisateur);
         $managerUtilisateur->insert($utilisateur);
 
         echo "<body onLoad=\"alert(\"Inscription réussie\")\">";

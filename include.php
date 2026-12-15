@@ -35,3 +35,9 @@ require_once 'modeles/ustensile_categorie.dao.php';
 
 require_once 'modeles/photo.class.php';
 require_once 'modeles/photo.dao.php';
+
+require_once 'modeles/acheter.class.php';
+require_once 'modeles/acheter.dao.php';
+
+require_once 'modeles/utilisateur.class.php';
+require_once 'modeles/utilisateur.dao.php';

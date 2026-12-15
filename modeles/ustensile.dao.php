@@ -1,13 +1,35 @@
 <?php
+/**
+ * @file    ustensile.dao.php
+ * @author  Erwin Boyrie
+ * @brief   Définit le DAO de la classe Ustensile pour communiquer 
+ *          avec la base de données
+ * @date    15/12/2026
+ */
+
+
+/**
+ * @brief DAO Ustensile pour communiquer avec la base de données
+ *
+ * @details Cette classe permet de gérer les opérations CRUD (Create, Read, Update, Delete) pour les objets Ustensile dans la base de données.
+ * Elle utilise PDO pour interagir avec la base de données et fournit des méthodes pour trouver, ajouter et mettre à jour les ustensiles.
+ */
 class UstensileDao {
     private ?PDO $pdo;
 
+    /**
+     * @brief Constructeur de la classe UstensileDao
+     *
+     * @param ?PDO $pdo L'objet PDO pour communiquer avec la base de données
+     */
     public function __construct(?PDO $pdo=null){
         $this->pdo = $pdo;
     }
 
     /**
-     * Get the value of pdo
+     * @brief Retourne le PDO utilisé pour la connexion à la base de données
+     *
+     * @return PDO|null
      */ 
     public function getPdo(): ?PDO
     {
@@ -15,17 +37,24 @@ class UstensileDao {
     }
 
     /**
-     * Set the value of pdo
+     * @brief Définit le PDO utilisé pour la connexion à la base de données
      *
-     */ 
+     * @param ?PDO $pdo L'objet PDO pour communiquer avec la base de données
+     * @return void
+     */
     public function setPdo(?PDO $pdo): void
     {
         $this->pdo = $pdo;
     }
 
 
-    
-    public function find(int $id): ?Ustensile{// Méthode pour trouver un ustensile par son ID
+    /**
+     * @brief Trouve un ustensile par son identifiant
+     *
+     * @param int $id L'identifiant de l'ustensile
+     * @return Ustensile|null L'ustensile trouvé ou null s'il n'est pas trouvé
+     */
+    public function find(int $id): ?Ustensile{
         $sql = "SELECT * FROM ".PREFIXE_TABLE."ustensile WHERE id = :id";
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([':id' => $id]);
@@ -37,6 +66,11 @@ class UstensileDao {
         }
     }
 
+    /**
+     * @brief Retourne tous les ustensiles
+     *
+     * @return array|null Un tableau d'ustensiles ou null s'il n'y en a pas
+     */
     public function findAll(){
         $sql = "SELECT * FROM ".PREFIXE_TABLE."ustensile";
         $pdoStatement = $this->pdo->prepare($sql);
@@ -45,6 +79,12 @@ class UstensileDao {
         return $ustensiles;
     }
 
+    /**
+     * @brief Hydrate un objet Ustensile à partir d'un tableau associatif
+     *
+     * @param ?array $tabAssoc Le tableau associatif contenant les données de l'ustensile
+     * @return Ustensile|null L'ustensile hydraté ou null s'il n'est pas valide
+     */
     public function hydrate(?array $tabAssoc){
         $ustensile = new Ustensile($tabAssoc['id'],$tabAssoc['nom'], $tabAssoc['description'], $tabAssoc['prix'],$tabAssoc ['etat'], null,null);
         
@@ -59,6 +99,12 @@ class UstensileDao {
         return $ustensile;
     }
 
+    /**
+     * @brief Hydrate tous les objets Ustensile à partir d'un tableau associatif
+     *
+     * @param ?array $tab Le tableau associatif contenant les données des ustensiles
+     * @return array|null Un tableau d'ustensiles ou null s'il n'y en a pas
+     */
     public function hydrateAll(?array $tab): ?array{// Méthode pour hydrater un tableau d'objets Ustensile à partir d'un tableau associatif
         $ustensiles = [];
         foreach($tab as $tabAssoc){
@@ -67,6 +113,13 @@ class UstensileDao {
         }
         return $ustensiles;
     }
+
+    /**
+     * @brief Ajoute un nouvel ustensile à la base de données
+     *
+     * @param Ustensile $ustensile L'ustensile à ajouter
+     * @return void
+     */
     public function ajoutUstensile(Ustensile $ustensile){
         $sql = "INSERT INTO ".PREFIXE_TABLE."ustensile (nom, idCategorie, idPhoto, prix, etat, description) VALUES (:nom, :categorie, :photos, :prix, :etat, :description)";// On prépare la requête SQL pour insérer un nouvel ustensile dans la base de données sans l'id car auto incrémenté
         $pdoStatement = $this->pdo->prepare($sql);

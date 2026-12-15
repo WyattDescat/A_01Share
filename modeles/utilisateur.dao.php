@@ -146,8 +146,9 @@ class UtilisateurDao{
      */
     public function insert(Utilisateur $utilisateur): bool{
         
-        $sql = "INSERT INTO ".PREFIXE_TABLE."utilisateur (nom, mdp, email, cheminPhotoProfil,dateCreation,tentative_echouees)
-                                             VALUES (:nom, :mdp, :email, :cheminPhotoProfil,SYSDATE(),0)";
+        $sql = "INSERT INTO ".PREFIXE_TABLE."utilisateur (nom, mdp, email, cheminPhotoProfil,dateCreation,tentatives_echouees,date_dernier_echec_connexion,statut_compte,role)
+                                             VALUES (:nom, :mdp, :email, :cheminPhotoProfil,SYSDATE(),0,NULL,'actif','user')";
+        var_dump($sql);
         
         $pdoStatement = $this->pdo->prepare($sql);
         $resultat = $pdoStatement->execute([
@@ -155,9 +156,8 @@ class UtilisateurDao{
             ':mdp' => $utilisateur->getMdp(),
             ':email' => $utilisateur->getEmail(),
             ':cheminPhotoProfil' => $utilisateur->getPhotoProfil(),
-            ':dateCreation' => $utilisateur->getDateCreation()
         ]);
- 
+        var_dump($resultat);
         return $resultat;
     }
 

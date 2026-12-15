@@ -112,12 +112,22 @@ class ControllerUtilisateur extends Controller
         ));
     }
 
+    /**
+     * Connexion de l'utilisateur
+     *
+     * 
+     * @return void
+     */
     public function connexion()
     {
         $emailSaisi = $_POST['email'];
         $mdpSaisi = $_POST['mdp'];
+
         $managerUtilisateur = new UtilisateurDao($this->getPdo());
         $user = $managerUtilisateur->findByEmail($emailSaisi);
+
+        session_start();
+
         if ($user == null) {
             echo "Compte introuvable";
             // header('location: index.php?controleur=utilisateur&methode=se_connecter');
@@ -125,6 +135,7 @@ class ControllerUtilisateur extends Controller
             echo "MDP Invalide";
             // header('location: index.php?controleur=utilisateur&methode=se_connecter');
         } else {
+
             echo "Connexion réussie";
             // header('location: index.php');
         }

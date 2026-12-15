@@ -91,6 +91,7 @@ class UstensileDao {
         $categorie = $categorieDAO->findCategorieById($tabAssoc['idCategorie']);
 
         $utilisateurDAO = new UtilisateurDAO($this->pdo);
+        var_dump($tabAssoc['idProprietaire']); // Ajoutez cette ligne pour vérifier la valeur de l'ID du propriétaire
         $proprietaire = $utilisateurDAO->find($tabAssoc['idProprietaire']);
 
         $photoDAO = new photoDAO($this->pdo);

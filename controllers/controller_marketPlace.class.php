@@ -65,8 +65,9 @@ class ControllerMarketPlace extends Controller{
 
         $managerUtilisateur = new UtilisateurDAO($this->getPdo());
         $utilisateur = $managerUtilisateur->find($_SESSION['utilisateur']['id']);
+        var_dump($utilisateur); // Ajoutez cette ligne pour vérifier l'objet Utilisateur
         $ustensile = new Ustensile(null, $nom, $description, $prix, $etat, $categorie, $utilisateur, $photo,);// On crée un nouvel ustensile avec les données du formulaire sans la photo pour l'instant
-  
+        var_dump($ustensile); // Ajoutez cette ligne pour vérifier l'objet Ustensile
         $managerUstensiles = new UstensileDao($this->getPdo());
         $managerUstensiles->ajoutUstensile($ustensile); // On ajoute l'ustensile à la base de données
 
@@ -87,7 +88,7 @@ class ControllerMarketPlace extends Controller{
         }
         
         
-        header('Location: ?controleur=MarketPlace&methode=lister');
+        //header('Location: ?controleur=MarketPlace&methode=lister');
 
         
     }

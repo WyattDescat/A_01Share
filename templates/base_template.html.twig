@@ -33,6 +33,11 @@
                                 <li class="nav-item">
                                     <a class="nav-link {% if menu == 'ustensiles' %} active {% endif %}" href="?controleur=marketPlace&methode=lister">Marketplace</a>
                                 </li>
+                                {% if authentifie and utilisateur.role == 'admin' %}
+                                    <li class="nav-item">
+                                        <a class="nav-link theme-danger theme-contrast" href="?controleur=administration&methode=accueil">Administration</a>
+                                    </li>
+                                {% endif %}
                             </ul>
                             {% if menu != 'accueil' and menu != 'page_utilisateur' %}
                                 <form class="hstack gap-2" role="search">

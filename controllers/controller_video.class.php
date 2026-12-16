@@ -148,4 +148,23 @@ class ControllerVideo extends Controller
             }
         }
     }
+
+    function rechercheVideo()
+    {
+        session_start();
+        $authentifie = isset($_SESSION['authentifie']) && $_SESSION['authentifie'] === true;
+
+        $recherche = trim($_GET['recherche'] ?? ''); // trim pour enlever les espaces avant et après la recherche
+        $managerVideo = new VideoDao($this->getPdo());
+        $videos = $managerVideo->rechercheVideo($recherche);
+        // choix du template
+        $template = $this->getTwig()->load('resultats.html.twig');
+        echo $template->render(array(
+            'menu' => 'video',
+            'videos' => $videos,
+            'recherche' => $recherche, // passer la recherche au template pour l'afficher dans le champ de recherche
+            'authentifie' => $authentifie,
+            'utilisateur' => $_SESSION['utilisateur'] ?? null
+        ));
+    }
 }

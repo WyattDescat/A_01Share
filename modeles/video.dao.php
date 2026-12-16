@@ -122,7 +122,7 @@ class VideoDao {
             ":description" => $video->getDescription(),
             ":duree" => $video->getDuree(),
             ":cheminVideo" => $video->getCheminVideo(),
-            ":nbVues" => $video->getNbVues(),
+            ":nbVues" => $video->getNbVues(),   
             ":idAuteur" => $video->getUtilisateur()->getId(),
             ":idCategorie" => $video->getCategorie()
         ]);
@@ -152,4 +152,20 @@ class VideoDao {
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([':id' => $idVideo]);
     }
+
+    /**
+     * @brief Recherche des vidéos par libellé
+     *
+     * @param string $libelle Le libellé à rechercher
+     * @return array|null L'ensemble des objets Video correspondant à la recherche ou null si aucune vidéo n'est trouvée
+     */
+    public function rechercheVideo(string $libelle): ?array{
+        $sql = "SELECT * FROM ".PREFIXE_TABLE."video WHERE libelle LIKE :libelle";
+    $pdoStatement = $this->pdo->prepare($sql);
+    $pdoStatement->execute([':libelle' => '%' . $libelle . '%']);
+
+    return $this->hydrateAll($pdoStatement->fetchAll(PDO::FETCH_ASSOC));
+    }
+
+
 }

@@ -88,7 +88,9 @@ class VideoDao {
      * @return Video L'objet Video hydraté
      */
     public function hydrate(?array $tabAssoc){
-        $video = new Video($tabAssoc['id'],$tabAssoc['libelle'], $tabAssoc['description'], $tabAssoc['duree'],$tabAssoc['cheminVideo'],$tabAssoc['nbVues'],$tabAssoc['idCategorie']);
+        $utilisateurDao = new UtilisateurDao($this->pdo);
+        $utilisateur = $utilisateurDao->find($tabAssoc['idAuteur']);
+        $video = new Video($tabAssoc['id'],$tabAssoc['libelle'], $tabAssoc['description'], $tabAssoc['duree'],$tabAssoc['cheminVideo'],$tabAssoc['nbVues'],$tabAssoc['idCategorie'], $utilisateur);
         return $video;
     }
 

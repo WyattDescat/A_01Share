@@ -40,6 +40,12 @@ class ControllerMarketPlace extends Controller{
         ));
     }
     public function import(){
+        session_start();
+        if (!isset($_SESSION['utilisateur'])) {
+            echo '<body onLoad="alert(\'Vous devez être connecté pour importer un ustensile\')">';
+            echo '<meta http-equiv="refresh" content="0;URL=?controleur=utilisateur&methode=se_connecter">';
+            return;
+        }
         $nom = $_POST['nom'];
         $categorie = $_POST['categorie'];
         $managerUstensileCategorie = new Ustensile_categorieDAO($this->getPdo());
@@ -57,17 +63,20 @@ class ControllerMarketPlace extends Controller{
         $managerPhoto = new photoDAO($this->getPdo());// On crée un nouvel objet photoDAO pour gérer les photos dans la base de données
         $managerPhoto->ajoutPhoto($photo);// On ajoute la photo à la base de données et on récupère l'ID généré par la base de données pour l'objet photo
 
+        $managerUtilisateur = new UtilisateurDAO($this->getPdo());
+        $utilisateur = $managerUtilisateur->find($_SESSION['utilisateur']['id']);
 
-        $ustensile = new Ustensile(null, $nom, $prix, $etat, $categorie, $photo, $description);// On crée un nouvel ustensile avec les données du formulaire sans la photo pour l'instant
-  
         $managerUstensiles = new UstensileDao($this->getPdo());
+        $idUstensile = $managerUstensiles->findIdMax() + 1; // On récupère l'ID maximum actuel et on ajoute 1 pour obtenir le nouvel ID
+        $ustensile = new Ustensile($idUstensile, $nom, $description, $prix, $etat, $categorie, $utilisateur, $photo,);// On crée un nouvel ustensile avec les données du formulaire sans la photo pour l'instant
+        var_dump($ustensile->getId());
         $managerUstensiles->ajoutUstensile($ustensile); // On ajoute l'ustensile à la base de données
-
         switch ($etat) {
             case 'À vendre':
+
                 $managerAcheter = new AcheterDAO($this->getPdo());
                 // On ajoute l'ustensile à la table acheter avec la date de mise en vente et sans date de vente ni acheteur
-                $managerAcheter->miseEnLigne(new Acheter($_SESSION['utilisateur'], $ustensile, null, new DateTime(), null, null));
+                $managerAcheter->miseEnLigne(new Acheter($utilisateur, $ustensile, null, new DateTime(), null, null));
                 break;
             case 'À donner':
                 // À faire
@@ -99,6 +108,12 @@ class ControllerMarketPlace extends Controller{
     }
 
     public function acheter(){
+        session_start();
+        if (!isset($_SESSION['utilisateur'])) {
+            echo '<body onLoad="alert(\'Vous devez être connecté pour acheter un ustensile\')">';
+            echo '<meta http-equiv="refresh" content="0;URL=?controleur=utilisateur&methode=se_connecter">';
+            return;
+        }
         $id = $_GET['id'];
 
         $managerUstensiles = new UstensileDao($this->getPdo());
@@ -112,7 +127,7 @@ class ControllerMarketPlace extends Controller{
     }
 
     public function payer(){
-
+        session_start();
         $reglesValidation = [
             'TitulaireCB' => [
                 'obligatoire' => true,
@@ -174,7 +189,7 @@ class ControllerMarketPlace extends Controller{
 
             // Récupération de l'ustensile pour obtenir l'idProprietaire et le prixFinal
             $ustensile = $managerUstensiles->find($_GET['id']);
-            $managerAcheter->ajouterDateVente($ustensile->getProprietaire()->getId(), $_GET['id'], $_SESSION['id'], new DateTime(), $ustensile->getPrix());
+            $managerAcheter->ajouterDateVente($ustensile->getProprietaire()->getId(), $_GET['id'], $_SESSION['utilisateur']['id'], new DateTime(), $ustensile->getPrix());
             echo '<body onLoad="alert(\'Paiement réussi\')">';
             echo '<meta http-equiv="refresh" content="0;URL=?controleur=marketPlace&methode=lister">';
         }

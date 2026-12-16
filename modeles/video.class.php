@@ -28,7 +28,7 @@ class Video {
     private ?int $categorie;
     private ?string $cheminVideo;
     private ?int $nbVues;
-    // Rajouter un attribut Utilisateur
+    private ?Utilisateur $utilisateur; // Rajouter un attribut Utilisateur
 
     /**
      * @brief                  Constructeur de la classe Video.
@@ -39,8 +39,10 @@ class Video {
      * @param string|null $cheminAcces Le chemin pour accéder à la Video
      * @param integer|null $nbVus Le nombre de vues de la Video
      * @param integer|null $categorie L'identifiant d'une VideoCategorie de la Video.
+     * @param Utilisateur|null $utilisateur L'auteur de la Video.
      */
-    public function __construct(?int $id=null, ?string $libelle=null, ?string $description=null, ?float $duree=null, ?string $cheminAcces=null, ?int $nbVus=null, ?int $categorie=null){
+
+    public function __construct(?int $id = null, ?string $libelle = null, ?string $description = null, ?float $duree = null, ?string $cheminAcces = null, ?int $nbVus = null, ?int $categorie = null, ?Utilisateur $utilisateur = null){
         $this->id = $id;
         $this->libelle = $libelle;
         $this->description = $description;
@@ -48,8 +50,9 @@ class Video {
         $this->categorie = $categorie;
         $this->cheminVideo = $cheminAcces;
         $this->nbVues = $nbVus;
+        $this->utilisateur = $utilisateur;
     }
-
+    
 
 
     /**
@@ -203,6 +206,28 @@ class Video {
     public function setNbVues(?int $nbVues): void
     {
         $this->nbVues = $nbVues;
+
+    }
+
+    /**
+     * @brief Retourne l'auteur de la Video
+     *
+     * @return Utilisateur L'auteur de la Video
+     */
+    public function getUtilisateur(): Utilisateur
+    {
+        return $this->utilisateur;
+    }
+
+    /**
+     * @brief Modifie l'auteur de la Video
+     *
+     * @param Utilisateur $utilisateur L'auteur de la Video
+     * @return void
+     */
+    public function setUtilisateur(Utilisateur $utilisateur): void
+    {
+        $this->utilisateur = $utilisateur;
 
     }
 

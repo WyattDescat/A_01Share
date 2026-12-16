@@ -123,7 +123,7 @@ class VideoDao {
             ":duree" => $video->getDuree(),
             ":cheminVideo" => $video->getCheminVideo(),
             ":nbVues" => $video->getNbVues(),
-            ":idAuteur" => 1,
+            ":idAuteur" => $video->getUtilisateur()->getId(),
             ":idCategorie" => $video->getCategorie()
         ]);
     }

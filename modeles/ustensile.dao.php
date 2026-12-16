@@ -152,5 +152,13 @@ class UstensileDao {
         $pdoStatement->execute([':id' => $id]);
         
     }
+
+    public function findIdMax(){
+        $sql = "SELECT MAX(id) FROM " . PREFIXE_TABLE . "ustensile";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute();
+        $result = $pdoStatement->fetch(PDO::FETCH_ASSOC);
+        return $result['MAX(id)'];
+    }
     
 }

@@ -4,12 +4,12 @@ class Acheter {
 
     private Utilisateur $proprietaire;
     private Ustensile $ustensile;
-    private Utilisateur $acheteur;
+    private ?Utilisateur $acheteur;
     private DateTime $dateMiseEnVente;
-    private DateTime $dateVente;
-    private float $prixFinal;
+    private ?DateTime $dateVente;
+    private ?float $prixFinal;
 
-    public function __construct(Utilisateur $proprietaire, Ustensile $ustensile, Utilisateur $acheteur, DateTime $dateMiseEnVente, DateTime $dateVente, float $prixFinal) {
+    public function __construct(Utilisateur $proprietaire, Ustensile $ustensile, ?Utilisateur $acheteur, DateTime $dateMiseEnVente, ?DateTime $dateVente, ?float $prixFinal) {
         $this->proprietaire = $proprietaire;
         $this->ustensile = $ustensile;
         $this->acheteur = $acheteur;

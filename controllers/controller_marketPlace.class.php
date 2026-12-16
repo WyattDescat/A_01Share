@@ -65,15 +65,18 @@ class ControllerMarketPlace extends Controller{
 
         $managerUtilisateur = new UtilisateurDAO($this->getPdo());
         $utilisateur = $managerUtilisateur->find($_SESSION['utilisateur']['id']);
-        $ustensile = new Ustensile(null, $nom, $description, $prix, $etat, $categorie, $utilisateur, $photo,);// On crée un nouvel ustensile avec les données du formulaire sans la photo pour l'instant
-        $managerUstensiles = new UstensileDao($this->getPdo());
-        $managerUstensiles->ajoutUstensile($ustensile); // On ajoute l'ustensile à la base de données
 
+        $managerUstensiles = new UstensileDao($this->getPdo());
+        $idUstensile = $managerUstensiles->findIdMax() + 1; // On récupère l'ID maximum actuel et on ajoute 1 pour obtenir le nouvel ID
+        $ustensile = new Ustensile($idUstensile, $nom, $description, $prix, $etat, $categorie, $utilisateur, $photo,);// On crée un nouvel ustensile avec les données du formulaire sans la photo pour l'instant
+        var_dump($ustensile->getId());
+        $managerUstensiles->ajoutUstensile($ustensile); // On ajoute l'ustensile à la base de données
         switch ($etat) {
             case 'À vendre':
+
                 $managerAcheter = new AcheterDAO($this->getPdo());
                 // On ajoute l'ustensile à la table acheter avec la date de mise en vente et sans date de vente ni acheteur
-                $managerAcheter->miseEnLigne(new Acheter($_SESSION['utilisateur'], $ustensile, null, new DateTime(), null, null));
+                $managerAcheter->miseEnLigne(new Acheter($utilisateur, $ustensile, null, new DateTime(), null, null));
                 break;
             case 'À donner':
                 // À faire

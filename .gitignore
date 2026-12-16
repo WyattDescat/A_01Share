@@ -1,4 +1,5 @@
 /config/config.yml
+/config/config_perso.php
 /node_modules
 /vendor
 /getID3-master

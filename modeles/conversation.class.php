@@ -19,22 +19,22 @@
 
 class Conversation{
     private int $id;
-    private Utilisateur $idUtilisateur1;
-    private Utilisateur $idUtilisateur2;
-    private Ustensile $idUstensile;
+    private Utilisateur $utilisateur1;
+    private Utilisateur $utilisateur2;
+    private Ustensile $ustensile;
 
     /**
      * @brief Constructeur de la classe Conversation.
      * @param integer $id Identifiant de la Conversation
-     * @param Utilisateur $id_utilisateur1 identifiant du premier Utilisateur
-     * @param Utilisateur $id_utilisateur2 identifiant du deuxième Utilisateur
-     * @param Ustensile $idUstensile identifiant de l'Ustensile recherché
+     * @param Utilisateur $utilisateur1 identifiant du premier Utilisateur
+     * @param Utilisateur $utilisateur2 identifiant du deuxième Utilisateur
+     * @param Ustensile $ustensile identifiant de l'Ustensile recherché
      */
-    public function __construct(int $id, Utilisateur $id_utilisateur1, Utilisateur $id_utilisateur2, Ustensile $idUstensile){
+    public function __construct(int $id, Utilisateur $utilisateur1, Utilisateur $utilisateur2, Ustensile $ustensile){
         $this->id = $id;
-        $this->idUtilisateur1 = $id_utilisateur1;
-        $this->idUtilisateur2 = $id_utilisateur2;
-        $this->idUstensile = $idUstensile;
+        $this->utilisateur1 = $utilisateur1;
+        $this->utilisateur2 = $utilisateur2;
+        $this->ustensile = $ustensile;
     }
 
     /**
@@ -52,7 +52,7 @@ class Conversation{
      * @return Utilisateur L'identifiant du premier Utilisateur
      */
     public function getIdUtilisateur1(): Utilisateur{
-        return $this->idUtilisateur1;
+        return $this->utilisateur1;
     }
 
     /**
@@ -61,7 +61,7 @@ class Conversation{
      * @return Utilisateur L'identifiant du deuxième Utilisateur
      */
     public function getIdUtilisateur2(): Utilisateur{
-        return $this->idUtilisateur2;
+        return $this->utilisateur2;
     }
 
     /**
@@ -70,7 +70,7 @@ class Conversation{
      * @return Ustensile L'identifiant de l'Ustensile recherché
      */
     public function getIdUstensile(): Ustensile{
-        return $this->idUstensile;
+        return $this->ustensile;
     }
 
     /**
@@ -90,7 +90,7 @@ class Conversation{
      * @return void
      */
     public function setIdUtilisateur1(Utilisateur $id_utilisateur1): void{
-        $this->idUtilisateur1 = $id_utilisateur1;
+        $this->utilisateur1 = $id_utilisateur1;
     }
 
     /**
@@ -100,7 +100,7 @@ class Conversation{
      * @return void
      */
     public function setIdUtilisateur2(Utilisateur $id_utilisateur2): void{
-        $this->idUtilisateur2 = $id_utilisateur2;
+        $this->utilisateur2 = $id_utilisateur2;
     }
 
     /**
@@ -110,7 +110,7 @@ class Conversation{
      * @return void
      */
     public function setIdUstensile(Ustensile $idUstensile): void{
-        $this->idUstensile = $idUstensile;
+        $this->ustensile = $idUstensile;
     }
 
 }

@@ -152,11 +152,14 @@ class UstensileDao {
         
     }
 
-    public function findIdMax(){
+    public function findIdMax(): int{
         $sql = "SELECT MAX(id) FROM " . PREFIXE_TABLE . "ustensile";
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute();
         $result = $pdoStatement->fetch(PDO::FETCH_ASSOC);
+        if ($result['MAX(id)'] === null) {
+            return 1;// Aucun ustensile trouvé
+        }
         return $result['MAX(id)'];
     }
     

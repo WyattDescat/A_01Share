@@ -217,17 +217,25 @@ class ControllerMarketPlace extends Controller{
     }
 
     public function contacter(){
+        session_start();
+        if (!isset($_SESSION['utilisateur'])) {
+            echo '<body onLoad="alert(\'Vous devez être connecté pour contacter le vendeur\')">';
+            echo '<meta http-equiv="refresh" content="0;URL=?controleur=utilisateur&methode=se_connecter">';
+            return;
+        }
         $id = $_GET['id'];
         
         // Affichage des informations de l'ustensile.
         $managerUstensiles = new UstensileDao($this->getPdo());
         $ustensile = $managerUstensiles->find($id);
         
+        
         $managerConversation = new ConversationDao($this->getPdo());
-        if ($managerConversation->find($_SESSION['id'], $ustensile->getProprietaire()->getId(), $ustensile->getId()) == null) {
-            $managerConversation->newConversation($_SESSION['id'], $ustensile->getProprietaire()->getId(), $ustensile->getId());
+        if ($managerConversation->find($_SESSION['utilisateur']['id'], $ustensile->getProprietaire()->getId(), $ustensile->getId()) == null) {
+            $idConv = $managerConversation->findIdMax() + 1; // On récupère l'ID maximum actuel et on ajoute 1 pour obtenir le nouvel ID
+            $managerConversation->newConversation($idConv, $_SESSION['utilisateur']['id'], $ustensile->getProprietaire()->getId(), $ustensile->getId());
         }
-        $conversation = $managerConversation->find($_SESSION['id'], $ustensile->getProprietaire()->getId(), $ustensile->getId());
+        $conversation = $managerConversation->find($_SESSION['utilisateur']['id'], $ustensile->getProprietaire()->getId(), $ustensile->getId());
 
         $managerMessage = new MessageDao($this->getPdo());
         $messages = $managerMessage->findAllByConversationId($conversation->getId());
@@ -247,10 +255,11 @@ class ControllerMarketPlace extends Controller{
         $managerUstensiles = new UstensileDao($this->getPdo());
         $ustensile = $managerUstensiles->find($id);
         $managerConversation = new ConversationDao($this->getPdo());
-        $conversation = $managerConversation->find($_SESSION['id'], $ustensile->getProprietaire()->getId(), $ustensile->getId());
+        $conversation = $managerConversation->find($_SESSION['utilisateur']['id'], $ustensile->getProprietaire()->getId(), $ustensile->getId());
         $managerMessage = new MessageDao($this->getPdo());
-        $message = new Message(null, $conversation, $_SESSION['utilisateur'], $contenu, date('Y-m-d H:i:s'), null);
-        $managerMessage->ajouterMessage($message);
+        $idMessage = $managerMessage->findIdMax() + 1; // On récupère l'ID maximum actuel et on ajoute 1 pour obtenir le nouvel ID
+        $message = new Message($idMessage, date('Y-m-d H:i:s'), $contenu, $conversation, $_SESSION['utilisateur']['id'], null);
+        $managerMessage->ajouterMessage($message->getIdConversation()->getId(), $message->getIdExpediteur()->getId(), $message->getContenu(), null);
         header('Location: ?controleur=marketPlace&methode=contacter&id=' . $id);
     }
 }

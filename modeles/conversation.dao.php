@@ -49,19 +49,19 @@ class ConversationDao {
     /**
      * @brief Recherche une conversation entre deux utilisateurs pour un ustensile donné.
      *
-     * @param Utilisateur $idUtilisateur1 Identifiant du premier utilisateur.
-     * @param Utilisateur $idUtilisateur2 Identifiant du deuxième utilisateur.
-     * @param Ustensile $idUstensile Identifiant de l'ustensile recherché.
+     * @param int $idUtilisateur1 Identifiant du premier utilisateur.
+     * @param int $idUtilisateur2 Identifiant du deuxième utilisateur.
+     * @param int $idUstensile Identifiant de l'ustensile recherché.
      * @return Conversation|null La conversation trouvée ou null si aucune conversation n'existe.
      */
 
-    public function find(Utilisateur $idUtilisateur1, Utilisateur $idUtilisateur2, Ustensile $idUstensile): ?Conversation {
-        $sql = "SELECT * FROM ".PREFIXE_TABLE."conversation WHERE idUtilisateur1 = :idUtilisateur1 AND idUtilisateur2 = :idUtilisateur2 AND idUstensile = :idUstensile";
+    public function find(int $idUtilisateur1, int $idUtilisateur2, int $idUstensile): ?Conversation {
+        $sql = "SELECT * FROM ".PREFIXE_TABLE."conversation WHERE ((idUser1 = :idUser1 AND idUser2 = :idUser2) OR (idUser1 = :idUser2 AND idUser2 = :idUser1)) AND idUstensile = :idUstensile";
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([
-            ':idUtilisateur1' => $idUtilisateur1->getId(),
-            ':idUtilisateur2' => $idUtilisateur2->getId(),
-            ':idUstensile' => $idUstensile->getId()
+            ':idUser1' => $idUtilisateur1,
+            ':idUser2' => $idUtilisateur2,
+            ':idUstensile' => $idUstensile
         ]);
         $tabAssoc = $pdoStatement->fetch(PDO::FETCH_ASSOC);
         if ($tabAssoc) {
@@ -80,11 +80,18 @@ class ConversationDao {
 
     public function hydrate(?array $tabAssoc): ?Conversation {
         if ($tabAssoc) {
+            $utilisateurDao = new UtilisateurDao($this->pdo);
+            $ustensileDao = new UstensileDao($this->pdo);
+
+            $utilisateur1 = $utilisateurDao->find($tabAssoc['idUser1']);
+            $utilisateur2 = $utilisateurDao->find($tabAssoc['idUser2']);
+            $ustensile = $ustensileDao->find($tabAssoc['idUstensile']);
+
             return new Conversation(
-                $tabAssoc['id'],
-                $tabAssoc['idUtilisateur1'],
-                $tabAssoc['idUtilisateur2'],
-                $tabAssoc['idUstensile']
+                (int)$tabAssoc['id'],
+                $utilisateur1,
+                $utilisateur2,
+                $ustensile
             );
         }
         return null;
@@ -93,18 +100,30 @@ class ConversationDao {
     /**
      * @brief Crée une nouvelle conversation entre deux utilisateurs pour un ustensile donné.
      *
-     * @param Utilisateur $idUtilisateur1 Identifiant du premier utilisateur.
-     * @param Utilisateur $idUtilisateur2 Identifiant du deuxième utilisateur.
-     * @param Ustensile $idUstensile Identifiant de l'ustensile recherché.
+     * @param Utilisateur $utilisateur1 Identifiant du premier utilisateur.
+     * @param Utilisateur $utilisateur2 Identifiant du deuxième utilisateur.
+     * @param Ustensile $ustensile Identifiant de l'ustensile recherché.
      * @return void
      */
-    public function newConversation(Utilisateur $idUtilisateur1, Utilisateur $idUtilisateur2, Ustensile $idUstensile): void {
-        $sql = "INSERT INTO ".PREFIXE_TABLE."conversation (idUtilisateur1, idUtilisateur2, idUstensile) VALUES (:idUtilisateur1, :idUtilisateur2, :idUstensile)";
+    public function newConversation(int $id, int $idUtilisateur1, int $idUtilisateur2, int $idUstensile): void {
+        $sql = "INSERT INTO ".PREFIXE_TABLE."conversation (id, idUser1, idUser2, idUstensile) VALUES (:id, :idUtilisateur1, :idUtilisateur2, :idUstensile)";
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([
-            ':idUtilisateur1' => $idUtilisateur1->getId(),
-            ':idUtilisateur2' => $idUtilisateur2->getId(),
-            ':idUstensile' => $idUstensile->getId()
+            ':id' => $id,
+            ':idUtilisateur1' => $idUtilisateur1,
+            ':idUtilisateur2' => $idUtilisateur2,
+            ':idUstensile' => $idUstensile
         ]);
+    }
+
+    public function findIdMax(): int{
+        $sql = "SELECT MAX(id) FROM " . PREFIXE_TABLE . "conversation";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute();
+        $result = $pdoStatement->fetch(PDO::FETCH_ASSOC);
+        if ($result['MAX(id)'] === null) {
+            return 1;// Aucune conversation trouvée
+        }
+        return $result['MAX(id)'];
     }
 }

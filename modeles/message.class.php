@@ -36,12 +36,12 @@ class Message{
      * @param string $date_envoi Date d'envoi du Message
      * @param Photo|null $photos Photos associées au Message
      */
-    public function __construct(int $id, Conversation $id_conversation, Utilisateur $id_utilisateur, string $contenu, string $date_envoi, ?Photo $photos = null){
+    public function __construct(int $id, string $date_envoi, string $contenu, Conversation $conversation, Utilisateur $utilisateur, ?Photo $photos = null){
         $this->id = $id;
-        $this->idConversation = $id_conversation;
-        $this->idExpediteur = $id_utilisateur;
-        $this->contenu = $contenu;
         $this->date = new DateTime($date_envoi);
+        $this->contenu = $contenu;
+        $this->idConversation = $conversation;
+        $this->idExpediteur = $utilisateur;
         $this->photos = $photos;
     }
 

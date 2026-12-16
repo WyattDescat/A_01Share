@@ -30,7 +30,7 @@ class AcheterDAO {
     }
 
     public function ajouterDateVente(int $idProprietaire, int $idUstensile, int $idAcheteur, DateTime $dateVente, float $prixFinal): void {
-        $sql = "UPDATE ".PREFIXE_TABLE."acheter SET dateVente = :dateVente AND idAcheteur = :idAcheteur AND prixFinal = :prixFinal WHERE idUstensile = :idUstensile AND idProprietaire = :idProprietaire";
+        $sql = "UPDATE ".PREFIXE_TABLE."acheter SET dateVente = :dateVente, idAcheteur = :idAcheteur, prixFinal = :prixFinal WHERE idUstensile = :idUstensile AND idProprietaire = :idProprietaire";
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([
             ':dateVente' => $dateVente->format('Y-m-d H:i:s'),

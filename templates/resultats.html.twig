@@ -1,0 +1,15 @@
+{% extends "base_template.html.twig" %}
+
+{% block content %}
+    <main style="padding: 1rem;">
+        <h2>Résultats pour « {{ recherche }} »</h2>
+        {% for v in videos %}
+            <p>
+                <a href="./?controleur=video&methode=afficherUneVideo&id={{ v.id }}">{{ v.libelle }}</a>
+                ({{ v.nbVues }} vues)
+            </p>
+        {% else %}
+            <p>Aucune vidéo trouvée.</p>
+        {% endfor %}
+    </main>
+{% endblock %}

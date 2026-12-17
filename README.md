@@ -20,6 +20,7 @@ db:
 Avec NPM, installez :
 - Composer
 - Bootstrap
+- DataTables (Bootstrap 5)
 > [!TIP]
 > Installez automatiquement les libraries avec
 > ```npm install```

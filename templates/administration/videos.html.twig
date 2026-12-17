@@ -1,0 +1,50 @@
+{% extends "base_template.html.twig" %}
+
+{% block title %} Modération Vidéos - {{ constant('WEBSITE_TITLE')}}  {% endblock %}
+{% block content %}
+
+
+<main class="container">   
+    <h1 class="text-center">Modération des vidéos</h1>
+    <table id="tableVideo">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Libellé</th>
+                <th>Vues</th>
+                <th>Like</th>
+                <th>Catégorie</th>
+                <th>Description</th>
+                <th>Durée</th>
+                <th>Chemin</th>
+                <th>Auteur</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for video in videos %}
+                <tr>
+                    <td>{{ video.id }}</td>
+                    <td>{{ video.libelle }}</td>
+                    <td>{{ video.nbVues }}</td>
+                    <td>{{ video.nbLike }}</td>
+                    <td>{{ video.categorie.nom }}</td>
+                    <td>{{ video.description }}</td>
+                    <td>{{ video.duree }}</td>
+                    <td>{{ video.chemin }}</td>
+                    <td>{{ video.auteur.nom }} {{ video.auteur.prenom }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</main>
+
+
+
+{% endblock %}
+    
+{% block script %}
+    <script src="node_modules/jquery/dist/jquery.js"></script>
+    <script src="node_modules/datatables.net/js/dataTables.js"></script>
+    <script src="node_modules/datatables.net-bs5/js/dataTables.bootstrap5.js"></script>
+    <script src="JS/admin.js"></script>
+{% endblock %}

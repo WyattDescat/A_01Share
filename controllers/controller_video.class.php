@@ -1,12 +1,15 @@
 <?php
-class ControllerVideo extends Controller{
-    public function __construct(\TWIG\Loader\FilesystemLoader $loader, \TWIG\Environment $twig){
+class ControllerVideo extends Controller
+{
+    public function __construct(\TWIG\Loader\FilesystemLoader $loader, \TWIG\Environment $twig)
+    {
         parent::__construct($loader, $twig);
     }
 
-    public function afficher(){
+    public function afficher()
+    {
         session_start();
-        if(!isset($_SESSION['authentifie']) || $_SESSION['authentifie'] !== true){
+        if (!isset($_SESSION['authentifie']) || $_SESSION['authentifie'] !== true) {
             $authentifie = false;
         } else {
             $authentifie = true;
@@ -19,10 +22,11 @@ class ControllerVideo extends Controller{
             'utilisateur' => $_SESSION['utilisateur'] ?? null
         ));
     }
-    
-    public function afficherUneVideo(){
+
+    public function afficherUneVideo()
+    {
         $id = $_GET['id'];
-        
+
         $managerVideos = new VideoDao($this->getPdo());
         // Récupération de l'id max
         $idMax = $managerVideos->findIdMax();
@@ -33,11 +37,12 @@ class ControllerVideo extends Controller{
             'menu' => 'video',
             'video' => $video,
             'idMax' => $idMax
-            
+
         ));
         $managerVideos->ajouterVue($id);
     }
-    public function lister(){
+    public function lister()
+    {
         // récupération des vidéos
         $managerVideo = new VideoDao($this->getPdo());
         $tab = $managerVideo->findAll();
@@ -60,13 +65,14 @@ class ControllerVideo extends Controller{
             'menu' => 'video',
         ));
     }
-    public function import(){
+    public function import()
+    {
         // Logique d'upload de la vidéo sur le serveur (fait en branche)
         $videoFile = $_FILES['chemin'];
         $libelle = $_POST['libelle'];
         $categorie = $_POST['categorie'];
         $description = $_POST['description'];
-        
+
         // Récupération de la catégorie de la vidéo
         $managerVideoCategorie = new VideoCategorieDao($this->getPdo());
         $tab = $managerVideoCategorie->findId($categorie);
@@ -94,18 +100,18 @@ class ControllerVideo extends Controller{
                 //Vérification du format de fichier
                 var_dump($videoFile);
                 //if (pathinfo($videoFile['tmp_name'])['extension'] == "mp4") {
-                    $id = $managerVideo->findIdMax() + 1; // génère un id issus idMax + 1
-                    while (file_exists("upload/video/$id.mp4")) {
-                       $id = $managerVideo->findIdMax() + 1;
-                    }
-                
+                $id = $managerVideo->findIdMax() + 1; // génère un id issus idMax + 1
+                while (file_exists("upload/video/$id.mp4")) {
+                    $id = $managerVideo->findIdMax() + 1;
+                }
+
                 $videoPath = "./upload/videos/" . $id . ".mp4";
                 echo $videoPath;
                 if (!move_uploaded_file($videoFile['tmp_name'], $videoPath)) {
                     throw new Exception("Upload échoué !");
                 }
 
-                
+
 
                 $getID3 = new getID3();
                 $fileinfo = $getID3->analyze($videoPath);
@@ -114,11 +120,35 @@ class ControllerVideo extends Controller{
                 $managerVideo->ajoutVideo(new Video($id, $libelle, $description, $duree,  $videoPath, 0, $idVideoCategorie));
                 echo '<body onLoad="alert(\'Upload réussi\')">';
                 echo '<meta http-equiv="refresh" content="0;URL=?controleur=video&methode=lister">';
-                }
+            }
         } else {
             echo '<body onLoad="alert(\'Format de vidéo invalide\')">';
             echo '<meta http-equiv="refresh" content="0;URL=?controleur=video&methode=importer">';
         }
-          
+    }
+
+    public function moderer()
+    {
+        session_start();
+        if (!isset($_SESSION['authentifie']) || $_SESSION['authentifie'] !== true) {
+            // page authentification
+            echo '<body onLoad="alert(\'Vous devez être connecté pour accéder à cette page\')">';
+            echo '<meta http-equiv="refresh" content="0;URL=?controleur=utilisateur&methode=connexion">';
+        }
+        if ($_SESSION['utilisateur']['role'] != 'admin') {
+            echo '<body onLoad="alert(\'Vous devez être administrateur pour accéder à cette page\')">';
+            echo '<meta http-equiv="refresh" content="0;URL=?controleur=video&methode=afficher">';
+        } 
+        $authentifie = true;
+
+        $managerVideo = new VideoDao($this->getPdo());
+        $videos = $managerVideo->findAllWithDetails();
+        $template = $this->getTwig()->load('administration/videos.html.twig');
+        echo $template->render(array(
+            'menu' => 'video',
+            'videos' => $videos,
+            'authentifie' => $authentifie,
+            'utilisateur' => $_SESSION['utilisateur'] ?? null
+        ));
     }
 }

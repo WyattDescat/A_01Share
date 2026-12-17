@@ -155,7 +155,7 @@ class VideoDao {
 
     public function findAllWithDetails(): array
     {
-        $sql = "SELECT v.id AS id, v.libelle AS libelle, v.description AS description, v.duree AS duree, v.cheminVideo AS chemin, v.nbVues AS nbVues, v.idAuteur AS id_auteur, v.idCategorie AS id_categorie, vc.libelle AS nom_categorie, u.nom AS auteur, COUNT(l.idVideo) AS nbLike
+        $sql = "SELECT v.id AS id, v.libelle AS libelle, v.description AS description, ROUND(v.duree / 60) AS minute, (v.duree % 60) AS seconde, v.cheminVideo AS chemin, v.nbVues AS nbVues, v.idAuteur AS id_auteur, v.idCategorie AS id_categorie, vc.libelle AS nom_categorie, u.nom AS auteur, COUNT(l.idVideo) AS nbLike
                 FROM " . PREFIXE_TABLE . "video v
                 JOIN " . PREFIXE_TABLE . "video_categorie vc ON v.idCategorie = vc.id
                 JOIN " . PREFIXE_TABLE . "utilisateur u ON v.idAuteur = u.id

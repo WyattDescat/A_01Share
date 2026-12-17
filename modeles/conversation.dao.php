@@ -71,6 +71,30 @@ class ConversationDao {
         }
     }
 
+    public function findById(int $id): ?Conversation {
+        $sql = "SELECT * FROM ".PREFIXE_TABLE."conversation WHERE id = :id";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([':id' => $id]);
+        $tabAssoc = $pdoStatement->fetch(PDO::FETCH_ASSOC);
+        if ($tabAssoc) {
+            return $this->hydrate($tabAssoc);
+        } else {
+            return null;
+        }
+    }
+
+    public function findAllByProprietaireId(int $idProprietaire): array {
+        $sql = "SELECT * FROM ".PREFIXE_TABLE."conversation WHERE idUser1 = :idProprietaire OR idUser2 = :idProprietaire";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([':idProprietaire' => $idProprietaire]);
+        $tabAssoc = $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
+        $conversations = [];
+        foreach ($tabAssoc as $row) {
+            $conversations[] = $this->hydrate($row);
+        }
+        return $conversations;
+    }
+
     /**
      * @brief Hydrate un tableau associatif en un objet Conversation.
      *

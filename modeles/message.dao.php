@@ -12,7 +12,7 @@ class MessageDao {
     }
 
     public function findAllByConversationId(int $idConversation): array {
-        $sql = "SELECT * FROM ".PREFIXE_TABLE."message WHERE idConversation = :idConversation ORDER BY date_envoi ASC";
+        $sql = "SELECT * FROM ".PREFIXE_TABLE."message WHERE idConv = :idConversation ORDER BY date ASC";
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([':idConversation' => $idConversation]);
         $tabAssoc = $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
@@ -25,22 +25,33 @@ class MessageDao {
 
     public function hydrate(?array $tabAssoc): ?Message {
         if ($tabAssoc) {
+            $utilisateurDao = new UtilisateurDao($this->pdo);
+            $conversationDao = new ConversationDao($this->pdo);
+            $photoDao = new PhotoDao($this->pdo);
+
+            $utilisateur = $utilisateurDao->find($tabAssoc['idExpediteur']);
+            $conversation = $conversationDao->findById($tabAssoc['idConv']);
+
+            $photoDAO = new photoDAO($this->pdo);
+            $photo = $photoDAO->findPhotoById($tabAssoc['idPhoto']);
+
             return new Message(
                 $tabAssoc['id'],
-                $tabAssoc['idConversation'],
-                $tabAssoc['idUtilisateur'],
-                isset($tabAssoc['contenu']) ? $tabAssoc['contenu'] : null,
-                $tabAssoc['date_envoi'],
-                isset($tabAssoc['photos']) ? new Photo($tabAssoc['photos']) : null
+                $tabAssoc['date'],
+                $tabAssoc['contenu'],
+                $utilisateur,
+                $conversation,
+                $photo
             );
         }
         return null;
     }
 
-    public function ajouterMessage(int $idConversation, int $idUtilisateur, ?string $contenu, ?Photo $photos): void {
-        $sql = "INSERT INTO ".PREFIXE_TABLE."message (idConversation, idUtilisateur, contenu, date_envoi, photos) VALUES (:idConversation, :idUtilisateur, :contenu, :date_envoi, :photos)";
+    public function ajouterMessage(int $id, int $idConversation, int $idUtilisateur, ?string $contenu, ?Photo $photos): void {
+        $sql = "INSERT INTO ".PREFIXE_TABLE."message (id, date, contenu, idExpediteur, idConv, idPhoto) VALUES (:id, :date_envoi, :contenu, :idUtilisateur, :idConversation, :photos)";
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([
+            ':id' => $id,
             ':idConversation' => $idConversation,
             ':idUtilisateur' => $idUtilisateur,
             ':contenu' => $contenu,

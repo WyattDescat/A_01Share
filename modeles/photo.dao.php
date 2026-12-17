@@ -66,7 +66,7 @@
             return null;
         }
 
-        public function findPhotoById(int $id): ?photo{ // Méthode pour trouver une photo par son ID
+        public function findPhotoById(?int $id): ?photo{ // Méthode pour trouver une photo par son ID
             $sql = "SELECT * FROM " . PREFIXE_TABLE . "photo WHERE id = :id";
             $stmt = $this->pdo->prepare($sql);
             $stmt->execute([':id' => $id]);

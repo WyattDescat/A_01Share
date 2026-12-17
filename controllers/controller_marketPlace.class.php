@@ -94,6 +94,7 @@ class ControllerMarketPlace extends Controller{
         
     }
     public function afficher(){
+        session_start();
         $id = $_GET['id'];
 
         $managerUstensiles = new UstensileDao($this->getPdo());
@@ -101,7 +102,8 @@ class ControllerMarketPlace extends Controller{
         $template = $this->getTwig()->load('page_ustensile.html.twig');
         echo $template->render(array(
             'menu' => 'page_ustensile',
-            'ustensile' => $ustensile
+            'ustensile' => $ustensile,
+            'utilisateur' => $_SESSION['utilisateur']
             
         ));
         
@@ -216,7 +218,7 @@ class ControllerMarketPlace extends Controller{
        
     }
 
-    public function contacter(){
+    public function contacterVendeur(){
         session_start();
         if (!isset($_SESSION['utilisateur'])) {
             echo '<body onLoad="alert(\'Vous devez être connecté pour contacter le vendeur\')">';
@@ -240,16 +242,40 @@ class ControllerMarketPlace extends Controller{
         $managerMessage = new MessageDao($this->getPdo());
         $messages = $managerMessage->findAllByConversationId($conversation->getId());
 
-        $template = $this->getTwig()->load('contact_vendeur.html.twig');
+        $template = $this->getTwig()->load('conversation.html.twig');
         echo $template->render(array(
             'menu' => 'contacter',
             'ustensile' => $ustensile,
-            'messages' => $messages
-            
+            'messages' => $messages,
+            'utilisateur' => $_SESSION['utilisateur']
+        ));
+    }
+
+    public function afficherConversations(){
+        session_start();
+        if (!isset($_SESSION['utilisateur'])) {
+            echo '<body onLoad="alert(\'Vous devez être connecté pour afficher vos conversations\')">';
+            echo '<meta http-equiv="refresh" content="0;URL=?controleur=utilisateur&methode=se_connecter">';
+            return;
+        }
+        $managerConversation = new ConversationDao($this->getPdo());
+        $conversations = $managerConversation->findAllByProprietaireId($_SESSION['utilisateur']['id']);
+
+        $template = $this->getTwig()->load('conversation.html.twig');
+        echo $template->render(array(
+            'menu' => 'contacter',
+            'conversations' => $conversations,
+            'utilisateur' => $_SESSION['utilisateur']
         ));
     }
 
     public function envoyerMessage(){
+        session_start();
+        if (!isset($_SESSION['utilisateur'])) {
+            echo '<body onLoad="alert(\'Vous devez être connecté pour contacter le vendeur\')">';
+            echo '<meta http-equiv="refresh" content="0;URL=?controleur=utilisateur&methode=se_connecter">';
+            return;
+        }
         $id = $_GET['id'];
         $contenu = $_POST['message'];
         $managerUstensiles = new UstensileDao($this->getPdo());
@@ -258,8 +284,11 @@ class ControllerMarketPlace extends Controller{
         $conversation = $managerConversation->find($_SESSION['utilisateur']['id'], $ustensile->getProprietaire()->getId(), $ustensile->getId());
         $managerMessage = new MessageDao($this->getPdo());
         $idMessage = $managerMessage->findIdMax() + 1; // On récupère l'ID maximum actuel et on ajoute 1 pour obtenir le nouvel ID
-        $message = new Message($idMessage, date('Y-m-d H:i:s'), $contenu, $conversation, $_SESSION['utilisateur']['id'], null);
-        $managerMessage->ajouterMessage($message->getIdConversation()->getId(), $message->getIdExpediteur()->getId(), $message->getContenu(), null);
-        header('Location: ?controleur=marketPlace&methode=contacter&id=' . $id);
+        $managerUtilisateur = new UtilisateurDAO($this->getPdo());
+        $utilisateur = $managerUtilisateur->find($_SESSION['utilisateur']['id']);
+        $message = new Message($idMessage, date('Y-m-d H:i:s'), $contenu, $utilisateur, $conversation, null);
+        $idMessage = $managerMessage->findIdMax() + 1; // On récupère l'ID maximum actuel et on ajoute 1 pour obtenir le nouvel ID
+        $managerMessage->ajouterMessage($idMessage, $message->getIdConversation()->getId(), $message->getIdExpediteur()->getId(), $message->getContenu(), null);
+        header('Location: ?controleur=marketPlace&methode=contacterVendeur&id=' . $id);
     }
 }

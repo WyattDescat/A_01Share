@@ -1,0 +1,70 @@
+{% extends "base_template.html.twig" %}
+
+{% block style %}
+    <link rel="stylesheet" type="text/css" href="./CSS/contact_vendeur.css">
+{% endblock %}
+
+{% block title %} Market Place - Acheter - {{ constant('WEBSITE_TITLE')}}  {% endblock %}
+
+{% block content %}
+    <main class="container">
+        <div class="grid text-center grid-cols-2">
+            <div>
+                <img src="{{ ustensile.photos.chemin }}" class="img-fluid" alt="{{  ustensile.photos.chemin }}">
+                <h1>{{ ustensile.nom }}</h1>
+                <p>Prix: {{ ustensile.prix }} €</p>
+                <p>État: {{ ustensile.etat }}</p>
+                <p>Catégorie: {{ ustensile.categorie.nom }}</p>
+                <p>{{ ustensile.description }}</p>
+            </div>
+            
+            <div>
+                
+                {{ dump(utilisateur.id) }}
+                {{ dump(ustensile.getProprietaire().getId()) }}
+                {% if utilisateur.id == ustensile.getProprietaire().getId() %}
+                    {% if  %}
+                {% else %}
+                    {% if messages is not empty %}
+                        <h2>Contacter le vendeur</h2>
+                        <div class="conversation">
+
+                            <div class="zone-messages">
+                                {% for message in messages %}
+
+                                    {% if message.getIdExpediteur().getId() == utilisateur.id %}
+                                        <div class="message message-moi">
+                                            <p>{{ message.getIdExpediteur().getNom() }}</p>
+                                            <p>{{ message.getContenu() }}</p>
+                                            <small>{{ message.getDateEnvoi().format('d/m/Y H:i') }}</small>
+                                        </div>
+                                    {% else %}
+                                        <div class="message message-autre">
+                                            <p>{{ message.getIdExpediteur().getNom() }}</p>
+                                            <p>{{ message.getContenu() }}</p>
+                                            <small>{{ message.getDateEnvoi().format('d/m/Y H:i') }}</small>
+                                        </div>
+                                    {% endif %}
+
+                                {% endfor %}
+                            </div>
+
+                            <form action="?controleur=marketPlace&methode=envoyerMessage&id={{ ustensile.getId() }}" method="POST">
+                                <textarea name="message" placeholder="Écrire un message..." required></textarea>
+                                <button type="submit">Envoyer</button>
+                            </form>
+
+                        </div>
+                        {% else %}
+                            <p>Aucune conversation existante. Envoyez un message pour commencer une nouvelle conversation.</p>
+                            <form action="?controleur=marketPlace&methode=envoyerMessage&id={{ ustensile.getId() }}" method="POST">
+                                <textarea name="message" placeholder="Écrire un message..." required></textarea>
+                                <button type="submit">Envoyer</button>
+                            </form>
+                        {% endif %}
+                {% endif %}
+    </main>
+
+
+
+{% endblock %}

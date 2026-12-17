@@ -152,4 +152,19 @@ class VideoDao {
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([':id' => $idVideo]);
     }
+
+    public function findAllWithDetails(): array
+    {
+        $sql = "SELECT v.id AS id, v.libelle AS libelle, v.description AS description, v.duree AS duree, v.cheminVideo AS chemin, v.nbVues AS nbVues, v.idAuteur AS id_auteur, v.idCategorie AS id_categorie, vc.libelle AS nom_categorie, u.nom AS auteur, COUNT(l.idVideo) AS nbLike
+                FROM " . PREFIXE_TABLE . "video v
+                JOIN " . PREFIXE_TABLE . "video_categorie vc ON v.idCategorie = vc.id
+                JOIN " . PREFIXE_TABLE . "utilisateur u ON v.idAuteur = u.id
+                LEFT JOIN " . PREFIXE_TABLE . "liker l ON v.id = l.idVideo
+                GROUP BY v.id, v.libelle, v.description, v.duree, v.cheminVideo, v.nbVues, v.idAuteur, v.idCategorie, vc.libelle, u.nom";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute();
+        $videos = $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
+        return $videos;
+
+    }
 }

@@ -1,37 +1,40 @@
 {% extends "base_template.html.twig" %}
 
 {% block title %} Modération Vidéos - {{ constant('WEBSITE_TITLE')}}  {% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" type="text/css" href="node_modules/datatables.net-bs5/css/dataTables.bootstrap5.css">{% endblock %}
 {% block content %}
 
 
 <main class="container">   
     <h1 class="text-center">Modération des vidéos</h1>
-    <table id="tableVideo">
+    <table id="tableVideo" class="table table-striped">
         <thead>
             <tr>
-                <th>ID</th>
-                <th>Libellé</th>
-                <th>Vues</th>
-                <th>Like</th>
-                <th>Catégorie</th>
-                <th>Description</th>
-                <th>Durée</th>
-                <th>Chemin</th>
-                <th>Auteur</th>
+                <th scope="col">ID</th>
+                <th scope="col">Libellé</th>
+                <th scope="col">Vues</th>
+                <th scope="col">Like</th>
+                <th scope="col">Catégorie</th>
+                <th scope="col">Description</th>
+                <th scope="col">Durée</th>
+                <th scope="col">Chemin</th>
+                <th scope="col">Auteur</th>
             </tr>
         </thead>
         <tbody>
             {% for video in videos %}
                 <tr>
-                    <td>{{ video.id }}</td>
+                    <td scope="row">{{ video.id }}</td>
                     <td>{{ video.libelle }}</td>
                     <td>{{ video.nbVues }}</td>
                     <td>{{ video.nbLike }}</td>
-                    <td>{{ video.categorie.nom }}</td>
+                    <td>{{ video.nom_categorie }}</td>
                     <td>{{ video.description }}</td>
                     <td>{{ video.duree }}</td>
                     <td>{{ video.chemin }}</td>
-                    <td>{{ video.auteur.nom }} {{ video.auteur.prenom }}</td>
+                    <td><a href="index.php?controleur=utilisateur&methode=moderer&id={{ video.id_auteur }}">{{ video.auteur }}</a></td>
                 </tr>
             {% endfor %}
         </tbody>

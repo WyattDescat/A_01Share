@@ -81,6 +81,20 @@ class VideoDao {
         return $video;
     }
 
+
+    /**
+     * @brief Retourne les Video avec la Categorie d'id $idCategorie
+     *
+     * @param integer $idCategorie
+     * @return array|null
+     */
+    public function findByCategorie(int $idCategorie): ?array{
+        $sql = "SELECT * FROM ".PREFIXE_TABLE."video WHERE idCategorie = :idCategorie";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([':idCategorie' => $idCategorie]);
+        return $this->hydrateAll($pdoStatement->fetchAll(PDO::FETCH_ASSOC));
+    }
+
     /**
      * @brief Hydrate un objet Video à partir d'un tableau associatif
      *

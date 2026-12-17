@@ -14,7 +14,6 @@ class ControllerVideo extends Controller
         } else {
             $authentifie = true;
         }
-
         $template = $this->getTwig()->load('index.html.twig');
         echo $template->render(array(
             'menu' => 'accueil',
@@ -32,22 +31,41 @@ class ControllerVideo extends Controller
             $authentifie = true;
         }
 
-        $id = $_GET['id'];
+
+
+        $idCategorie = (isset($_GET['categorie']) && $_GET['categorie'] !== '') ? (int) $_GET['categorie'] : null;
+        $position = isset($_GET['position']) ? (int) $_GET['position'] : 0;
+
 
         $managerVideos = new VideoDao($this->getPdo());
-        // Récupération de l'id max
-        $idMax = $managerVideos->findIdMax();
-        // Récupération de la vidéo
-        $video = $managerVideos->find($id);
+        if ($idCategorie !== null) {
+            $videos = $managerVideos->findByCategorie($idCategorie);
+        } else {
+            $videos = $managerVideos->hydrateAll($managerVideos->findAll());
+        }
+
+        $nb = count($videos);
+        $video = null;
+        $suivante = 0;
+        $precedente = 0;
+        if ($nb>0 ){
+            $position = (($position % $nb)+$nb) % $nb; // pour gérer les positions négatives
+            $video = $videos[$position];
+            $suivante = ($position + 1) % $nb;
+            $precedente = ($position - 1 + $nb) % $nb;
+            $managerVideos->ajouterVue($video->getId());
+        }
+
         $template = $this->getTwig()->load('videos.html.twig');
         echo $template->render(array(
             'menu' => 'video',
             'video' => $video,
-            'idMax' => $idMax,
+            'suivante' => $suivante,
+            'precedente' => $precedente,
+            'categorieActive' => $idCategorie,
             'authentifie' => $authentifie,
             'utilisateur' => $_SESSION['utilisateur'] ?? null
         ));
-        $managerVideos->ajouterVue($id);
     }
     public function lister()
     {

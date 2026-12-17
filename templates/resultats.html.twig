@@ -3,13 +3,20 @@
 {% block content %}
     <main style="padding: 1rem;">
         <h2>Résultats pour « {{ recherche }} »</h2>
+        <div class="row row-cols-3">
         {% for v in videos %}
-            <p>
+            <div class="col" style="margin-bottom : 2rem">
                 <a href="./?controleur=video&methode=afficherUneVideo&id={{ v.id }}">{{ v.libelle }}</a>
                 ({{ v.nbVues }} vues)
-            </p>
+                <video id="video-player" style = "width: 30rem; height: 51rem;" loop controls>
+                <source src="{{ v.cheminVideo }}" type="video/mp4">
+                Impossible de lire la vidéo. Votre navigateur ne supporte pas le format vidéo.
+            </video>
+        
+            </div>
         {% else %}
             <p>Aucune vidéo trouvée.</p>
         {% endfor %}
+        </div>
     </main>
 {% endblock %}

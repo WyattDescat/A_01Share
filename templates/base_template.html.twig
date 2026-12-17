@@ -44,6 +44,15 @@
                                         <i class="fa-solid fa-magnifying-glass"></i>
                                     </button>
                                 </form>
+                                <button class="btn-solid theme-secondary" data-bs-toggle="menu" aria-expanded="false">
+                                    <i class="fa-solid fa-filter"></i> Filtre
+                                </button>
+                                <div class="menu">
+                                    <a class="menu-item" href="?controleur=video&methode=afficherUneVideo">Toutes</a>
+                                    <a class="menu-item" href="?controleur=video&methode=afficherUneVideo&categorie=1">Entrée</a>
+                                    <a class="menu-item" href="?controleur=video&methode=afficherUneVideo&categorie=2">Plat</a>
+                                    <a class="menu-item" href="?controleur=video&methode=afficherUneVideo&categorie=3">Dessert</a>
+                                </div>
                             {% endif %}
                             {% if menu == 'marketPlace' %}
                                 <form class="hstack gap-2" role="search" action="./" method="get">
@@ -54,8 +63,11 @@
                                         <i class="fa-solid fa-magnifying-glass"></i>
                                     </button>
                                 </form>
+                                
+                           
+                           
                             {% endif %}
-
+                        
 
 
 

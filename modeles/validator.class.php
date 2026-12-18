@@ -137,7 +137,27 @@ class Validator
                         $this->messagesErreurs[] = "La valeur de $champ ne doit pas dépasser $parametre.";
                         $estValide = false;
                     }
+                case 'extensionsAutorisees':
+                    if (isset($_FILES[$champ]) && $_FILES[$champ]['error'] === UPLOAD_ERR_OK)
+                    {
+                        $extensionFichier = strtolower(pathinfo($_FILES[$champ]['name'], PATHINFO_EXTENSION));
+                        if (!in_array($extensionFichier, $parametre))
+                        {
+                            $this->messagesErreurs[] = "Le fichier pour le champ $champ doit être de type : " . implode(', ', $parametre) . ".";
+                            $estValide = false;
+                        }
+                    }
+                case 'taille_max':
+                    if (!is_array($valeur) || ($valeur['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
+                        break;
+                    }
+                    if ($valeur['error'] === UPLOAD_ERR_INI_SIZE || $valeur['error'] === UPLOAD_ERR_FORM_SIZE || ($valeur['size'] ?? 0) > $parametre) {
+                        $mo = round($parametre / (1024 * 1024), 1);
+                        $this->messagesErreurs[] = "Le fichier $champ ne doit pas dépasser {$mo} Mo.";
+                        $estValide = false;
+                    }
                     break;
+                    
             
             }
         }

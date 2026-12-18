@@ -9,15 +9,7 @@ require_once 'config/constantes.php';
 // Ajout du code pour initialiser twig
 require_once 'config/twig.php';
 
-// Ajout des controllers
-require_once 'controllers/controller.class.php';
-require_once 'controllers/controller_factory.class.php';
-require_once 'controllers/controller_video.class.php';
-require_once 'controllers/controller_marketPlace.class.php';
-require_once 'controllers/controller_utilisateur.class.php';
-
-
-// Ajout des modeles 
+// Ajout des modeles
 require_once 'modeles/bd.class.php';
 
 require_once 'modeles/video.class.php';
@@ -37,3 +29,11 @@ require_once 'modeles/photo.dao.php';
 
 require_once 'modeles/utilisateur.class.php';
 require_once 'modeles/utilisateur.dao.php';
+require_once 'modeles/validator.class.php';
+
+// Ajout des controllers
+require_once 'controllers/controller.class.php';
+require_once 'controllers/controller_factory.class.php';
+require_once 'controllers/controller_video.class.php';
+require_once 'controllers/controller_marketPlace.class.php';
+require_once 'controllers/controller_utilisateur.class.php';

@@ -178,4 +178,153 @@ class ControllerUtilisateur extends Controller
         echo "<body onLoad=\"alert(\"Déconnexion réussie\")\">";
         echo '<meta http-equiv="refresh" content="0;URL=?controleur=video&methode=afficher">';
     }
+
+    /**
+     * @brief Affiche la page de profil de l'utilisateur connecté.
+     *
+     * @return void
+     */
+    public function page_utilisateur()
+    {
+        if (session_status() == PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        if (!isset($_SESSION['authentifie']) || !$_SESSION['authentifie'] || !isset($_SESSION['utilisateur']['id'])) {
+            header('Location: ?controleur=utilisateur&methode=se_connecter');
+            return;
+        }
+
+        $idUtilisateur = (int) $_SESSION['utilisateur']['id'];
+
+        $managerUtilisateur = new UtilisateurDao($this->getPdo());
+        $utilisateur = $managerUtilisateur->find($idUtilisateur);
+
+        $videoDao = new VideoDao($this->getPdo());
+        $ustensileDao = new UstensileDao($this->getPdo());
+
+        $videos = $videoDao->findByAuteur($idUtilisateur);
+        $ustensiles = $ustensileDao->findByProprietaire($idUtilisateur);
+        $videosLikes = $videoDao->findLikedByUtilisateur($idUtilisateur);
+        $videosEnregistrees = $videoDao->findSavedByUtilisateur($idUtilisateur);
+
+        $template = $this->getTwig()->load('compte.html.twig');
+        echo $template->render(array(
+            'menu' => 'page_utilisateur',
+            'authentifie' => true,
+            'utilisateur' => $utilisateur,
+            'videos' => $videos,
+            'ustensiles' => $ustensiles,
+            'videosLikes' => $videosLikes,
+            'videosEnregistrees' => $videosEnregistrees
+        ));
+    }
+
+    /**
+     * @brief Traite la modification des informations du profil utilisateur.
+     *
+     * @return void
+     */
+    public function modifier_profil()
+    {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        if (!isset($_SESSION['authentifie']) || !$_SESSION['authentifie'] || !isset($_SESSION['utilisateur']['id'])) {
+            header('Location: ?controleur=utilisateur&methode=se_connecter');
+            return;
+        }
+
+        $idUtilisateur = (int) $_SESSION['utilisateur']['id'];
+        $managerUtilisateur = new UtilisateurDao($this->getPdo());
+        $utilisateur = $managerUtilisateur->find($idUtilisateur);
+
+        if ($utilisateur === null) {
+            header('Location: ?controleur=utilisateur&methode=se_connecter');
+            return;
+        }
+
+        $nom = trim($_POST['nom'] ?? '');
+        $email = trim($_POST['email'] ?? '');
+        $nouveauMdp = $_POST['mdp'] ?? '';
+
+        $regles = [
+            'nom' => [
+                'obligatoire' => true,
+                'type' => 'string',
+                'longueur_min' => 2,
+                'longueur_max' => 100
+            ],
+            'email' => [
+                'obligatoire' => true,
+                'type' => 'string',
+                'longueur_max' => 100,
+                'format' => FILTER_VALIDATE_EMAIL
+            ]
+        ];
+
+        if (!empty($nouveauMdp)) {
+            $regles['mdp'] = [
+                'obligatoire' => false,
+                'type' => 'string',
+                'format' => '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*#^&])[A-Za-z\d@$!%*#^&]{12,40}$/D'
+            ];
+        }
+
+        $validator = new Validator($regles);
+        if (!$validator->valider(['nom' => $nom, 'email' => $email, 'mdp' => $nouveauMdp])) {
+            echo '<body onLoad="alert(\'Données invalides. Vérifiez vos champs et le format du mot de passe.\')">';
+            echo '<meta http-equiv="refresh" content="0;URL=?controleur=utilisateur&methode=page_utilisateur">';
+            return;
+        }
+
+        $existantNom = $managerUtilisateur->findByNom($nom);
+        if ($existantNom !== null && $existantNom->getId() !== $idUtilisateur) {
+            echo '<body onLoad="alert(\'Ce pseudonyme est déjà utilisé.\')">';
+            echo '<meta http-equiv="refresh" content="0;URL=?controleur=utilisateur&methode=page_utilisateur">';
+            return;
+        }
+
+        $existantEmail = $managerUtilisateur->findByEmail($email);
+        if ($existantEmail !== null && $existantEmail->getId() !== $idUtilisateur) {
+            echo '<body onLoad="alert(\'Cette adresse e-mail est déjà utilisée.\')">';
+            echo '<meta http-equiv="refresh" content="0;URL=?controleur=utilisateur&methode=page_utilisateur">';
+            return;
+        }
+
+        $utilisateur->setNom($nom);
+        $utilisateur->setEmail($email);
+
+        if (!empty($nouveauMdp)) {
+            $utilisateur->setMdp(password_hash($nouveauMdp, PASSWORD_DEFAULT));
+        }
+
+        if (isset($_FILES['photo']) && is_uploaded_file($_FILES['photo']['tmp_name'])) {
+            $extension = strtolower(pathinfo($_FILES['photo']['name'], PATHINFO_EXTENSION));
+            $extensionsAutorisees = ['jpg', 'jpeg', 'png'];
+            if (in_array($extension, $extensionsAutorisees, true)) {
+                $idFichier = random_int(0, 2147483647);
+                while (file_exists("upload/utilisateurs/$idFichier.$extension")) {
+                    $idFichier = random_int(0, 2147483647);
+                }
+                $cheminPhysique = __DIR__ . '/../upload/utilisateurs/' . $idFichier . '.' . $extension;
+                if (move_uploaded_file($_FILES['photo']['tmp_name'], $cheminPhysique)) {
+                    $utilisateur->setPhotoProfil('upload/utilisateurs/' . $idFichier . '.' . $extension);
+                }
+            }
+        }
+
+        if ($managerUtilisateur->update($utilisateur)) {
+            $_SESSION['utilisateur']['nom'] = $utilisateur->getNom();
+            $_SESSION['utilisateur']['email'] = $utilisateur->getEmail();
+            $_SESSION['utilisateur']['photoProfil'] = $utilisateur->getPhotoProfil();
+
+            echo '<body onLoad="alert(\'Profil mis à jour.\')">';
+        } else {
+            echo '<body onLoad="alert(\'Erreur lors de la mise à jour du profil.\')">';
+        }
+        echo '<meta http-equiv="refresh" content="0;URL=?controleur=utilisateur&methode=page_utilisateur">';
+    }
+       
 }

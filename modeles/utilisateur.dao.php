@@ -184,4 +184,28 @@ class UtilisateurDao{
 
         return true;
     }
+
+    /**
+     * @brief Met à jour les informations d'un utilisateur dans la base de données
+     * 
+     * @param Utilisateur $utilisateur L'objet Utilisateur contenant les nouvelles informations à mettre à jour
+     * @return bool TRUE si la mise à jour a réussi, FALSE sinon
+     */
+    public function update(Utilisateur $utilisateur): bool{
+        $sql = "UPDATE ".PREFIXE_TABLE."utilisateur 
+                SET nom = :nom, 
+                    mdp = :mdp, 
+                    email = :email, 
+                    cheminPhotoProfil = :cheminPhotoProfil 
+                WHERE id = :id";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $resultat = $pdoStatement->execute([
+            ':nom' => $utilisateur->getNom(),
+            ':mdp' => $utilisateur->getMdp(),
+            ':email' => $utilisateur->getEmail(),
+            ':cheminPhotoProfil' => $utilisateur->getPhotoProfil(),
+            ':id' => $utilisateur->getId()
+        ]);
+        return $resultat;
+    }
 }

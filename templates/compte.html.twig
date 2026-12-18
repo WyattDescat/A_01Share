@@ -3,47 +3,138 @@
 {% block title %} Mon compte - {{ constant('WEBSITE_TITLE') }} {% endblock %}
 
 {% block content %}
-<main class="container d-flex justify-content-center align-items-center py-5">
-    <section class="card bg-2 p-5" style="width: 100%; max-width: 700px;">
+<main class="container py-5">
+    <section class="card bg-2 p-4 mx-auto mb-4" style="max-width: 800px;">
         <div class="card-body">
-            <div class="row align-items-center mb-4">
-                <div class="sm:col-4 d-flex justify-content-center">
-                    <div class="bg-3 border d-flex align-items-center justify-content-center" style="width: 120px; height: 140px;">
-                        <i class="fa-solid fa-user fs-2 fg-3"></i>
-                    </div>
+            <div class="row align-items-center">
+                <div class="sm:col-4 d-flex justify-content-center mb-3 sm:mb-0">
+                    <img src="{{ utilisateur.photoProfil ?: './images/photo_utilisateur_default.jpg' }}"
+                         alt="Photo de profil de {{ utilisateur.nom }}"
+                         class="rounded-circle border"
+                         style="width: 120px; height: 120px; object-fit: cover;">
                 </div>
                 <div class="sm:col-8">
-                    <p class="fg-2 mb-2">{{ utilisateur.nomPrenom ?? 'nom et prenom utilisateur' }}</p>
-                    <p class="fw-semibold mb-0">{{ utilisateur.email ?? 'adresse mail utilisateur' }}</p>
+                    <h4 class="mb-2">{{ utilisateur.nom }}</h4>
+                    <p class="fg-2 mb-1">{{ utilisateur.email }}</p>
+                    {% if utilisateur.dateCreation %}
+                        <p class="fg-3 mb-3">Membre depuis le {{ utilisateur.dateCreation }}</p>
+                    {% endif %}
+                    <button type="button" class="btn-solid theme-primary" onclick="document.getElementById('modalModifierProfil').showModal()">
+                        Modifier le profil
+                    </button>
                 </div>
-            </div>
-
-            <div class="sm:offset-3 sm:col-9 space-y-3">
-                <p class="mb-2">{{ utilisateur.telephone ?? 'numéro de téléphone utilisateur' }}</p>
-                <p class="mb-2">{{ utilisateur.adresse ?? 'Adresse postale utilisateur' }}</p>
-                <p class="fg-2 mb-2">{{ utilisateur.dateNaissance ?? 'Date de naissance utilisateur' }}</p>
-                <p class="mb-0">••••••••••••</p>
             </div>
         </div>
     </section>
 
-    {% if succes is defined and succes %}
-    <dialog class="dialog" id="popupSucces">
-        <div class="dialog-body text-center p-5">
-            <h3 class="mb-4">magnifique !!!</h3>
-            <i class="fa-solid fa-certificate fs-2 mycolorVert mb-4"></i>
-            <p class="fg-2 mb-4">Vous êtes maintenant inscrit.</p>
-            <button type="button" class="btn-solid theme-primary" onclick="document.getElementById('popupSucces').close()">Continuer</button>
-        </div>
-    </dialog>
-    {% endif %}
-</main>
-{% endblock %}
+    <section class="mx-auto mb-4" style="max-width: 960px;">
+        <h5 class="mb-3">Mes vidéos ({{ videos|length }})</h5>
+        {% if videos is empty %}
+            <p class="fg-3">Vous n'avez publié aucune vidéo pour le moment.</p>
+        {% else %}
+            <div class="row g-3">
+                {% for video in videos %}
+                    <div class="col-md-4">
+                        <div class="card bg-2 h-100 p-3">
+                            <h6 class="mb-1">{{ video.libelle }}</h6>
+                            <p class="fg-2 small mb-2">{{ video.description }}</p>
+                            <span class="fg-3 small">{{ video.nbVues }} vues · {{ video.duree }}s</span>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </section>
 
-{% block js %}
-    {% if succes is defined and succes %}
-    <script>
-        document.getElementById('popupSucces').showModal();
-    </script>
-    {% endif %}
+    <section class="mx-auto mb-4" style="max-width: 960px;">
+        <h5 class="mb-3">Mes ustensiles ({{ ustensiles|length }})</h5>
+        {% if ustensiles is empty %}
+            <p class="fg-3">Vous n'avez ajouté aucun ustensile pour le moment.</p>
+        {% else %}
+            <div class="row g-3">
+                {% for ustensile in ustensiles %}
+                    <div class="col-md-4">
+                        <div class="card bg-2 h-100 p-3">
+                            {% if ustensile.photos and ustensile.photos.chemin %}
+                                <img src="{{ ustensile.photos.chemin }}" alt="{{ ustensile.nom }}" class="img-fluid rounded mb-2" style="max-height: 140px; object-fit: cover;">
+                            {% endif %}
+                            <h6 class="mb-1">{{ ustensile.nom }}</h6>
+                            <p class="fg-2 small mb-1">{{ ustensile.description }}</p>
+                            <span class="fg-3 small">{{ ustensile.etat }}{% if ustensile.prix is not null %} · {{ ustensile.prix }} €{% endif %}</span>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="mx-auto mb-4" style="max-width: 960px;">
+        <h5 class="mb-3">Vidéos likées ({{ videosLikes|length }})</h5>
+        {% if videosLikes is empty %}
+            <p class="fg-3">Aucune vidéo likée pour le moment.</p>
+        {% else %}
+            <div class="row g-3">
+                {% for video in videosLikes %}
+                    <div class="col-md-4">
+                        <div class="card bg-2 h-100 p-3">
+                            <h6 class="mb-1">{{ video.libelle }}</h6>
+                            <p class="fg-2 small mb-0">{{ video.description }}</p>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="mx-auto mb-4" style="max-width: 960px;">
+        <h5 class="mb-3">Vidéos enregistrées / favoris ({{ videosEnregistrees|length }})</h5>
+        {% if videosEnregistrees is empty %}
+            <p class="fg-3">Aucune vidéo enregistrée pour le moment.</p>
+        {% else %}
+            <div class="row g-3">
+                {% for video in videosEnregistrees %}
+                    <div class="col-md-4">
+                        <div class="card bg-2 h-100 p-3">
+                            <h6 class="mb-1">{{ video.libelle }}</h6>
+                            <p class="fg-2 small mb-0">{{ video.description }}</p>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </section>
+
+    <dialog class="dialog" id="modalModifierProfil">
+        <div class="dialog-header">
+            <h5 class="dialog-title">Modifier mon profil</h5>
+            <button type="button" class="btn-close" onclick="document.getElementById('modalModifierProfil').close()" aria-label="Fermer"></button>
+        </div>
+        <form action="?controleur=utilisateur&methode=modifier_profil" method="post" enctype="multipart/form-data">
+            <div class="dialog-body">
+                <div class="form-field mb-3">
+                    <label for="modif_nom" class="form-label">Pseudonyme</label>
+                    <input type="text" class="form-control" id="modif_nom" name="nom" value="{{ utilisateur.nom }}" required>
+                </div>
+                <div class="form-field mb-3">
+                    <label for="modif_email" class="form-label">Adresse e-mail</label>
+                    <input type="email" class="form-control" id="modif_email" name="email" value="{{ utilisateur.email }}" required>
+                </div>
+                <div class="form-field mb-3">
+                    <label for="modif_mdp" class="form-label">Nouveau mot de passe (laisser vide pour ne pas changer)</label>
+                    <input type="password" class="form-control" id="modif_mdp" name="mdp"
+                           pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*#^&])[A-Za-z\d@$!%*#^&]{12,40}$"
+                           title="12 à 40 caractères, avec majuscule, minuscule, chiffre et caractère spécial.">
+                </div>
+                <div class="form-field mb-3">
+                    <label for="modif_photo" class="form-label">Photo de profil</label>
+                    <input type="file" class="form-control" id="modif_photo" name="photo" accept="image/png, image/jpeg">
+                </div>
+            </div>
+            <div class="dialog-footer">
+                <button type="button" class="btn-solid theme-secondary" onclick="document.getElementById('modalModifierProfil').close()">Annuler</button>
+                <input type="submit" class="btn-solid theme-primary" value="Enregistrer">
+            </div>
+        </form>
+    </dialog>
+</main>
 {% endblock %}

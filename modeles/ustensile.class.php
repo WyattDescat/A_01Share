@@ -28,7 +28,7 @@
         private string $etat;
         private ?Ustensile_categorie $categorie;
         private Utilisateur $proprietaire;
-        private ?Photo $Photos;
+        private ?Photo $photos;
         
 
 //Il faut ajouter un utilisateur pour savoir à qui appartient l'ustensile
@@ -50,7 +50,7 @@
             $this->description = $description;
             $this->categorie = $categorie;
             $this->proprietaire = $proprietaire;
-            $this->Photos = $photos;
+            $this->photos = $photos;
             $this->prix = $prix;
             $this->etat = $etat;
             
@@ -166,7 +166,7 @@
          */
         public function getPhotos(): ?Photo
         {
-                return $this->Photos;
+                return $this->photos;
         }
 
         /**
@@ -177,7 +177,7 @@
          */
         public function setPhotos(?Photo $photos): void
         {
-                $this->Photos = $photos;
+                $this->photos = $photos;
         }
 
         /**

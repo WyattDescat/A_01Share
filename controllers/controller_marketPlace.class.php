@@ -89,11 +89,12 @@ class ControllerMarketPlace extends Controller{
         }
         
         
-        //header('Location: ?controleur=MarketPlace&methode=lister');
+        header('Location: ?controleur=MarketPlace&methode=lister');
 
         
     }
     public function afficher(){
+        session_start();
         $id = $_GET['id'];
 
         $managerUstensiles = new UstensileDao($this->getPdo());
@@ -101,7 +102,8 @@ class ControllerMarketPlace extends Controller{
         $template = $this->getTwig()->load('page_ustensile.html.twig');
         echo $template->render(array(
             'menu' => 'page_ustensile',
-            'ustensile' => $ustensile
+            'ustensile' => $ustensile,
+            'utilisateur' => $_SESSION['utilisateur']
             
         ));
         
@@ -214,18 +216,5 @@ class ControllerMarketPlace extends Controller{
         }
 
        
-    }
-
-    public function contacter(){
-        $id = $_GET['id'];
-
-        $managerUstensiles = new UstensileDao($this->getPdo());
-        $ustensile = $managerUstensiles->find($id);
-        $template = $this->getTwig()->load('contacter_vendeur.html.twig');
-        echo $template->render(array(
-            'menu' => 'contacter',
-            'ustensile' => $ustensile
-            
-        ));
     }
 }

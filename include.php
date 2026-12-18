@@ -15,6 +15,7 @@ require_once 'controllers/controller_factory.class.php';
 require_once 'controllers/controller_video.class.php';
 require_once 'controllers/controller_marketPlace.class.php';
 require_once 'controllers/controller_utilisateur.class.php';
+require_once 'controllers/controller_conversation.class.php';
 
 
 // Ajout des modeles 
@@ -36,6 +37,12 @@ require_once 'modeles/ustensile_categorie.dao.php';
 
 require_once 'modeles/photo.class.php';
 require_once 'modeles/photo.dao.php';
+
+require_once 'modeles/conversation.class.php';
+require_once 'modeles/conversation.dao.php';
+
+require_once 'modeles/message.class.php';
+require_once 'modeles/message.dao.php';
 
 require_once 'modeles/acheter.class.php';
 require_once 'modeles/acheter.dao.php';

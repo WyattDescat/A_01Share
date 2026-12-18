@@ -1,0 +1,47 @@
+{% extends "base_template.html.twig" %}
+
+{% block style %}
+    <link rel="stylesheet" type="text/css" href="./CSS/contact_vendeur.css">
+{% endblock %}
+
+{% block title %} Market Place - Acheter - {{ constant('WEBSITE_TITLE')}}  {% endblock %}
+
+{% block content %}
+    <main class="container">
+        <div class="grid text-center grid-cols-2">
+            <div>
+                <img src="{{ ustensile.photos.chemin }}" class="img-fluid" alt="{{  ustensile.photos.chemin }}">
+                <h1>{{ ustensile.nom }}</h1>
+                <p>Prix: {{ ustensile.prix }} €</p>
+                <p>État: {{ ustensile.etat }}</p>
+                <p>Catégorie: {{ ustensile.categorie.nom }}</p>
+                <p>{{ ustensile.description }}</p>
+            </div>
+            
+            <div>
+                {% if conversations is not empty %}
+                    <h2>Conversations existantes</h2>
+                    <div class="conversation">
+
+                        <div class="zone-messages">
+                            {% for conversation in conversations %}
+                                <div class="message message-autre">
+                                    {% if conversation.idUser1.id == utilisateur.id %}
+                                        <p>Conversation avec {{ conversation.idUser2.nom }}</p>
+                                    {% else %}
+                                        <p>Conversation avec {{ conversation.idUser1.nom }}</p>
+                                    {% endif %}
+                                    <a href="?controleur=conversation&methode=contacterAcheteur&idUstensile={{ ustensile.id }}&idConv={{ conversation.id }}">Voir la conversation</a>
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+                {% else %}
+                    <p>Aucune conversation existante.</p>
+                {% endif %}
+    </main>
+
+
+
+{% endblock %}

@@ -18,7 +18,11 @@
                 
 
                     <div><a href="./?controleur=marketPlace&methode=acheter&id={{ ustensile.id }}" class="btn-solid theme-primary">Acheter</a>
-                    <div><button class="btn-solid theme-primary">Entrer en contact</button></div>
+                    {% if ustensile.proprietaire.id == utilisateur.id %}
+                    <div><a href="./?controleur=conversation&methode=afficherConversations&id={{ ustensile.id }}" class="btn-solid theme-secondary">Afficher toutes les conversations</a></div>
+                    {% else %}
+                    <div><a href="./?controleur=conversation&methode=contacterVendeur&id={{ ustensile.id }}" class="btn-solid theme-secondary">Contacter le vendeur</a></div>
+                    {% endif %}
 
 
             </div>

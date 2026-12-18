@@ -1,27 +1,37 @@
 <?php
+
+/**
+ * @file    controller_video.class.php
+ * @author  Wyatt Descat, Maëlle Pinkowski, Erwin Boyrie, Durroux Kylian
+ * @brief   Définit une classe permettant de gérer les opérations sur les Vidéos.
+ * @date    17/12/2026
+ */
+
+
+
+/**
+ * @brief Classe ControllerVideo pour gérer les opérations sur les Vidéos.
+ * 
+ * @details Cette classe permet de gérer les opérations sur les Vidéos, telles que l'affichage, l'importation et la recherche.
+ */
 class ControllerVideo extends Controller
 {
+    /**
+     * @brief Constructeur de la classe ControllerVideo
+     *
+     * @param \TWIG\Loader\FilesystemLoader $loader
+     * @param \TWIG\Environment $twig
+     */
     public function __construct(\TWIG\Loader\FilesystemLoader $loader, \TWIG\Environment $twig)
     {
         parent::__construct($loader, $twig);
     }
 
-    public function afficher()
-    {
-        session_start();
-        if (!isset($_SESSION['authentifie']) || $_SESSION['authentifie'] !== true) {
-            $authentifie = false;
-        } else {
-            $authentifie = true;
-        }
-        $template = $this->getTwig()->load('index.html.twig');
-        echo $template->render(array(
-            'menu' => 'accueil',
-            'authentifie' => $authentifie,
-            'utilisateur' => $_SESSION['utilisateur'] ?? null
-        ));
-    }
-
+    /**
+     * @brief Affiche une vidéo spécifique.
+     *
+     * @return void
+     */
     public function afficherUneVideo()
     {
         session_start();
@@ -30,9 +40,6 @@ class ControllerVideo extends Controller
         } else {
             $authentifie = true;
         }
-
-
-
         $idCategorie = (isset($_GET['categorie']) && $_GET['categorie'] !== '') ? (int) $_GET['categorie'] : null;
         $position = isset($_GET['position']) ? (int) $_GET['position'] : 0;
 
@@ -48,8 +55,8 @@ class ControllerVideo extends Controller
         $video = null;
         $suivante = 0;
         $precedente = 0;
-        if ($nb>0 ){
-            $position = (($position % $nb)+$nb) % $nb; // pour gérer les positions négatives
+        if ($nb > 0) {
+            $position = (($position % $nb) + $nb) % $nb; // pour gérer les positions négatives
             $video = $videos[$position];
             $suivante = ($position + 1) % $nb;
             $precedente = ($position - 1 + $nb) % $nb;
@@ -67,21 +74,13 @@ class ControllerVideo extends Controller
             'utilisateur' => $_SESSION['utilisateur'] ?? null
         ));
     }
-    public function lister()
-    {
-        // récupération des vidéos
-        $managerVideo = new VideoDao($this->getPdo());
-        $tab = $managerVideo->findAll();
-        $videos = $managerVideo->hydrateAll($tab);
-        // choix du template
-        $template = $this->getTwig()->load('videos.html.twig');
-        // Affichage de la page
-        echo $template->render(array(
-            'menu' => 'video',
-            'videos' => $videos
-        ));
-    }
 
+
+    /**
+     * @brief Affiche le formulaire d'importation d'une vidéo.
+     *
+     * @return void
+     */
     public function importer()
     {
         session_start();
@@ -100,6 +99,12 @@ class ControllerVideo extends Controller
             ));
         }
     }
+
+    /**
+     * @brief Gère l'importation d'une vidéo.
+     *
+     * @return void
+     */
     public function import()
     {
         session_start();
@@ -110,9 +115,9 @@ class ControllerVideo extends Controller
 
             // Logique d'upload de la vidéo sur le serveur (fait en branche)
             $videoFile = $_FILES['chemin'];
-            $libelle = $_POST['libelle'];
-            $categorie = $_POST['categorie'];
-            $description = $_POST['description'];
+            $libelle = htmlentities($_POST['libelle']);
+            $categorie = htmlentities($_POST['categorie']);
+            $description = htmlentities($_POST['description']);
             $utilisateur = $_SESSION['utilisateur'] ?? null;
             $utilisateur = new Utilisateur($utilisateur['id'], $utilisateur['nom'], $utilisateur['email'], $utilisateur['photoProfil'], $utilisateur['role']);
 
@@ -167,6 +172,11 @@ class ControllerVideo extends Controller
         }
     }
 
+    /**
+     * @brief Recherche des vidéos en fonction d'un terme de recherche.
+     *
+     * @return void
+     */
     function rechercheVideo()
     {
         session_start();

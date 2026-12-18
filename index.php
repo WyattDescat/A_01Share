@@ -19,7 +19,7 @@ try {
     }
 
     if ($controllerName == "" && $methode == "") {
-        $controllerName = "video";
+        $controllerName = "accueil";
         $methode = "afficher";
     }
 

@@ -22,3 +22,8 @@ $twig->addExtension(new \Twig\Extension\DebugExtension());
 
 //Ajout de l'extension d'internationalisation qui permet d'utiliser les filtres de date dans twig
 $twig->addExtension(new IntlExtension());
+
+// Variables globales de session accessibles dans tous les templates Twig
+$authentifie = isset($_SESSION['authentifie']) && $_SESSION['authentifie'] === true;
+$twig->addGlobal('authentifie', $authentifie);
+$twig->addGlobal('utilisateur', $authentifie ? ($_SESSION['utilisateur'] ?? null) : null);

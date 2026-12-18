@@ -5,7 +5,6 @@ class ControllerVideo extends Controller{
     }
 
     public function afficher(){
-        session_start();
         if(!isset($_SESSION['authentifie']) || $_SESSION['authentifie'] !== true){
             $authentifie = false;
         } else {
@@ -124,10 +123,6 @@ class ControllerVideo extends Controller{
 
     public function liker()
     {
-        if (session_status() == PHP_SESSION_NONE) {
-            session_start();
-        }
-
         if (!isset($_SESSION['authentifie']) || !$_SESSION['authentifie'] || !isset($_SESSION['utilisateur']['id'])) {
             header('Location: ./?controleur=utilisateur&methode=se_connecter');
             return;

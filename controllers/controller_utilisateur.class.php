@@ -148,7 +148,9 @@ class ControllerUtilisateur extends Controller
         $managerUtilisateur = new UtilisateurDao($this->getPdo());
         $user = $managerUtilisateur->findByEmail($emailSaisi);
 
-        session_start();
+        if (session_status() === PHP_SESSION_NONE) { 
+            session_start(); 
+        }
 
         if ($user == null) {
             echo "Compte introuvable";
@@ -173,7 +175,9 @@ class ControllerUtilisateur extends Controller
 
     public function deconnexion()
     {
-        session_start();
+        if (session_status() === PHP_SESSION_NONE) { 
+            session_start(); 
+        }
         session_destroy();
         echo "<body onLoad=\"alert(\"Déconnexion réussie\")\">";
         echo '<meta http-equiv="refresh" content="0;URL=?controleur=video&methode=afficher">';

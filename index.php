@@ -1,5 +1,9 @@
 <?php
 
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 // Ajout du code commun à toutes les pages
 require_once 'include.php';
 

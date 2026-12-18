@@ -33,6 +33,24 @@
                                 <li class="nav-item">
                                     <a class="nav-link {% if menu == 'ustensiles' %} active {% endif %}" href="?controleur=marketPlace&methode=lister">Marketplace</a>
                                 </li>
+                                {% if authentifie and utilisateur.role == 'admin' %}
+                                    <li class="nav-item">
+                                        <a class="nav-link theme-danger theme-contrast" type="button" data-bs-toggle="menu" aria-expanded="false">Administration</a>
+                                    </li>
+                                    <div class="menu">
+                                        <a class="menu-item" href="controleur=video&methode=moderer">Vidéos</a>
+                                        <a class="menu-item" href="controleur=marketPlace&methode=moderer">Ustensiles</a>
+                                        <a class="menu-item" href="controleur=utilisateur&methode=moderer">Utilisateurs</a>
+                                        <div class="submenu">
+                                            <button class="menu-item theme-danger" type="button">Signalements</button>
+                                            <div class="menu">
+                                                <a class="menu-item" href="controleur=signalementsVideo&methode=lister">Vidéos</a>
+                                                <a class="menu-item" href="controleur=signalementsUstensiles&methode=lister">Ustensiles</a>
+                                                <a class="menu-item" href="controleur=signalementsMessages&methode=lister">Messages</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endif %}
                             </ul>
 
                             {% if menu == 'video' %}
@@ -103,7 +121,11 @@
                 <div class="card">
                     <div class="card-body">
                         <p class="card-text">
+<<<<<<< HEAD
                             <a href="formulaire.html" class="btn-solid theme-primary-vert">S'inscrire a la newsletter</a>
+=======
+                            <a href="formulaire.html" class="btn-solid theme-primary-vert">S'inscrire à la newsletter</a>
+>>>>>>> main
                             <a href="licence.php" class="btn-solid theme-primary-orange">Aller vers les licences</a>
                         </p>   
                     </div>

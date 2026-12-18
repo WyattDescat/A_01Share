@@ -105,7 +105,7 @@ class ControllerUtilisateur extends Controller
 
         // Création de l'utilisateur
         if (!isset($cheminPhotoProfil)) {
-            $utilisateur = new Utilisateur(null, $nom, password_hash($mdp, PASSWORD_DEFAULT), $email);
+            $utilisateur = new Utilisateur(null, $nom, password_hash($mdp, PASSWORD_DEFAULT), $email, "./images/photo_utilisateur_default.jpg");
         } else {
             $utilisateur = new Utilisateur(null, $nom, password_hash($mdp, PASSWORD_DEFAULT), $email, $cheminPhotoProfil);
         }
@@ -134,6 +134,8 @@ class ControllerUtilisateur extends Controller
     /**
      * @brief Gère la connexion d'un utilisateur existant.
      *
+     * Ajoute les informations de l'utilisateur à la session si la connexion est réussie.
+     * Affiche un message d'erreur si l'utilisateur n'existe pas ou si le mot de passe est incorrect.
      * @return void
      */
     public function connexion()
@@ -167,6 +169,12 @@ class ControllerUtilisateur extends Controller
         }
     }
 
+    /**
+     * @brief Déconnexion de l'utilisateur
+     *
+     * Supprime les informations de session et redirige vers la page d'accueil.
+     * @return void
+     */
     public function deconnexion()
     {
         session_start();

@@ -40,6 +40,12 @@ class ControllerMarketPlace extends Controller{
         ));
     }
     public function import(){
+        session_start();
+        if (!isset($_SESSION['utilisateur'])) {
+            echo '<body onLoad="alert(\'Vous devez être connecté pour importer un ustensile\')">';
+            echo '<meta http-equiv="refresh" content="0;URL=?controleur=utilisateur&methode=se_connecter">';
+            return;
+        }
         $nom = $_POST['nom'];
         $categorie = $_POST['categorie'];
         $managerUstensileCategorie = new Ustensile_categorieDAO($this->getPdo());
@@ -57,13 +63,33 @@ class ControllerMarketPlace extends Controller{
         $managerPhoto = new photoDAO($this->getPdo());// On crée un nouvel objet photoDAO pour gérer les photos dans la base de données
         $managerPhoto->ajoutPhoto($photo);// On ajoute la photo à la base de données et on récupère l'ID généré par la base de données pour l'objet photo
 
+        $managerUtilisateur = new UtilisateurDAO($this->getPdo());
+        $utilisateur = $managerUtilisateur->find($_SESSION['utilisateur']['id']);
 
-        $ustensile = new Ustensile(null, $nom, $prix, $etat, $categorie, $photo, $description);// On crée un nouvel ustensile avec les données du formulaire sans la photo pour l'instant
-  
         $managerUstensiles = new UstensileDao($this->getPdo());
-        $managerUstensiles->ajoutUstensile($ustensile); // On ajoute l'ustensile à la base de données sans la photo pour l'instant
+        $idUstensile = $managerUstensiles->findIdMax() + 1; // On récupère l'ID maximum actuel et on ajoute 1 pour obtenir le nouvel ID
+        $ustensile = new Ustensile($idUstensile, $nom, $description, $prix, $etat, $categorie, $utilisateur, $photo,);// On crée un nouvel ustensile avec les données du formulaire sans la photo pour l'instant
+        var_dump($ustensile->getId());
+        $managerUstensiles->ajoutUstensile($ustensile); // On ajoute l'ustensile à la base de données
+        switch ($etat) {
+            case 'À vendre':
+
+                $managerAcheter = new AcheterDAO($this->getPdo());
+                // On ajoute l'ustensile à la table acheter avec la date de mise en vente et sans date de vente ni acheteur
+                $managerAcheter->miseEnLigne(new Acheter($utilisateur, $ustensile, null, new DateTime(), null, null));
+                break;
+            case 'À donner':
+                // À faire
+                break;
+            case 'À prêter':
+                // À faire
+                break;
+            default:
+                break;
+        }
         
-        header('Location: ?controleur=MarketPlace&methode=lister');
+        
+        //header('Location: ?controleur=MarketPlace&methode=lister');
 
         
     }
@@ -79,5 +105,127 @@ class ControllerMarketPlace extends Controller{
             
         ));
         
+    }
+
+    public function acheter(){
+        session_start();
+        if (!isset($_SESSION['utilisateur'])) {
+            echo '<body onLoad="alert(\'Vous devez être connecté pour acheter un ustensile\')">';
+            echo '<meta http-equiv="refresh" content="0;URL=?controleur=utilisateur&methode=se_connecter">';
+            return;
+        }
+        $id = $_GET['id'];
+
+        $managerUstensiles = new UstensileDao($this->getPdo());
+        $ustensile = $managerUstensiles->find($id);
+        $template = $this->getTwig()->load('acheter_ustensile.html.twig');
+        echo $template->render(array(
+            'menu' => 'acheter',
+            'ustensile' => $ustensile
+            
+        ));
+    }
+
+    public function payer(){
+        session_start();
+        $reglesValidation = [
+            'TitulaireCB' => [
+                'obligatoire' => true,
+                'type' => 'string',
+                'longueur_min' => 5,
+                'longueur_max' => 50,
+                'format' => '/^[a-zA-ZÀ-ÿ ]+$/'
+                    ],
+            'numeroCarteBancaire' => [
+                'obligatoire' => true,
+                'type' => 'numeric',
+                'longueur_exacte' => 16
+                ],
+            'dateExpirationMonth' => [
+                'obligatoire' => true,
+                'type' => 'numeric',
+                'plage_min' => 0,
+                'plage_max' => 12,
+                'longueur_exacte' => 2
+                ],
+            'dateExpirationYear' => [
+                'obligatoire' => true,
+                'type' => 'string',
+                'plage_min' => 0,
+                'plage_max' => 99,
+                'longueur_exacte' => 2
+                ],
+            'cvc' => [
+                'obligatoire' => true,
+                'type' => 'numeric',
+                'plage_min' => 0,
+                'plage_max' => 999,
+                'longueur_exacte' => 3
+                ],
+        ];
+        
+        // Instanciation de la classe de validation
+        $validator = new Validator($reglesValidation);
+
+        // Récupération des données du formulaire
+        $donnees = $_POST;
+
+        // Validation des données
+        $donneesValides = $validator->valider($donnees);
+        
+
+        $dateLimite = new DateTime();
+        $annee = 2000 + $donnees['dateExpirationYear'];
+        $mois = $donnees['dateExpirationMonth'];
+        $dateExpiration = DateTime::createFromFormat('!Y-m', $annee . '-' .$mois);
+
+        // Création des managers pour interagir avec la base de données
+        $managerAcheter = new AcheterDAO($this->getPdo());
+        $managerUstensiles = new UstensileDao($this->getPdo());
+
+        if (($donneesValides) && ($dateExpiration !== false) && ($dateExpiration > $dateLimite)){
+            // Si les données sont valides et que la date d'expiration est correcte, on modifie l'état de l'ustensile en "vendu" et on ajoute la date de vente dans la table "acheter"
+            $managerUstensiles->modifEtatUstensile($_GET['id'], 'vendu');
+
+            // Récupération de l'ustensile pour obtenir l'idProprietaire et le prixFinal
+            $ustensile = $managerUstensiles->find($_GET['id']);
+            $managerAcheter->ajouterDateVente($ustensile->getProprietaire()->getId(), $_GET['id'], $_SESSION['utilisateur']['id'], new DateTime(), $ustensile->getPrix());
+            echo '<body onLoad="alert(\'Paiement réussi\')">';
+            echo '<meta http-equiv="refresh" content="0;URL=?controleur=marketPlace&methode=lister">';
+        }
+        else{
+            
+            $ustensile = $managerUstensiles->find($_GET['id']);
+            $template = $this->getTwig()->load('acheter_ustensile.html.twig');
+            if ($dateExpiration == false){
+                $validator->setMessagesErreurs("La date n'est pas dans le bon format");
+            }
+            if ($dateExpiration < $dateLimite){
+                $validator->setMessagesErreurs("La date a expiré");
+            }
+            $messagesErreurs = $validator->getMessagesErreurs();
+            echo $template->render([
+                'menu' => 'acheter',
+                'ustensile' => $ustensile,
+                'messagesErreurs' => $messagesErreurs
+            ]);
+            
+
+        }
+
+       
+    }
+
+    public function contacter(){
+        $id = $_GET['id'];
+
+        $managerUstensiles = new UstensileDao($this->getPdo());
+        $ustensile = $managerUstensiles->find($id);
+        $template = $this->getTwig()->load('contacter_vendeur.html.twig');
+        echo $template->render(array(
+            'menu' => 'contacter',
+            'ustensile' => $ustensile
+            
+        ));
     }
 }

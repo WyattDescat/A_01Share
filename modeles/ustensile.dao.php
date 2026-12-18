@@ -86,15 +86,17 @@ class UstensileDao {
      * @return Ustensile|null L'ustensile hydraté ou null s'il n'est pas valide
      */
     public function hydrate(?array $tabAssoc){
-        $ustensile = new Ustensile($tabAssoc['id'],$tabAssoc['nom'],$tabAssoc['prix'],$tabAssoc ['etat'], null,null, $tabAssoc['description']);
-        
+
         $categorieDAO = new Ustensile_categorieDAO($this->pdo);
         $categorie = $categorieDAO->findCategorieById($tabAssoc['idCategorie']);
-        $ustensile->setCategorie($categorie);
-        
+
+        $utilisateurDAO = new UtilisateurDAO($this->pdo);
+        $proprietaire = $utilisateurDAO->find($tabAssoc['idProprietaire']);
+
         $photoDAO = new photoDAO($this->pdo);
         $photo = $photoDAO->findPhotoById($tabAssoc['idPhoto']);
-        $ustensile->setPhotos($photo);
+
+        $ustensile = new Ustensile($tabAssoc['id'],$tabAssoc['nom'], $tabAssoc['description'], $tabAssoc['prix'],$tabAssoc ['etat'], $categorie, $proprietaire, $photo);
 
         return $ustensile;
     }
@@ -121,16 +123,41 @@ class UstensileDao {
      * @return void
      */
     public function ajoutUstensile(Ustensile $ustensile){
-        $sql = "INSERT INTO ".PREFIXE_TABLE."ustensile (nom, idCategorie, idPhoto, prix, etat, description) VALUES (:nom, :categorie, :photos, :prix, :etat, :description)";// On prépare la requête SQL pour insérer un nouvel ustensile dans la base de données sans l'id car auto incrémenté
+        $sql = "INSERT INTO ".PREFIXE_TABLE."ustensile (nom, idCategorie, idProprietaire, idPhoto, prix, etat, description) VALUES (:nom, :categorie, :proprietaire, :photos, :prix, :etat, :description)";// On prépare la requête SQL pour insérer un nouvel ustensile dans la base de données sans l'id car auto incrémenté
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([
             ':nom' => $ustensile->getNom(),
             ':categorie' => $ustensile->getCategorie()->getId(),
+            ':proprietaire' => $ustensile->getProprietaire()->getId(),
             ':photos' => $ustensile->getPhotos()->getId(),
             ':prix' => $ustensile->getPrix(),
             ':etat' => $ustensile->getEtat(),
             ':description' => $ustensile->getDescription()
         ]);
     }
-    
+
+    public function modifEtatUstensile(int $id, string $etat){
+        $sql = "UPDATE ".PREFIXE_TABLE."ustensile SET etat = :etat WHERE id = :id";// On prépare la requête SQL pour modifier l'état d'un ustensile dans la base de données
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([
+            ':etat' => $etat,
+            ':id' => $id
+        ]);
     }
+    
+    public function supprimerUstensile(int $id){
+        $sql = "DELETE FROM " . PREFIXE_TABLE. "ustensile WHERE id = :id";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([':id' => $id]);
+        
+    }
+
+    public function findIdMax(){
+        $sql = "SELECT MAX(id) FROM " . PREFIXE_TABLE . "ustensile";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute();
+        $result = $pdoStatement->fetch(PDO::FETCH_ASSOC);
+        return $result['MAX(id)'];
+    }
+    
+}

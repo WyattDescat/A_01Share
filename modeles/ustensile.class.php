@@ -22,13 +22,14 @@
 
     class ustensile {
         private ?int $id;
-        private ?string $nom;
-        private ?float $prix;
-        private ?string $etat;
-        private ?Ustensile_categorie $categorie;
-        // private ?int $idProprietaire;
-        private ?Photo $Photos;
+        private string $nom;
         private ?string $description;
+        private ?float $prix;
+        private string $etat;
+        private ?Ustensile_categorie $categorie;
+        private Utilisateur $proprietaire;
+        private ?Photo $Photos;
+        
 
 //Il faut ajouter un utilisateur pour savoir à qui appartient l'ustensile
 
@@ -43,15 +44,16 @@
          * @param ?Photo $photos
          * @param ?string $description
          */
-        public function __construct(?int $id=null, ?string $nom=null, ?float $prix=null, ?string $etat=null /*, ?int $idProprietaire=null*/, ?Ustensile_categorie $categorie=null, ?Photo $photos=null, ?string $description=null){
+        public function __construct(?int $id, string $nom, ?string $description=null, ?float $prix=null, string $etat, ?Ustensile_categorie $categorie=null, Utilisateur $proprietaire, ?Photo $photos=null,){
             $this->id = $id;
             $this->nom = $nom;
+            $this->description = $description;
             $this->categorie = $categorie;
-            //$this->idProprietaire = $idProprietaire;
+            $this->proprietaire = $proprietaire;
             $this->Photos = $photos;
             $this->prix = $prix;
             $this->etat = $etat;
-            $this->description = $description;
+            
         }
         
 
@@ -81,7 +83,7 @@
          *
          * @return string Le nom de l'Ustensile
          */
-        public function getNom(): ?string
+        public function getNom(): string
         {
                 return $this->nom;
         }
@@ -92,12 +94,35 @@
          * @param string $nom Le nom de l'Ustensile
          * @return void
          */
-        public function setNom(?string $nom): void
+        public function setNom(string $nom): void
         {
                 $this->nom = $nom;
         }
 
         /**
+         * @brief Retourne la description de l'Ustensile
+         *
+         * @return string|null La description de l'Ustensile
+         */
+        public function getDescription(): ?string
+        {
+                return $this->description;
+        }
+
+        /**
+         * @brief Définit la description de l'Ustensile
+         *
+         * @param string|null $description La description de l'Ustensile
+         * @return void
+         */
+        public function setDescription(?string $description): void
+        {
+                $this->description = $description;
+        }
+
+        /**
+         * Get the value of categorieUstensile
+         *
          * @brief Retourne la catégorie de l'Ustensile
          *
          * @return Ustensile_categorie|null La catégorie de l'Ustensile
@@ -118,21 +143,21 @@
                 $this->categorie = $categorie;
         }
 
-        // /**
-        //  * Get the value of idProprietaire
-        //  */ 
-        // public function getIdProprietaire(): ?int
-        // {
-        //         return $this->idProprietaire;
-        // }
+        /**
+         * Get the value of idProprietaire
+         */ 
+        public function getProprietaire(): Utilisateur
+        {
+                return $this->proprietaire;
+        }
 
-        // /**
-        //  * Set the value of idProprietaire
-        //  */ 
-        // public function setIdProprietaire(?int $idProprietaire): void
-        // {
-        //         $this->idProprietaire = $idProprietaire;
-        // }
+        /**
+         * Set the value of idProprietaire
+         */ 
+        public function setProprietaire(Utilisateur $proprietaire): void
+        {
+                $this->proprietaire = $proprietaire;
+        }
 
         /**
          * @brief Retourne les photos de l'Ustensile
@@ -181,7 +206,7 @@
          *
          * @return string L'état de l'Ustensile
          */
-        public function getEtat(): ?string
+        public function getEtat(): string
         {
                 return $this->etat;
         }
@@ -192,30 +217,9 @@
         * @param string $etat l'état de l'Ustensile
         * @return void
         */
-        public function setEtat(?string $etat): void
+        public function setEtat(string $etat): void
         {
                 $this->etat = $etat;
         }
-        
-        /**
-         * @brief Retourne la description de l'Ustensile
-         *
-         * @return string|null La description de l'Ustensile
-         */
-        public function getDescription(): ?string
-        {
-                return $this->description;
-        }
-
-        /**
-         * @brief Définit la description de l'Ustensile
-         *
-         * @param string|null $description La description de l'Ustensile
-         * @return void
-         */
-        public function setDescription(?string $description): void
-        {
-                $this->description = $description;
-        }
-        
+           
     }

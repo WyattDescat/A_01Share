@@ -47,8 +47,12 @@
             <div class="d-flex justify-content-end gap-2">
                 <form action="./?controleur=video&methode=liker" method="post" class="d-inline">
                     <input type="hidden" name="idVideo" value="{{ video.id }}">
-                    <button type="submit" class="btn-solid theme-primary" id="button-liker">
-                        <i class="fa-solid fa-heart"></i>
+                    <button type="submit"
+                        class="btn-solid {{ (aLike is defined and aLike) ? 'theme-danger is-liked' : 'theme-primary' }}"
+                        id="button-liker"
+                        aria-pressed="{{ (aLike is defined and aLike) ? 'true' : 'false' }}"
+                    >
+                        <i class="{{ (aLike is defined and aLike) ? 'fa-solid fa-heart' : 'fa-regular fa-heart' }}"></i>
                         {% if aLike is defined and aLike %}
                             Liké{% if nbLikes is defined %} ({{ nbLikes }}){% endif %}
                         {% else %}

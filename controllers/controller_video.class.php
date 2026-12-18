@@ -20,22 +20,33 @@ class ControllerVideo extends Controller{
     }
     
     public function afficherUneVideo(){
-        $id = $_GET['id'];
-        
-        $managerVideos = new VideoDao($this->getPdo());
-        // Récupération de l'id max
-        $idMax = $managerVideos->findIdMax();
-        // Récupération de la vidéo
-        $video = $managerVideos->find($id);
-        $template = $this->getTwig()->load('videos.html.twig');
-        echo $template->render(array(
-            'menu' => 'video',
-            'video' => $video,
-            'idMax' => $idMax
-            
-        ));
-        $managerVideos->ajouterVue($id);
+    $id = (int) ($_GET['id'] ?? 0);
+    if ($id <= 0) {
+        header('Location: ./?controleur=video&methode=afficher');
+        return;
     }
+
+    $managerVideos = new VideoDao($this->getPdo());
+    $idMax = $managerVideos->findIdMax();
+    $video = $managerVideos->find($id);
+
+    $nbLikes = $managerVideos->compterLikes($id);
+    $aLike = false;
+    if (!empty($_SESSION['authentifie']) && !empty($_SESSION['utilisateur']['id'])) {
+        $aLike = $managerVideos->aLike($id, (int) $_SESSION['utilisateur']['id']);
+    }
+
+    $managerVideos->ajouterVue($id);
+
+    $template = $this->getTwig()->load('videos.html.twig');
+    echo $template->render(array(
+        'menu' => 'video',
+        'video' => $video,
+        'idMax' => $idMax,
+        'nbLikes' => $nbLikes,
+        'aLike' => $aLike
+    ));
+}
     public function lister(){
         // récupération des vidéos
         $managerVideo = new VideoDao($this->getPdo());

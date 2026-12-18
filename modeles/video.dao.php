@@ -88,4 +88,103 @@ class VideoDao {
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([':id' => $idVideo]);
     }
+
+    public function findByCategorie(int $idCategorie): array{
+        $sql = "SELECT * FROM ".PREFIXE_TABLE."video WHERE idAuteur = :idAuteur ORDER BY id DESC";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([':idAuteur' => $idAuteur]);
+        $lignes = $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
+
+        if (!lignes) {
+            return [];
+        }
+
+        return $this->hydrateAll($lignes);
+    }
+
+    public function findByAuteur(int $idAuteur): array
+    {
+        $sql = "SELECT * FROM " . PREFIXE_TABLE . "video WHERE idAuteur = :idAuteur ORDER BY id DESC";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([':idAuteur' => $idAuteur]);
+        $lignes = $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
+
+        if (!$lignes) {
+            return [];
+        }
+
+        return $this->hydrateAll($lignes);
+    }
+
+    public function findLikedByUtilisateur(int $idUtilisateur): array
+    {
+        $sql = "SELECT v.* FROM " . PREFIXE_TABLE . "video v INNER JOIN " . PREFIXE_TABLE . "liker l ON v.id = l.idVideo WHERE l.idUtilisateur = :idUtilisateur";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([':idUtilisateur' => $idUtilisateur]);
+        $lignes = $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
+
+        if (!$lignes) {
+            return [];
+        }
+
+        return $this->hydrateAll($lignes);
+    }
+
+    public function findSavedByUtilisateur(int $idUtilisateur): array
+    {
+        $sql = "SELECT v.* FROM " . PREFIXE_TABLE . "video v INNER JOIN " . PREFIXE_TABLE . "enregistrer e ON v.id = e.idVideo WHERE e.idUtilisateur = :idUtilisateur";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([':idUtilisateur' => $idUtilisateur]);
+        $lignes = $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
+
+        if (!$lignes) {
+            return [];
+        }
+
+        return $this->hydrateAll($lignes);
+    }
+
+    public function aLike(int $idVideo, int $idUtilisateur): bool
+    {
+        $sql = "SELECT 1 FROM " . PREFIXE_TABLE . "liker WHERE idVideo = :idVideo AND idUtilisateur = :idUtilisateur";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([
+            ':idVideo' => $idVideo,
+            ':idUtilisateur' => $idUtilisateur
+        ]);
+
+        return $pdoStatement->fetch() != false;
+    }
+
+    public function ajouterLike(int $idVideo, int $idUtilisateur): void
+    {
+        if (!$this->aLike($idVideo, $idUtilisateur)) {
+            $sql = "INSERT INTO " . PREFIXE_TABLE . "liker (idVideo, idUtilisateur) VALUES (:idVideo, :idUtilisateur)";
+            $pdoStatement = $this->pdo->prepare($sql);
+            $pdoStatement->execute([
+                ':idVideo' => $idVideo,
+                ':idUtilisateur' => $idUtilisateur
+            ]);
+        }
+    }
+
+    public function retirerLike(int $idVideo, int $idUtilisateur): void
+    {
+        $sql = "DELETE FROM " . PREFIXE_TABLE . "liker WHERE idVideo = :idVideo AND idUtilisateur = :idUtilisateur";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([
+            ':idVideo' => $idVideo,
+            ':idUtilisateur' => $idUtilisateur
+        ]);
+    }
+
+    public function compterLikes(int $idVideo): int
+    {
+        $sql = "SELECT COUNT(*) AS nbLikes FROM " . PREFIXE_TABLE . "liker WHERE idVideo = :idVideo";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([':idVideo' => $idVideo]);
+        $ligne = $pdoStatement->fetch(PDO::FETCH_ASSOC);
+
+        return isset($ligne['nbLikes']) ? (int) $ligne['nbLikes'] : 0;
+    }
 }

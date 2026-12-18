@@ -12,6 +12,9 @@
             </div>
             <div>
                 <p>Nombre de vues : {{ video.nbVues }}</p>
+                {% if nbLikes is defined %}
+                    <p>Nombre de likes : {{ nbLikes }}</p>
+                {% endif %}
             </div>
         </aside>
         <section class="d-flex align-items-center justify-content-center">
@@ -41,7 +44,18 @@
                         <button class="btn-solid theme-primary" id="button-suivant"><i class="fa-solid fa-angle-down"></i></button></a>
                 {% endif %}
             </div>
-            <div class="d-flex justify-content-end">
+            <div class="d-flex justify-content-end gap-2">
+                <form action="./?controleur=video&methode=liker" method="post" class="d-inline">
+                    <input type="hidden" name="idVideo" value="{{ video.id }}">
+                    <button type="submit" class="btn-solid theme-primary" id="button-liker">
+                        <i class="fa-solid fa-heart"></i>
+                        {% if aLike is defined and aLike %}
+                            Liké{% if nbLikes is defined %} ({{ nbLikes }}){% endif %}
+                        {% else %}
+                            Liker{% if nbLikes is defined %} ({{ nbLikes }}){% endif %}
+                        {% endif %}
+                    </button>
+                </form>
                 <a href="./?controleur=video&methode=importer"><button class="btn-solid theme-primary">Importer une vidéo</button></a>
                 <button class="btn-solid theme-primary">Signaler cette vidéo</button>
             </div>

@@ -121,4 +121,33 @@ class ControllerVideo extends Controller{
         }
           
     }
+
+    public function liker()
+    {
+        if (session_status() == PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        if (!isset($_SESSION['authentifie']) || !$_SESSION['authentifie'] || !isset($_SESSION['utilisateur']['id'])) {
+            header('Location: ./?controleur=utilisateur&methode=se_connecter');
+            return;
+        }
+
+        $idVideo = (int) ($_POST['idVideo'] ?? $_GET['idVideo'] ?? $_GET['id'] ?? 0);
+        if ($idVideo <= 0) {
+            header('Location: ./?controleur=video&methode=afficher');
+            return;
+        }
+
+        $idUtilisateur = (int) $_SESSION['utilisateur']['id'];
+        $videoDao = new VideoDao($this->getPdo());
+
+        if ($videoDao->aLike($idVideo, $idUtilisateur)) {
+            $videoDao->retirerLike($idVideo, $idUtilisateur);
+        } else {
+            $videoDao->ajouterLike($idVideo, $idUtilisateur);
+        }
+
+        header('Location: ./?controleur=video&methode=afficherUneVideo&id=' . $idVideo);
+    }
 }

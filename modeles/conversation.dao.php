@@ -4,7 +4,8 @@
  * @file    conversation.dao.php
  * @author  Wyatt Descat
  * @brief   Définit le DAO pour la classe Conversation pour communiquer avec la base de données.
- * @date    15/12/2026
+ * @date    18
+ * 18/12/2026
  */
 
 
@@ -47,14 +48,12 @@ class ConversationDao {
     }
 
     /**
-     * @brief Recherche une conversation entre deux utilisateurs pour un ustensile donné.
+     * @brief Trouve une conversation par l'identifiant du propriétaire et l'identifiant de l'ustensile.
      *
-     * @param int $idUtilisateur1 Identifiant du premier utilisateur.
-     * @param int $idUtilisateur2 Identifiant du deuxième utilisateur.
+     * @param int $idProprietaire Identifiant du propriétaire de la conversation.
      * @param int $idUstensile Identifiant de l'ustensile recherché.
-     * @return Conversation|null La conversation trouvée ou null si aucune conversation n'existe.
+     * @return Conversation|null La conversation trouvée ou null si aucune conversation n'est trouvée.
      */
-
     public function find(int $idProprietaire,int $idUstensile): ?Conversation {
         $sql = "SELECT * FROM ".PREFIXE_TABLE."conversation WHERE (idUser1 = :idProprietaire OR idUser2 = :idProprietaire) AND idUstensile = :idUstensile";
         $pdoStatement = $this->pdo->prepare($sql);
@@ -70,6 +69,12 @@ class ConversationDao {
         }
     }
 
+    /**
+     * @brief Trouve une conversation par son identifiant.
+     *
+     * @param int $id Identifiant de la conversation.
+     * @return Conversation|null La conversation trouvée ou null si aucune conversation n'est trouvée.
+     */
     public function findById(int $id): ?Conversation {
         $sql = "SELECT * FROM ".PREFIXE_TABLE."conversation WHERE id = :id";
         $pdoStatement = $this->pdo->prepare($sql);
@@ -82,6 +87,13 @@ class ConversationDao {
         }
     }
 
+    /**
+     * @brief Retourne toutes les conversations d'un propriétaire spécifique et d'un ustensile spécifique.
+     *
+     * @param int $idProprietaire Identifiant du propriétaire des conversations.
+     * @param int $idUstensile Identifiant de l'ustensile recherché.
+     * @return array Les conversations du propriétaire.
+     */
     public function findAllByProprietaireAndUstensile(int $idProprietaire, int $idUstensile): array {
         $sql = "SELECT * FROM ".PREFIXE_TABLE."conversation WHERE (idUser1 = :idProprietaire OR idUser2 = :idProprietaire) AND idUstensile = :idUstensile";
         $pdoStatement = $this->pdo->prepare($sql);
@@ -124,11 +136,12 @@ class ConversationDao {
     }
 
     /**
-     * @brief Crée une nouvelle conversation entre deux utilisateurs pour un ustensile donné.
+     * @brief Crée une nouvelle conversation.
      *
-     * @param Utilisateur $utilisateur1 Identifiant du premier utilisateur.
-     * @param Utilisateur $utilisateur2 Identifiant du deuxième utilisateur.
-     * @param Ustensile $ustensile Identifiant de l'ustensile recherché.
+     * @param int $id Identifiant de la conversation.
+     * @param int $idUtilisateur1 Identifiant du premier utilisateur.
+     * @param int $idUtilisateur2 Identifiant du deuxième utilisateur.
+     * @param int $idUstensile Identifiant de l'ustensile.
      * @return void
      */
     public function newConversation(int $id, int $idUtilisateur1, int $idUtilisateur2, int $idUstensile): void {
@@ -142,6 +155,11 @@ class ConversationDao {
         ]);
     }
 
+    /**
+     * @brief Retourne l'identifiant maximum des conversations dans la base de données.
+     *
+     * @return int L'identifiant maximum des conversations.
+     */
     public function findIdMax(): int{
         $sql = "SELECT MAX(id) FROM " . PREFIXE_TABLE . "conversation";
         $pdoStatement = $this->pdo->prepare($sql);

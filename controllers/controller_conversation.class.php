@@ -1,10 +1,28 @@
 <?php
 
+/**
+ * @file    controller_conversation.class.php
+ * @author  Wyatt Descat
+ * @brief   Définit un contrôleur pour gérer les conversations entre utilisateurs.
+ * @date    18/12/2026
+ */
+
+/**
+ * @brief Classe ControllerConversation pour gérer les opérations liées aux Conversation.
+ *
+ * @details Cette classe permet de gérer les opérations liées aux conversations entre utilisateurs, telles que contacter un vendeur, contacter un acheteur, afficher les conversations et envoyer des messages.
+ */
+
 class ControllerConversation extends Controller {
     public function __construct(\TWIG\Loader\FilesystemLoader $loader, \TWIG\Environment $twig) {
         parent::__construct($loader, $twig);
     }
 
+    /**
+     * @brief Permet à un utilisateur de contacter le vendeur d'un ustensile.
+     *
+     * @details Cette méthode vérifie si l'utilisateur est connecté, récupère les informations de l'ustensile et de la conversation, puis affiche la page de conversation avec les messages échangés.
+     */
     public function contacterVendeur(){
         session_start();
         if (!isset($_SESSION['utilisateur'])) {
@@ -38,6 +56,11 @@ class ControllerConversation extends Controller {
         ));
     }
 
+    /**
+     * @brief Permet au propriétaire de l'ustensile de contacter l'acheteur de son ustensile.
+     *
+     * @details Cette méthode vérifie si l'utilisateur est connecté, récupère les informations de l'ustensile et de la conversation, puis affiche la page de conversation avec les messages échangés.
+     */
     public function contacterAcheteur(){
         session_start();
         if (!isset($_SESSION['utilisateur'])) {
@@ -72,6 +95,11 @@ class ControllerConversation extends Controller {
         ));
     }
 
+    /**
+     * @brief Affiche toutes les conversations d'un utilisateur pour un ustensile spécifique.
+     *
+     * @details Cette méthode vérifie si l'utilisateur est connecté, récupère les conversations et l'ustensile, puis affiche la page des conversations.
+     */
     public function afficherConversations(){
         session_start();
         if (!isset($_SESSION['utilisateur'])) {
@@ -95,6 +123,11 @@ class ControllerConversation extends Controller {
         ));
     }
 
+    /**
+     * @brief Permet à un utilisateur d'envoyer un message dans une conversation.
+     *
+     * @details Cette méthode vérifie si l'utilisateur est connecté, récupère les informations de l'ustensile et de la conversation, puis ajoute le message à la base de données.
+     */
     public function envoyerMessage(){
         session_start();
         if (!isset($_SESSION['utilisateur'])) {

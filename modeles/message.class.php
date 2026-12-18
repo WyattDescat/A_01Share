@@ -5,7 +5,7 @@
  * @author  Wyatt Descat
  * @brief   Définit une classe permettant de représenter un Message avec
  *          son Utilisateur et sa Conversation.
- * @date    15/12/2026
+ * @date    18/12/2026
  */
 
 
@@ -27,13 +27,13 @@ class Message{
     private Conversation $idConversation;
     private ?Photo $photos;
     
-    /**
+/**
      * @brief Constructeur de la classe Message.
      * @param integer $id Identifiant du Message
-     * @param Conversation $id_conversation identifiant de la Conversation
-     * @param Utilisateur $id_utilisateur identifiant de l'Utilisateur
-     * @param string|null $contenu Contenu du Message
      * @param string $date_envoi Date d'envoi du Message
+     * @param string|null $contenu Contenu du Message
+     * @param Utilisateur $utilisateur l'expéditeur du Message
+     * @param Conversation $conversation la Conversation associée au Message
      * @param Photo|null $photos Photos associées au Message
      */
     public function __construct(int $id, string $date_envoi, string $contenu, Utilisateur $utilisateur, Conversation $conversation, ?Photo $photos = null){
@@ -55,18 +55,18 @@ class Message{
     }
 
     /**
-     * @brief Retourne l'identifiant de la Conversation
+     * @brief Retourne la Conversation associée au Message
      *
-     * @return Conversation L'identifiant de la Conversation
+     * @return Conversation La Conversation associée au Message
      */
     public function getIdConversation(): Conversation{
         return $this->idConversation;
     }
 
     /**
-     * @brief Retourne l'identifiant de l'Utilisateur
+     * @brief Retourne l'Utilisateur qui est l'expéditeur du Message
      *
-     * @return Utilisateur L'identifiant de l'Utilisateur
+     * @return Utilisateur L'Utilisateur qui est l'expéditeur du Message
      */
     public function getIdExpediteur(): Utilisateur{
         return $this->idExpediteur;
@@ -110,23 +110,23 @@ class Message{
     }
 
     /**
-     * @brief Modifie l'identifiant de la Conversation
+     * @brief Modifie la Conversation associée au Message
      *
-     * @param Conversation $id_conversation L'identifiant de la Conversation
+     * @param Conversation $conversation La Conversation associée au Message
      * @return void
      */
-    public function setIdConversation(Conversation $id_conversation): void{
-        $this->idConversation = $id_conversation;
+    public function setIdConversation(Conversation $conversation): void{
+        $this->idConversation = $conversation;
     }
 
     /**
      * @brief Modifie l'identifiant de l'Utilisateur
      *
-     * @param Utilisateur $id_utilisateur L'identifiant de l'Utilisateur
+     * @param Utilisateur $utilisateur L'Utilisateur qui est l'expéditeur du Message
      * @return void
      */
-    public function setIdExpediteur(Utilisateur $id_utilisateur): void{
-        $this->idExpediteur = $id_utilisateur;
+    public function setIdExpediteur(Utilisateur $utilisateur): void{
+        $this->idExpediteur = $utilisateur;
     }
 
     /**

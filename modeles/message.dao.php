@@ -1,16 +1,46 @@
 <?php
+/**
+ * @file    message.dao.php
+ * @author  Wyatt Descat
+ * @brief   Définit le DAO de la classe Message pour communiquer 
+ *          avec la base de données
+ * @date    18/12/2026
+ */
+
+
+/**
+ * @brief DAO Message pour communiquer avec la base de données
+ *
+ * @details Cette classe permet de gérer les opérations CRUD (Create, Read, Update, Delete) pour les objets Message dans la base de données.
+ * Elle utilise PDO pour interagir avec la base de données et fournit des méthodes pour trouver, ajouter et mettre à jour les messages.
+ */
 
 class MessageDao {
     private PDO $pdo;
-
+    /**
+     * @brief Constructeur de la classe MessageDao
+     *
+     * @param PDO $pdo L'objet PDO pour communiquer avec la base de données
+     */
     public function __construct(PDO $pdo) {
         $this->pdo = $pdo;
     }
 
+    /**
+     * @brief Retourne le PDO utilisé pour la connexion à la base de données
+     *
+     * @return PDO
+     */
     public function getPdo(): PDO {
         return $this->pdo;
     }
 
+    /**
+     * @brief Retourne tous les messages d'une conversation spécifique
+     *
+     * @param int $idConversation L'identifiant de la conversation
+     * @return array Les messages de la conversation
+     */
     public function findAllByConversationId(int $idConversation): array {
         $sql = "SELECT * FROM ".PREFIXE_TABLE."message WHERE idConv = :idConversation ORDER BY date ASC";
         $pdoStatement = $this->pdo->prepare($sql);
@@ -22,6 +52,13 @@ class MessageDao {
         }
         return $messages;
     }
+
+    /**
+     * @brief Hydrate un tableau associatif en un objet Message
+     *
+     * @param array|null $tabAssoc Le tableau associatif représentant un message
+     * @return Message|null L'objet Message hydraté ou null si le tableau est vide
+     */
 
     public function hydrate(?array $tabAssoc): ?Message {
         if ($tabAssoc) {
@@ -47,6 +84,16 @@ class MessageDao {
         return null;
     }
 
+    /**
+     * @brief Ajoute un nouveau message à la base de données
+     *
+     * @param int $id L'identifiant du message
+     * @param int $idConversation L'identifiant de la conversation associée
+     * @param int $idUtilisateur L'identifiant de l'utilisateur expéditeur
+     * @param string|null $contenu Le contenu du message
+     * @param Photo|null $photos Les photos associées au message
+     * @return void
+     */
     public function ajouterMessage(int $id, int $idConversation, int $idUtilisateur, ?string $contenu, ?Photo $photos): void {
         $sql = "INSERT INTO ".PREFIXE_TABLE."message (id, date, contenu, idExpediteur, idConv, idPhoto) VALUES (:id, :date_envoi, :contenu, :idUtilisateur, :idConversation, :photos)";
         $pdoStatement = $this->pdo->prepare($sql);
@@ -60,6 +107,11 @@ class MessageDao {
         ]);
     }
 
+    /**
+     * @brief Retourne l'identifiant maximum des messages dans la base de données
+     *
+     * @return int L'identifiant maximum des messages
+     */
     public function findIdMax(): int{
         $sql = "SELECT MAX(id) FROM " . PREFIXE_TABLE . "message";
         $pdoStatement = $this->pdo->prepare($sql);

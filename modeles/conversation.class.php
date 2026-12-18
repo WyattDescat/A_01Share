@@ -26,9 +26,9 @@ class Conversation{
     /**
      * @brief Constructeur de la classe Conversation.
      * @param integer $id Identifiant de la Conversation
-     * @param Utilisateur $utilisateur1 identifiant du premier Utilisateur
-     * @param Utilisateur $utilisateur2 identifiant du deuxième Utilisateur
-     * @param Ustensile $ustensile identifiant de l'Ustensile recherché
+     * @param Utilisateur $utilisateur1 premier Utilisateur de la Conversation
+     * @param Utilisateur $utilisateur2 deuxième Utilisateur de la Conversation
+     * @param Ustensile $ustensile Ustensile recherché dans la Conversation
      */
     public function __construct(int $id, Utilisateur $utilisateur1, Utilisateur $utilisateur2, Ustensile $ustensile){
         $this->id = $id;
@@ -47,27 +47,27 @@ class Conversation{
     }
 
     /**
-     * @brief Retourne l'identifiant du premier Utilisateur
+     * @brief Retourne le premier Utilisateur
      *
-     * @return Utilisateur L'identifiant du premier Utilisateur
+     * @return Utilisateur Le premier Utilisateur de la Conversation
      */
     public function getIdUtilisateur1(): Utilisateur{
         return $this->utilisateur1;
     }
 
     /**
-     * @brief Retourne l'identifiant du deuxième Utilisateur
+     * @brief Retourne le deuxième Utilisateur
      *
-     * @return Utilisateur L'identifiant du deuxième Utilisateur
+     * @return Utilisateur Le deuxième Utilisateur de la Conversation
      */
     public function getIdUtilisateur2(): Utilisateur{
         return $this->utilisateur2;
     }
 
     /**
-     * @brief Retourne l'identifiant de l'Ustensile recherché
+     * @brief Retourne l'Ustensile recherché
      *
-     * @return Ustensile L'identifiant de l'Ustensile recherché
+     * @return Ustensile L'Ustensile recherché dans la Conversation
      */
     public function getIdUstensile(): Ustensile{
         return $this->ustensile;
@@ -84,9 +84,9 @@ class Conversation{
     }
 
     /**
-     * @brief Modifie l'identifiant du premier Utilisateur
+     * @brief Modifie le premier Utilisateur
      *
-     * @param Utilisateur $id_utilisateur1 L'identifiant du premier Utilisateur
+     * @param Utilisateur $id_utilisateur1 Le premier Utilisateur de la Conversation
      * @return void
      */
     public function setIdUtilisateur1(Utilisateur $id_utilisateur1): void{
@@ -94,9 +94,9 @@ class Conversation{
     }
 
     /**
-     * @brief Modifie l'identifiant du deuxième Utilisateur
+     * @brief Modifie le deuxième Utilisateur
      *
-     * @param Utilisateur $id_utilisateur2 L'identifiant du deuxième Utilisateur
+     * @param Utilisateur $id_utilisateur2 Le deuxième Utilisateur de la Conversation
      * @return void
      */
     public function setIdUtilisateur2(Utilisateur $id_utilisateur2): void{
@@ -104,9 +104,9 @@ class Conversation{
     }
 
     /**
-     * @brief Modifie l'identifiant de l'Ustensile recherché
+     * @brief Modifie l'Ustensile recherché
      *
-     * @param Ustensile $idUstensile L'identifiant de l'Ustensile recherché
+     * @param Ustensile $idUstensile L'Ustensile recherché dans la Conversation
      * @return void
      */
     public function setIdUstensile(Ustensile $idUstensile): void{

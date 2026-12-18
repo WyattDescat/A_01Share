@@ -9,7 +9,7 @@
 
 
 /**
- * @brief Classe ControllerUtilisateur pour  
+ * @brief Classe ControllerUtilisateur pour  gérer les opérations sur les Utilisateur.
  * 
  * @details Cette classe permet de gérer les opérations sur les Utilisateur, telles que l'inscription, la connexion et la déconnexion.
  * 
@@ -115,7 +115,7 @@ class ControllerUtilisateur extends Controller
         $managerUtilisateur->insert($utilisateur);
 
         echo "<body onLoad=\"alert(\"Inscription réussie\")\">";
-        echo '<meta http-equiv="refresh" content="0;URL=?controleur=video&methode=afficher">';
+        echo '<meta http-equiv="refresh" content="0;URL=?controleur=accueil&methode=afficher">';
     }
 
     /**
@@ -163,7 +163,7 @@ class ControllerUtilisateur extends Controller
                 'role' => $user->getRole()
             ];
             echo "<body onLoad=\"alert(\"Connexion réussie\")\">";
-            echo '<meta http-equiv="refresh" content="0;URL=?controleur=video&methode=afficher">';
+            echo '<meta http-equiv="refresh" content="0;URL=?controleur=accueil&methode=afficher">';
         }
     }
 
@@ -172,6 +172,6 @@ class ControllerUtilisateur extends Controller
         session_start();
         session_destroy();
         echo "<body onLoad=\"alert(\"Déconnexion réussie\")\">";
-        echo '<meta http-equiv="refresh" content="0;URL=?controleur=video&methode=afficher">';
+        echo '<meta http-equiv="refresh" content="0;URL=?controleur=accueil&methode=afficher">';
     }
 }

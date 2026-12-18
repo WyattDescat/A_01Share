@@ -21,6 +21,7 @@
                     <th scope="col">Durée</th>
                     <th scope="col">Chemin</th>
                     <th scope="col">Auteur</th>
+                    <th scope="col">Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -32,13 +33,32 @@
                         <td>{{ video.nbLike }}</td>
                         <td>{{ video.nom_categorie }}</td>
                         <td>{{ video.description }}</td>
-                        <td>{{ video.minute }}:{% if video.seconde < 10%}0{% endif %}{{ video.seconde }}</td>
+                        <td>{{ video.minute }}:{% if video.seconde < 10 %}0{% endif %}{{ video.seconde }}</td>
                         <td>{{ video.chemin }}</td>
                         <td><a href="index.php?controleur=utilisateur&methode=moderer&id={{ video.id_auteur }}">{{ video.auteur }}</a></td>
+                        <td><button class="btn-icon btn-solid theme-danger" data-bs-toggle="dialog" data-bs-target="#dialogSupprID{{ video.id }}"><i class="fa-solid fa-xmark theme-danger"></i></button></td>
+                        <dialog class="dialog dialog-slide-down" id="dialogSupprID{{ video.id }}" aria-labelledby="slideDownDialogLabel">
+                            <div class="dialog-header">
+                                <h1 class="dialog-title" id="slideDownDialogLabel">Slide down dialog</h1>
+                                <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+                            </div>
+                            <div class="dialog-body">
+                                <p>Confirmez-vous la suppression de "{{ video.libelle }}" ?</p>
+                            </div>
+                            <div class="dialog-footer">
+                                <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Annuler</button>
+                                <form action="index.php?controleur=video&methode=supprimer" method="POST">
+                                    <input type="hidden" name="id" value="{{ video.id }}">
+                                    <button type="submit" class="btn-solid theme-danger">Supprimer</button>
+                                </form>
+                            </div>
+                        </dialog>
                     </tr>
                 {% endfor %}
             </tbody>
         </table>
+
+        
     </main>
 
 

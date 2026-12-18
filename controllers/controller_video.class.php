@@ -151,4 +151,30 @@ class ControllerVideo extends Controller
             'utilisateur' => $_SESSION['utilisateur'] ?? null
         ));
     }
+
+    public function supprimer() {
+        session_start();
+        if (!isset($_SESSION['authentifie']) || $_SESSION['authentifie'] !== true) {
+            // page authentification
+            echo '<body onLoad="alert(\'Vous devez être connecté pour accéder à cette page\')">';
+            echo '<meta http-equiv="refresh" content="0;URL=?controleur=utilisateur&methode=connexion">';
+        }
+        if ($_SESSION['utilisateur']['role'] != 'admin') {
+            echo '<body onLoad="alert(\'Vous devez être administrateur pour accéder à cette page\')">';
+            echo '<meta http-equiv="refresh" content="0;URL=?controleur=video&methode=afficher">';
+        }
+        $id = $_POST['id'];
+        if (!isset($id) || !is_numeric($id) || $id <= 0) {
+            echo '<body onLoad="alert(\'ID de vidéo manquant ou invalide\')">';
+            echo '<meta http-equiv="refresh" content="0;URL=?controleur=video&methode=moderer">';
+        }
+        $managerVideo = new VideoDao($this->getPdo());
+        if ($managerVideo->find($id) === null) {
+            echo '<body onLoad="alert(\'Vidéo introuvable\')">';
+            echo '<meta http-equiv="refresh" content="0;URL=?controleur=video&methode=moderer">';
+        }
+        $managerVideo->supprimer($id);
+        echo '<body onLoad="alert(\'Vidéo supprimée\')">';
+        echo '<meta http-equiv="refresh" content="0;URL=?controleur=video&methode=moderer">';
+    }
 }

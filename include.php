@@ -15,6 +15,7 @@ require_once 'controllers/controller_factory.class.php';
 require_once 'controllers/controller_video.class.php';
 require_once 'controllers/controller_marketPlace.class.php';
 require_once 'controllers/controller_utilisateur.class.php';
+require_once 'controllers/controller_conversation.class.php';
 
 
 // Ajout des modeles 

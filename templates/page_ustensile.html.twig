@@ -19,9 +19,9 @@
 
                     <div><a href="./?controleur=marketPlace&methode=acheter&id={{ ustensile.id }}" class="btn-solid theme-primary">Acheter</a>
                     {% if ustensile.proprietaire.id == utilisateur.id %}
-                    <div><a href="./?controleur=marketPlace&methode=contacter&id={{ ustensile.id }}" class="btn-solid theme-secondary">Afficher toutes les conversations</a></div>
+                    <div><a href="./?controleur=conversation&methode=afficherConversations&id={{ ustensile.id }}" class="btn-solid theme-secondary">Afficher toutes les conversations</a></div>
                     {% else %}
-                    <div><a href="./?controleur=marketPlace&methode=contacterVendeur&id={{ ustensile.id }}" class="btn-solid theme-secondary">Contacter le vendeur</a></div>
+                    <div><a href="./?controleur=conversation&methode=contacterVendeur&id={{ ustensile.id }}" class="btn-solid theme-secondary">Contacter le vendeur</a></div>
                     {% endif %}
 
 

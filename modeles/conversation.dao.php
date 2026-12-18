@@ -55,12 +55,11 @@ class ConversationDao {
      * @return Conversation|null La conversation trouvée ou null si aucune conversation n'existe.
      */
 
-    public function find(int $idUtilisateur1, int $idUtilisateur2, int $idUstensile): ?Conversation {
-        $sql = "SELECT * FROM ".PREFIXE_TABLE."conversation WHERE ((idUser1 = :idUser1 AND idUser2 = :idUser2) OR (idUser1 = :idUser2 AND idUser2 = :idUser1)) AND idUstensile = :idUstensile";
+    public function find(int $idProprietaire,int $idUstensile): ?Conversation {
+        $sql = "SELECT * FROM ".PREFIXE_TABLE."conversation WHERE (idUser1 = :idProprietaire OR idUser2 = :idProprietaire) AND idUstensile = :idUstensile";
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([
-            ':idUser1' => $idUtilisateur1,
-            ':idUser2' => $idUtilisateur2,
+            ':idProprietaire' => $idProprietaire,
             ':idUstensile' => $idUstensile
         ]);
         $tabAssoc = $pdoStatement->fetch(PDO::FETCH_ASSOC);
@@ -83,10 +82,13 @@ class ConversationDao {
         }
     }
 
-    public function findAllByProprietaireId(int $idProprietaire): array {
-        $sql = "SELECT * FROM ".PREFIXE_TABLE."conversation WHERE idUser1 = :idProprietaire OR idUser2 = :idProprietaire";
+    public function findAllByProprietaireAndUstensile(int $idProprietaire, int $idUstensile): array {
+        $sql = "SELECT * FROM ".PREFIXE_TABLE."conversation WHERE (idUser1 = :idProprietaire OR idUser2 = :idProprietaire) AND idUstensile = :idUstensile";
         $pdoStatement = $this->pdo->prepare($sql);
-        $pdoStatement->execute([':idProprietaire' => $idProprietaire]);
+        $pdoStatement->execute([
+            ':idProprietaire' => $idProprietaire,
+            ':idUstensile' => $idUstensile
+        ]);
         $tabAssoc = $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
         $conversations = [];
         foreach ($tabAssoc as $row) {

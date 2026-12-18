@@ -19,11 +19,36 @@
             </div>
             
             <div>
-                
-                {{ dump(utilisateur.id) }}
-                {{ dump(ustensile.getProprietaire().getId()) }}
-                {% if utilisateur.id == ustensile.getProprietaire().getId() %}
-                    {% if  %}
+                {% if ustensile.proprietaire.id == utilisateur.id %}
+                    <h2>Contacter l'acheteur</h2>
+                        <div class="conversation">
+
+                            <div class="zone-messages">
+                                {% for message in messages %}
+
+                                    {% if message.getIdExpediteur().getId() == utilisateur.id %}
+                                        <div class="message message-moi">
+                                            <p>{{ message.getIdExpediteur().getNom() }}</p>
+                                            <p>{{ message.getContenu() }}</p>
+                                            <small>{{ message.getDateEnvoi().format('d/m/Y H:i') }}</small>
+                                        </div>
+                                    {% else %}
+                                        <div class="message message-autre">
+                                            <p>{{ message.getIdExpediteur().getNom() }}</p>
+                                            <p>{{ message.getContenu() }}</p>
+                                            <small>{{ message.getDateEnvoi().format('d/m/Y H:i') }}</small>
+                                        </div>
+                                    {% endif %}
+
+                                {% endfor %}
+                            </div>
+
+                            <form action="?controleur=conversation&methode=envoyerMessage&id={{ ustensile.getId() }}" method="POST">
+                                <textarea name="message" placeholder="Écrire un message..." required></textarea>
+                                <button type="submit">Envoyer</button>
+                            </form>
+
+                        </div>
                 {% else %}
                     {% if messages is not empty %}
                         <h2>Contacter le vendeur</h2>
@@ -49,20 +74,22 @@
                                 {% endfor %}
                             </div>
 
-                            <form action="?controleur=marketPlace&methode=envoyerMessage&id={{ ustensile.getId() }}" method="POST">
+                            <form action="?controleur=conversation&methode=envoyerMessage&id={{ ustensile.getId() }}" method="POST">
                                 <textarea name="message" placeholder="Écrire un message..." required></textarea>
                                 <button type="submit">Envoyer</button>
                             </form>
 
                         </div>
-                        {% else %}
+                    {% else %}
                             <p>Aucune conversation existante. Envoyez un message pour commencer une nouvelle conversation.</p>
-                            <form action="?controleur=marketPlace&methode=envoyerMessage&id={{ ustensile.getId() }}" method="POST">
+                            <form action="?controleur=conversation&methode=envoyerMessage&id={{ ustensile.getId() }}" method="POST">
                                 <textarea name="message" placeholder="Écrire un message..." required></textarea>
                                 <button type="submit">Envoyer</button>
                             </form>
-                        {% endif %}
+                        </div>
+                    {% endif %}
                 {% endif %}
+
     </main>
 
 

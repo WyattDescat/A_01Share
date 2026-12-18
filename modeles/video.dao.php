@@ -153,6 +153,11 @@ class VideoDao {
         $pdoStatement->execute([':id' => $idVideo]);
     }
 
+    /**
+     * @brief Retourne un tableau de video avec des informations supplémentaires
+     *
+     * @return array de vidéos avec des détails en plus
+     */
     public function findAllWithDetails(): array
     {
         $sql = "SELECT v.id AS id, v.libelle AS libelle, v.description AS description, ROUND(v.duree / 60) AS minute, (v.duree % 60) AS seconde, v.cheminVideo AS chemin, v.nbVues AS nbVues, v.idAuteur AS id_auteur, v.idCategorie AS id_categorie, vc.libelle AS nom_categorie, u.nom AS auteur, COUNT(l.idVideo) AS nbLike
@@ -166,5 +171,18 @@ class VideoDao {
         $videos = $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
         return $videos;
 
+    }
+
+    /**
+     * @brief Supprimer la vidéo de la base de données
+     *
+     * @param integer $id
+     * @return void
+     */
+    public function supprimer(int $id) : void
+    {
+        $sql = "DELETE FROM " . PREFIXE_TABLE . "video WHERE id = :id";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([':id' => $id]);
     }
 }

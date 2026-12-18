@@ -79,5 +79,18 @@ class UstensileDao {
             ':description' => $ustensile->getDescription()
         ]);
     }
-    
+
+    public function findByProprietaire(int $idProprietaire): array
+    {
+        $sql = "SELECT * FROM " . PREFIXE_TABLE . "ustensile WHERE idProprietaire = :idProprietaire ORDER BY id DESC";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([':idProprietaire' => $idProprietaire]);
+        $lignes = $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
+
+        if (!$lignes) {
+            return [];
+        }
+
+        return $this->hydrateAll($lignes);
     }
+}
